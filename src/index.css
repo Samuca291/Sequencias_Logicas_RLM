@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-600i.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+@theme {
+  --color-tinta: #1b1e2b;
+  --color-azul: #1f47c9;
+  --color-verm: #c42b2b;
+  --color-marca: #ffe34d;
+  --color-grade: #d3e1f1;
+  --color-cinza: #565c6c;
+  --color-claro: #eef3fa;
+  --font-titulo: "Gabarito", "Trebuchet MS", sans-serif;
+  --font-texto: "Atkinson Next", "Gabarito", Verdana, sans-serif;
+}
+
+:root {
+  --margem: 0rem;
+}
+
+html {
+  font-size: 106.25%;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Caderno                                                             */
+/* ------------------------------------------------------------------ */
+
+.doc { max-width: calc(var(--margem) + 41rem); }
+.doc p { margin: 0 0 0.72rem; text-wrap: pretty; }
+.doc strong { font-weight: 600; }
+.doc a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.doc mark { background: var(--color-marca); color: inherit; padding: 0.02em 0.16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+.sec, .parte > .solto { position: relative; margin-left: var(--margem); }
+.sec { padding-top: 1.7rem; }
+.sec h3 { position: relative; margin: 0 0 0.7rem; font: 700 1.5rem/1.18 var(--font-titulo); letter-spacing: -0.005em; text-wrap: balance; }
+.sec h3 .num { color: var(--color-azul); margin-right: 0.55rem; }
+.sec h4 { margin: 1.1rem 0 0.45rem; font: 700 1.1rem/1.25 var(--font-titulo); }
+
+.abertura { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin: 3.5rem 0 0.4rem; padding: 1.5rem 1.6rem 1.4rem; background: var(--color-marca); }
+.abertura .qual { margin: 0 0 0.35rem; font: 700 1rem/1 var(--font-titulo); }
+.abertura h2 { margin: 0; font: 800 2.5rem/1.02 var(--font-titulo); letter-spacing: -0.015em; text-wrap: balance; }
+.abertura .resumo { margin: 0.7rem 0 0; max-width: 27rem; font-size: 1.04rem; line-height: 1.42; }
+.abertura .emblema { flex: none; width: 9.5rem; height: auto; }
+
+/* rótulo na margem */
+.rot { display: block; margin-bottom: 0.3rem; font: 700 0.86rem/1.25 var(--font-titulo); }
+.rot small { display: block; margin-top: 0.15rem; font: 500 0.8rem/1.3 var(--font-titulo); color: var(--color-cinza); }
+
+.ex { position: relative; margin: 1.05rem 0 0.9rem; }
+
+/* conta */
+.conta { display: grid; grid-template-columns: max-content max-content 1fr; column-gap: 0.36em; row-gap: 0.2rem; align-items: baseline; margin: 0.1rem 0 0.85rem 1.4rem; font-size: 1.13rem; line-height: 1.6; font-variant-numeric: lining-nums; }
+.conta .e { text-align: right; }
+.conta .t { grid-column: 1 / 3; }
+.conta .n { padding-left: 1.1rem; font-size: 0.83em; line-height: 1.4; color: var(--color-cinza); }
+.conta .fim { font-weight: 600; }
+
+.mat { white-space: nowrap; }
+.mat-longa { white-space: normal; }
+.mat i, .conta i, .formula i { font-style: italic; }
+.doc sub, .doc sup { position: relative; font-size: 0.7em; line-height: 0; vertical-align: baseline; }
+.doc sub { top: 0.26em; }
+.doc sup { top: -0.44em; }
+.cp { color: var(--color-azul); }
+.cr { color: var(--color-verm); }
+.cp, .cr { font-weight: 600; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.86em; line-height: 1.12; margin: 0 0.14em; }
+.fr > span:first-child { padding: 0 0.22em 0.12em; border-bottom: 1.4px solid currentColor; }
+.fr > span:last-child { padding: 0.12em 0.22em 0; }
+
+/* trechos do enunciado */
+.trechos { margin: 0.2rem 0 0.95rem; }
+.trechos > div { display: grid; grid-template-columns: minmax(6.2rem, 11.5rem) 1fr; gap: 0.2rem 1rem; padding: 0.28rem 0; }
+.trechos dt { font-weight: 600; line-height: 1.42; }
+.trechos dd { margin: 0; line-height: 1.45; }
+
+/* a regra */
+.regra { margin: 0.3rem 0 1rem; padding: 0.72rem 1.1rem 0.8rem; background: var(--color-marca); }
+.regra .formula { display: block; font-size: 1.55rem; line-height: 1.35; font-weight: 600; }
+.regra .leitura { display: block; margin-top: 0.25rem; line-height: 1.42; }
+.regra .cr { color: #a81f1f; }
+
+figure { margin: 0.5rem 0 1.05rem; }
+figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: var(--color-cinza); text-wrap: pretty; }
+.folha { display: block; width: 100%; height: auto; font-family: var(--font-texto); }
+.forma { display: inline-block; width: 1.02em; height: 1.02em; vertical-align: -0.16em; }
+
+.passos { margin: 0.2rem 0 1rem; padding: 0; list-style: none; counter-reset: passo; }
+.passos li { position: relative; margin: 0 0 0.5rem; padding-left: 2.1rem; counter-increment: passo; line-height: 1.48; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: 0.02em; font: 700 1.12rem/1.3 var(--font-titulo); color: var(--color-azul); }
+
+.doc table { width: 100%; margin: 0.35rem 0 1.05rem; border-collapse: collapse; font-size: 0.93rem; line-height: 1.38; }
+.doc th { padding: 0.35rem 0.8rem 0.4rem 0; text-align: left; vertical-align: bottom; font: 700 0.93rem/1.25 var(--font-titulo); border-bottom: 2px solid var(--color-tinta); }
+.doc td { padding: 0.42rem 0.8rem 0.42rem 0; vertical-align: top; border-bottom: 1px solid var(--color-grade); }
+.doc td:last-child, .doc th:last-child { padding-right: 0; }
+.doc table.numeros td, .doc table.numeros th { text-align: center; padding-inline: 0.3rem; }
+.doc table.numeros td:first-child, .doc table.numeros th:first-child { text-align: left; font-weight: 600; white-space: nowrap; }
+
+.edital { margin: 0.4rem 0 0.35rem; font-size: 1.24rem; line-height: 1.55; }
+.doc .fonte { font-size: 0.88rem; line-height: 1.42; color: var(--color-cinza); }
+
+/* enunciados quase iguais */
+.pares { margin: 0.5rem 0 1rem; border-top: 2px solid var(--color-tinta); }
+.pares > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; padding: 0.62rem 0 0.66rem; border-bottom: 1px solid var(--color-grade); }
+.pares p { margin: 0; line-height: 1.42; }
+.pares p + p { margin-top: 0.3rem; }
+
+/* folha de fórmulas */
+.fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.9rem; margin: 0.6rem 0 0; }
+.ficha h4 { margin: 0 0 0.3rem; padding: 0.4rem 0.7rem 0.45rem; background: var(--color-marca); font: 700 1.08rem/1.25 var(--font-titulo); }
+.ficha dl { margin: 0; }
+.ficha dl > div { padding: 0.36rem 0.7rem 0.4rem; border-bottom: 1px solid var(--color-grade); }
+.ficha dt { font-size: 0.88rem; line-height: 1.35; color: var(--color-cinza); }
+.ficha dd { margin: 0.06rem 0 0; font-size: 1.16rem; line-height: 1.5; font-weight: 600; }
+.ficha dd:not(.obs) .mat { margin-right: 1.4rem; }
+.ficha dd.obs { font-size: 0.88rem; line-height: 1.38; font-weight: 400; }
+
+/* questões */
+.questao { position: relative; margin: 1.5rem 0 1.1rem; }
+.enunciado { margin-bottom: 0.85rem; padding: 0.85rem 1.1rem 0.9rem; background: var(--color-claro); }
+.enunciado p { margin-bottom: 0.5rem; }
+.enunciado .rolagem { margin: 0.3rem 0 0.6rem; }
+.alts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.alts b { font-weight: 600; }
+.alts.coluna { flex-direction: column; }
+.resposta { font-weight: 600; }
+.so-enunciado { margin: 0.95rem 0 1.15rem; }
+.so-enunciado .enunciado { margin-bottom: 0; padding: 0; background: none; }
+
+.gab { margin: 0; padding: 0; list-style: none; }
+.gab li { position: relative; padding: 0.42rem 0 0.42rem 4.6rem; border-bottom: 1px solid var(--color-grade); line-height: 1.5; }
+.gab li > b:first-child { position: absolute; left: 0; font: 700 1rem/1.5 var(--font-titulo); }
+.gab li > b:first-child i { font-style: normal; color: var(--color-azul); margin-right: 0.5rem; }
+
+.rolagem { overflow-x: auto; }
+@media screen and (max-width: 40rem) {
+  html { font-size: 100%; }
+  .rolagem {
+    background:
+      linear-gradient(to right, #fff 35%, transparent) 0 0 / 2.4rem 100% local,
+      linear-gradient(to left, #fff 35%, transparent) 100% 0 / 2.4rem 100% local,
+      linear-gradient(to right, rgb(27 30 43 / 0.22), transparent) 0 0 / 0.8rem 100% scroll,
+      linear-gradient(to left, rgb(27 30 43 / 0.22), transparent) 100% 0 / 0.8rem 100% scroll;
+    background-repeat: no-repeat;
+  }
+  .enunciado .rolagem { background: none; }
+  .rolagem > .folha { min-width: 31rem; }
+  .rolagem > .folha.estreita { min-width: 0; }
+  .conta { margin-left: 0.4rem; grid-template-columns: max-content 1fr; }
+  .conta .t { grid-column: 1 / -1; }
+  .conta .n { grid-column: 1 / -1; padding-left: 0; margin-top: -0.2rem; }
+  .conta .n:empty { display: none; }
+  .trechos > div { grid-template-columns: 1fr; padding: 0.35rem 0; }
+  .abertura { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  .abertura h2 { font-size: 2.1rem; }
+  .abertura .emblema { display: none; }
+  .doc table { min-width: 31rem; }
+  .pares > div, .fichas { grid-template-columns: 1fr; }
+  .pares > div { gap: 0.6rem; }
+  .fichas > * { min-width: 0; }
+  .ficha .mat { white-space: normal; }
+}
+
+@media (min-width: 75rem) {
+  :root { --margem: 8rem; }
+  .rot { position: absolute; top: 0.18rem; left: calc(-1 * var(--margem)); width: calc(var(--margem) - 1.1rem); margin: 0; }
+  .questao .rot { top: 0.8rem; }
+  .so-enunciado .rot { top: 0.12rem; }
+  .sec h3 .num { position: absolute; left: calc(-1 * var(--margem)); margin: 0; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tela                                                                */
+/* ------------------------------------------------------------------ */
+
+.hero svg { display: block; width: 100%; height: 100%; font-family: var(--font-texto); }
+@media screen and (min-width: 48rem) {
+  .hero { min-height: clamp(36rem, 44vw, 47rem); }
+}
+@media screen {
+  :focus-visible { outline: 3px solid var(--color-azul); outline-offset: 2px; }
+  .parte:first-of-type .abertura { margin-top: 3rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Papel A4                                                            */
+/* ------------------------------------------------------------------ */
+
+.so-papel { display: none; }
+
+@page {
+  size: A4;
+  margin: 17mm 20mm 19mm 18mm;
+  @bottom-right { content: counter(page); font: 700 10pt "Gabarito"; color: #1b1e2b; }
+  @bottom-left { font: 500 8.6pt "Gabarito"; color: #565c6c; }
+}
+@page capa { margin: 0; @bottom-right { content: none; } @bottom-left { content: none; } }
+@page indice { @bottom-left { content: "Sequências lógicas para o TJSP"; } }
+@page p1 { @bottom-left { content: "Parte 1. Sequência, termo e posição"; } }
+@page p2 { @bottom-left { content: "Parte 2. Progressão aritmética"; } }
+@page p3 { @bottom-left { content: "Parte 3. Progressão geométrica"; } }
+@page p4 { @bottom-left { content: "Parte 4. Outras sequências de números"; } }
+@page p5 { @bottom-left { content: "Parte 5. Figuras, letras e ciclos"; } }
+@page p6 { @bottom-left { content: "Parte 6. Que conta montar"; } }
+@page p7 { @bottom-left { content: "Parte 7. Questões do TJSP no papel"; } }
+@page p8 { @bottom-left { content: "Parte 8. Agora sozinho"; } }
+
+@media print {
+  :root { --margem: 32mm; }
+  html { font-size: 10.5pt; scroll-behavior: auto; }
+  body { line-height: 1.5; }
+  .so-tela { display: none !important; }
+  .so-papel { display: block; }
+  .doc { max-width: none; }
+  .moldura { display: block; max-width: none; padding: 0; margin: 0; }
+  .doc a { text-decoration: none; font-weight: 600; }
+
+  .parte { break-before: page; }
+  .parte-1 { page: p1; } .parte-2 { page: p2; } .parte-3 { page: p3; } .parte-4 { page: p4; }
+  .parte-5 { page: p5; } .parte-6 { page: p6; } .parte-7 { page: p7; } .parte-8 { page: p8; }
+
+  .abertura { margin: 0 0 0.2rem; padding: 8mm 9mm 7.5mm; }
+  .abertura h2 { font-size: 27pt; }
+  .abertura .emblema { width: 38mm; }
+
+  .capa { page: capa; position: relative; height: 297mm; background: var(--color-marca); overflow: hidden; break-after: page; }
+  .capa svg { position: absolute; inset: 0; width: 210mm; height: 297mm; font-family: var(--font-texto); }
+  .capa-texto { position: absolute; left: 16mm; top: 19mm; width: 150mm; }
+  .capa h1 { margin: 0; font: 800 63pt/0.94 var(--font-titulo); letter-spacing: -0.025em; }
+  .capa .capa-sub { margin: 8mm 0 0; width: 104mm; font-size: 15.5pt; line-height: 1.32; }
+  .capa .capa-cargo { margin: 7mm 0 0; font: 700 12pt/1.3 var(--font-titulo); }
+  .capa .capa-legenda { position: absolute; left: 16mm; bottom: 16mm; width: 42mm; margin: 0; font-size: 9.6pt; line-height: 1.4; }
+
+  .indice { page: indice; }
+  .indice h2 { margin: 0 0 6mm; font: 800 27pt/1 var(--font-titulo); letter-spacing: -0.015em; }
+  .indice-colunas { columns: 2; column-gap: 11mm; }
+  .indice-parte { break-inside: avoid; margin-bottom: 5.4mm; }
+  .doc .indice a { display: flex; justify-content: space-between; gap: 3mm; padding: 0.62mm 0; font-size: 9.7pt; line-height: 1.32; font-weight: 400; }
+  .doc .indice a span { position: relative; padding-left: 8.5mm; }
+  .doc .indice a.titulo span { padding-left: 0; }
+  .doc .indice a i { position: absolute; left: 0; font-style: normal; color: var(--color-azul); }
+  .doc .indice a b { font-weight: 600; }
+  .doc .indice a.titulo { margin-bottom: 0.8mm; padding: 1.2mm 0 1.1mm; border-bottom: 1.5pt solid var(--color-tinta); font: 700 11.4pt/1.2 var(--font-titulo); }
+  .doc .indice a.titulo b { font-weight: 700; }
+
+  .rolagem { overflow: visible; }
+  .doc p, .doc dd, .doc li { orphans: 3; widows: 3; }
+  .cola, .sec h3, .sec h4, .rot { break-after: avoid; }
+  figure, .conta, .regra, .trechos > div, .passos li, .doc tr, .enunciado, .gab li, .so-enunciado, .junto { break-inside: avoid; }
+  .pares > div, .ficha dl > div { break-inside: avoid; }
+  .doc thead { display: table-header-group; }
+  .fichas { margin-left: calc(-1 * var(--margem)); }
+  .ficha dl > div { padding: 0.5rem 0.7rem 0.55rem; }
+  .ficha dd { font-size: 1.26rem; }
+  .pagina-nova { break-before: page; }
+
+  .rot { position: absolute; top: 0.12rem; left: calc(-1 * var(--margem)); width: calc(var(--margem) - 5mm); margin: 0; }
+  .questao .rot { top: 0.8rem; }
+  .so-enunciado .rot { top: 0.1rem; }
+  .sec h3 .num { position: absolute; left: calc(-1 * var(--margem)); margin: 0; }
+}
