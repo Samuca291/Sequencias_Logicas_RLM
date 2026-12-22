@@ -1,4 +1,5 @@
 import { emblemas } from "../emblemas";
+import { BlocosMaisResto, CicloQuadros, SobrepoeQuadros, VoltaAlfabeto } from "../figuras";
 import { Caixa, Chave, Fila, Folha, Forma, Pos, Seta, Traco, Tx, cor, type NomeForma } from "../svg";
 import { Conta, Ex, Fig, P, Parte, Sec, Trechos } from "../texto";
 
@@ -338,6 +339,9 @@ export function P5() {
         <Ex>
           <P>Em :tri: :cir: :tri: :qua: repetido sem parar, quantos :tri: existem nas 50 primeiras figuras?</P>
           <Conta solta l={["50 ÷ 4 = 12, resto 2", "12*2 = 24 // cada bloco tem dois triângulos", "24 + 1 = 25 // no resto, :tri: :cir:, há mais um"]} />
+          <Fig>
+            <BlocosMaisResto />
+          </Fig>
           <P>São 25. Eu conto em duas partes, os blocos inteiros e o pedaço que sobrou, pois o pedaço não tem a mesma composição do bloco.</P>
         </Ex>
         <Ex r="EX.">
@@ -380,6 +384,29 @@ export function P5() {
         <P>Se eu quiser um bloco único, ele tem 6 figuras: é o primeiro número que está ao mesmo tempo na lista do 3 (3, 6, 9) e na do 2 (2, 4, 6). Esse número é o MMC. Conferindo: #20 ÷ 6 = 3#, resto 2, e a 2ª figura é mesmo :cirv:.</P>
       </Sec>
 
+      <Sec id="sobrepor">
+        <P>{`Sobrepor é colocar uma figura exatamente em cima da outra, como folhas transparentes. O que está pintado em qualquer uma delas aparece no resultado. A VUNESP pediu isso ao Escrevente em 2015, em 2018 e em 2021.`}</P>
+        <Ex>
+          <P>Estas quatro figuras se repetem na mesma ordem. O que se vê ao sobrepor a 21ª e a 38ª?</P>
+          <Fig>
+            <CicloQuadros />
+          </Fig>
+          <P>{`São duas tarefas separadas. Primeiro eu descubro **quem** é cada uma, só com o resto:`}</P>
+          <Conta solta l={["21 ÷ 4 = 5, resto @r{1} // igual à 1ª", "38 ÷ 4 = 9, resto @r{2} // igual à 2ª"]} />
+          <P>{`Depois eu desenho um quadro vazio no rascunho e passo as marcas de cada uma para ele:`}</P>
+          <Fig>
+            <SobrepoeQuadros />
+          </Fig>
+        </Ex>
+        <Trechos
+          l={[
+            ["a mesma casa pintada nas duas", "Continua pintada, uma vez só. Sobrepor não soma nem apaga."],
+            ["o que fica **sem** marca", "É a pergunta de 2021. Eu junto todas as marcas e procuro o lugar que sobrou vazio."],
+            ["figuras 109, 131 e 152", "São três divisões. Resto 0 é a última do bloco, e nas questões de 2018 e de 2021 uma das três caía nele."],
+          ]}
+        />
+      </Sec>
+
       <Sec id="crescem">
         <P>Se a figura não se repete e vai aumentando, eu conto as peças de cada etapa e passo a trabalhar com os números.</P>
         <Ex>
@@ -419,6 +446,9 @@ export function P5() {
           <P>Aqui o círculo azul é o número da letra no alfabeto. Os pulos crescem de 1 em 1, então o próximo é +6: #15 + 6 = 21#, que é a letra U.</P>
         </Ex>
         <P>Se a soma passar de 26, a contagem recomeça no A. Cinco letras depois do X: #24 + 5 = 29#, e #29 - 26 = 3#. É o C.</P>
+        <Fig>
+          <VoltaAlfabeto />
+        </Fig>
         <Ex r="EX.">
           <P>“A palavra TRIBUNAL foi escrita várias vezes, sem espaço: TRIBUNALTRIBUNALTRI… Qual é a 100ª letra?”</P>
           <P>É um ciclo de 8 letras. #100 ÷ 8 = 12#, resto 4. A 4ª letra de TRIBUNAL é o B.</P>

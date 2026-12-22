@@ -1,5 +1,6 @@
 import { emblemas } from "../emblemas";
-import { Conta, Ex, P, Parte, Passos, Sec, Tab, mat, rico } from "../texto";
+import { DoFim, Limites, Quadro } from "../figuras";
+import { Conta, Ex, Fig, Marcado, P, Parte, Passos, Sec, Tab, Trechos, mat, rico } from "../texto";
 
 const pares: [string, string][] = [
   ["PA 4, 9, 14, … Qual é o ==12º termo==? // **59.** #4 + 11*5#", "PA 4, 9, 14, … Qual é a ==soma dos 12 primeiros==? // **378.** #(4 + 59)*6#"],
@@ -75,6 +76,10 @@ export function P6() {
   return (
     <Parte n={6} emblema={emblemas[5]}>
       <Sec id="palavras">
+        <P>{`Quase toda questão de PA ou PG se resolve com duas perguntas. O que acontece em cada pulo? E o que ele quer que eu ache? A conta está no cruzamento das respostas:`}</P>
+        <Fig>
+          <Quadro />
+        </Fig>
         <P>Saber a fórmula não diz qual fórmula usar. Quem diz é o enunciado, em pedaços curtos. Esta é a lista que eu montei resolvendo questão:</P>
         <Tab
           cab={["Pedaço do enunciado", "O que ele me diz", "O que eu faço"]}
@@ -95,9 +100,13 @@ export function P6() {
             ["da 99ª à 158ª", "as duas pontas contam", "#158 - 99 + 1#"],
           ]}
         />
+        <P>{`Quatro dessas expressões falam de limite, e o que decide é se o próprio 100 entra. Eu desenho a bolinha: cheia quando ele entra, vazia quando não entra.`}</P>
+        <Fig>
+          <Limites />
+        </Fig>
         <P>Agora com um enunciado inteiro. Eu escrevo quatro coisas no rascunho, nesta ordem, antes da primeira conta:</P>
         <Ex>
-          <P>“Um setor recebeu 120 pedidos em janeiro. A cada mês, recebeu 15 pedidos a mais que no mês anterior. Quantos pedidos recebeu, no total, de janeiro a junho?”</P>
+          <Marcado>{`Um setor recebeu {120 pedidos em janeiro|#a_1#}. A cada mês, recebeu {15 pedidos a mais|#r = 15#: PA} que no mês anterior. Quantos pedidos recebeu, {no total|quer soma}, {de janeiro a junho|#n = 6#}?`}</Marcado>
           <Passos
             l={[
               "**O que ele quer.** “No total” pede soma. Anoto “quer soma”.",
@@ -111,7 +120,7 @@ export function P6() {
           <P>Voltando ao enunciado: ele queria o total, e 945 é o total. Se eu parasse no 195, teria respondido “quantos em junho”.</P>
         </Ex>
         <Ex>
-          <P>“Um arquivo digital ocupa 3 GB e triplica de tamanho a cada 2 meses. Quantos GB ocupará depois de 10 meses?”</P>
+          <Marcado>{`Um arquivo digital ocupa {3 GB|de onde saio} e {triplica|#q = 3#: PG} de tamanho {a cada 2 meses|tamanho do pulo}. Quantos GB ocupará {depois de 10 meses|10 ÷ 2 = 5 pulos}?`}</Marcado>
           <Passos
             l={[
               "**O que ele quer.** Um valor em um momento só. Anoto “quer termo”.",
@@ -123,6 +132,41 @@ export function P6() {
           <Conta l={["3*3^5 = 3*243 = 729 // GB"]} />
           <P>Duas palavras mudaram a conta em relação ao exemplo anterior: “triplica” no lugar de “a mais”, e “depois de” no lugar de “no total”.</P>
         </Ex>
+      </Sec>
+
+      <Sec id="traduzir">
+        <P>{`Às vezes a sequência está resolvida e o ponto se perde na leitura. Estas são as palavras das provas do TJSP que eu precisei traduzir antes de fazer conta.`}</P>
+        <h4>Posição escrita por extenso</h4>
+        <P>{`Em 2024 a banca escreveu “décimo nono” e “vigésimo quarto” no lugar de 19º e 24º. Eu passo para número na hora:`}</P>
+        <Tab
+          cls="numeros"
+          cab={["Dezena", "10º", "20º", "30º", "40º", "50º"]}
+          lin={[["Nome", "décimo", "vigésimo", "trigésimo", "quadragésimo", "quinquagésimo"]]}
+        />
+        <Tab
+          cls="numeros"
+          cab={["Dezena", "60º", "70º", "80º", "90º", "100º"]}
+          lin={[["Nome", "sexagésimo", "septuagésimo", "octogésimo", "nonagésimo", "centésimo"]]}
+        />
+        <P>{`Junto a dezena com a unidade: nonagésimo nono é #90 + 9#, o 99º. “Décimo segundo” é o 12º, uma posição só, e não o 10º e o 2º.`}</P>
+        <h4>Contando a partir do fim</h4>
+        <Fig>
+          <DoFim />
+        </Fig>
+        <P>{`“Antepenúltimo” é o que vem antes do penúltimo. Em uma sequência de 21 termos, ele é o 19º, pois tiro 2 do último, e não 3.`}</P>
+        <h4>Palavras com mais de uma leitura</h4>
+        <Trechos
+          l={[
+            ["razão", "Dentro de PA e PG é o tamanho do pulo. Em “a razão entre #x# e #y#”, fora de progressão, é a divisão #x ÷ y#."],
+            ["diferença entre", "Sem outra indicação, é o maior menos o menor. Se vier “o 19º **menos** o 24º”, vale a ordem escrita, e o resultado pode ser negativo."],
+            ["em valor absoluto", "Sem o sinal. A diferença −1 conta como 1, então ela ganha de 3."],
+            ["o menor termo maior que 1 000", "Leio de trás para a frente. Primeiro separo os maiores que 1 000, depois pego o menor deles: é o primeiro que passa."],
+            ["o maior termo menor que 1 000", "O último antes de passar. Os dois são vizinhos na fila, se a sequência for crescente."],
+            ["respectivamente, nessa ordem", "A primeira resposta é da primeira pergunta. A alternativa com os mesmos números trocados está errada."],
+            ["excede em 5, supera em 5", "É “5 a mais que”: soma. Não é “5 vezes mais”."],
+            ["mantida a regularidade", "É a banca dizendo que a regra achada nos termos dados continua valendo até o fim."],
+          ]}
+        />
       </Sec>
 
       <Sec id="quase-iguais" nova>

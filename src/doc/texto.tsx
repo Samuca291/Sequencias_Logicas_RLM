@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { partes, secao } from "./indice";
+import { vez } from "./vez";
 import { FormaTexto, type NomeForma } from "./svg";
 
 /* ------------------------------------------------------------------ */
@@ -97,8 +98,11 @@ export function mat(s: string): ReactNode[] {
 
 const PEDACOS = /(\*\*[\s\S]+?\*\*|#[^#]+#|==[\s\S]+?==|\[\[[^\]]+\]\]|:[a-z]+:)/g;
 
+/* “2 048” e “R$ 30” não quebram de linha no meio. */
+const junta = (s: string) => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/R\$ /g, "R$\u00a0");
+
 export function rico(s: string): ReactNode[] {
-  return s.split(PEDACOS).map((p, i) => {
+  return junta(s).split(PEDACOS).map((p, i) => {
     if (!p) return null;
     if (p.startsWith("**")) return <strong key={i}>{rico(p.slice(2, -2))}</strong>;
     if (p.startsWith("==") && p.endsWith("==") && p.length > 4) return <mark key={i}>{rico(p.slice(2, -2))}</mark>;
@@ -287,7 +291,7 @@ export function Questao({
           <p key={i}>{rico(t)}</p>
         ))}
         {fig && <div className="rolagem">{fig}</div>}
-        <Alternativas l={alt} coluna={coluna} />
+        {alt.length > 0 && <Alternativas l={alt} coluna={coluna} />}
       </div>
       {children}
     </article>
@@ -311,7 +315,92 @@ export function Sec({ id, nova, children }: { id: string; nova?: boolean; childr
         {s.t}
       </h3>
       {children}
+      {vez[id] && <Vez id={id} />}
     </section>
+  );
+}
+
+/** Pergunta curta no fim da seção. Na tela a resposta abre; no papel ela vai para o fim da parte. */
+function Vez({ id }: { id: string }) {
+  const [q, r] = vez[id];
+  return (
+    <div className="vez">
+      <span className="rot">Sua vez</span>
+      <p>{rico(q)}</p>
+      <details>
+        <summary>Ver a resposta</summary>
+        <p>{rico(r)}</p>
+      </details>
+    </div>
+  );
+}
+
+function RespostasDaParte({ n }: { n: number }) {
+  const l = partes[n - 1].s.filter((s) => vez[s.id]);
+  if (!l.length) return null;
+  return (
+    <section className="respostas so-papel">
+      <h4>Respostas do “Sua vez”</h4>
+      <ol>
+        {l.map((s) => (
+          <li key={s.id}>
+            <b>{secao(s.id).num}</b>
+            {rico(vez[s.id][1])}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Enunciado com o que eu marco no papel. {trecho|anotação} põe a anotação embaixo do trecho. */
+export function Marcado({ children }: { children: string }) {
+  return (
+    <p className="marcado">
+      {children.split(/(\{[^}]+\})/).map((p, i) => {
+        if (!p.startsWith("{")) return <Fragment key={i}>{rico(p)}</Fragment>;
+        const [a, b] = p.slice(1, -1).split("|");
+        return (
+          <span key={i} className="alvo">
+            <mark>{rico(a)}</mark>
+            <small>{rico(b)}</small>
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
+/** A conta que escapa e a conta certa, lado a lado. */
+export function Dupla({ ruim, bom, porque }: { ruim: [string, string]; bom: [string, string]; porque?: string }) {
+  return (
+    <div className="dupla">
+      <div>
+        <span className="titulo">Se eu montar assim</span>
+        <span className="conta-dupla riscada">{mat(ruim[0])}</span>
+        <p>{rico(ruim[1])}</p>
+      </div>
+      <div>
+        <span className="titulo">O certo</span>
+        <span className="conta-dupla">{mat(bom[0])}</span>
+        <p>{rico(bom[1])}</p>
+      </div>
+      {porque && <p className="porque">{rico(porque)}</p>}
+    </div>
+  );
+}
+
+/** Mesma questão com a pergunta trocada. */
+export function Mudou({ l }: { l: [string, string][] }) {
+  return (
+    <div className="mudou">
+      <span className="rot">Se a banca mudar</span>
+      {l.map(([a, b], i) => (
+        <p key={i}>
+          <strong>{rico(a)}</strong> {rico(b)}
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -328,6 +417,7 @@ export function Parte({ n, emblema, children }: { n: number; emblema: ReactNode;
         {emblema}
       </header>
       {children}
+      <RespostasDaParte n={n} />
     </section>
   );
 }

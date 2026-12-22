@@ -1,6 +1,7 @@
 import { emblemas } from "../emblemas";
+import { Esteira, MaisUm, SomaOuProduto, TermoSeguinte } from "../figuras";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Grade, Seta, Traco, Tx, cor } from "../svg";
-import { Conta, Ex, Fig, P, Parte, Regra, Sec, Tab, Trechos } from "../texto";
+import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Regra, Sec, Tab, Trechos } from "../texto";
 import { Pontas } from "./P2";
 
 /* ---------------------------- figuras ---------------------------- */
@@ -363,6 +364,10 @@ export function P3() {
         </Fig>
         <P>No aumento, o valor antigo continua lá, inteiro: são 100%. Entram mais 20%, e ficam 120%, que é o mesmo que 1,20. Se eu multiplicasse por 0,20, acharia só o pedaço que entrou.</P>
         <P>Na queda, sai 20% e **ficam** 80%. Eu multiplico pelo que fica, e não pelo que sai.</P>
+        <Dupla
+          ruim={["100*0,20 = 20", "Achei só o aumento. O preço não caiu para 20."]}
+          bom={["100*1,20 = 120", "O 1 guarda o valor antigo, e o 0,20 é o que entrou."]}
+        />
         <P>Agora uma palavrinha que muda tudo:</P>
         <Trechos
           l={[
@@ -392,6 +397,7 @@ export function P3() {
             ["#q < 0#", "O sinal troca a cada pulo: alternante. Positivo vezes negativo dá negativo, e na vez seguinte volta a ser positivo."],
           ]}
         />
+        <P>{`Na alternante, a posição já entrega o sinal. Em 1, −2, 4, −8, 16, as posições ímpares são positivas e as pares são negativas. O 10º termo tem 9 pulos, #2^9 = 512#, e a posição é par: −512.`}</P>
         <P>O 1/2 é positivo, e mesmo assim a fila cai. Razão positiva não garante crescimento; o que garante é passar de 1.</P>
         <P>Os dois primeiros casos supõem o primeiro termo positivo, como quase sempre acontece em problema com pessoas ou dinheiro. Com termo negativo, o sentido inverte: em −3, −6, −12, a razão é 2 e a fila desce, pois −6 é menor que −3.</P>
       </Sec>
@@ -405,7 +411,11 @@ export function P3() {
         <Regra f="a_n = a_1*@r{q}^{@p{n - 1}}" />
         <P>Para o 8º termo são 7 pulos:</P>
         <Conta l={["a_{@p{8}} = 3*@r{2}^{@p{7}}", "a_8 = 3*128 // a potência vem antes da multiplicação", "a_8 = 384"]} />
-        <P>Por que a potência vem antes? O expoente está só no 2. Se eu fizesse #3*2 = 6# e depois #6^7#, o 3 também seria repetido sete vezes, e ele entra uma vez só.</P>
+        <P>Por que a potência vem antes? Olhe em quem o expoente está encostado:</P>
+        <Dupla
+          ruim={["(3*2)^7 = 279936", "O 3 foi repetido sete vezes junto com o 2."]}
+          bom={["3*2^7 = 384", "O expoente está só no 2. O 3 entra uma vez, no começo."]}
+        />
         <P>{`Para achar #2^7# no papel, eu não uso fórmula: vou dobrando e contando nos dedos. 2, 4, 8, 16, 32, 64, 128. Sete números, parei. Vale a pena chegar à prova com esta tabela na cabeça:`}</P>
         <Tab
           cls="numeros"
@@ -417,14 +427,8 @@ export function P3() {
           ]}
         />
         <Ex r="Com outras palavras">
-          <P>“Um vídeo teve 3 compartilhamentos no primeiro dia. A partir do segundo dia, teve sempre o dobro do dia anterior. Quantos compartilhamentos teve no 8º dia?”</P>
-          <Trechos
-            l={[
-              ["3 compartilhamentos no primeiro dia", "É o #a_1#."],
-              ["sempre o dobro do dia anterior", "“Dobro” multiplica por 2. Como é do dia **anterior**, a multiplicação se acumula: PG de razão 2."],
-              ["no 8º dia", "É a posição: 7 pulos."],
-            ]}
-          />
+          <Marcado>{`Um vídeo teve {3 compartilhamentos|de onde saio} no {primeiro dia|posição 1}. {A partir do segundo dia|onde a regra começa}, teve sempre {o dobro|multiplica: razão 2} {do dia anterior|acumula: é PG}. Quantos compartilhamentos teve {no 8º dia|quer um termo: 7 pulos}?`}</Marcado>
+          <P>{`O “do dia anterior” merece atenção. Se fosse sempre o dobro **do primeiro dia**, daria 6 todos os dias, e não haveria PG nenhuma.`}</P>
           <P>É a conta que acabamos de fazer: 384. Caso o texto dissesse “2 a mais que no dia anterior”, seria PA, e o 8º dia teria #3 + 7*2 = 17#.</P>
         </Ex>
       </Sec>
@@ -473,6 +477,9 @@ export function P3() {
           <P>Os três pulos juntos multiplicaram o 6 por 27. Então eu procuro o número que, usado três vezes na multiplicação, dá 27:</P>
           <Conta l={["@r{q}*@r{q}*@r{q} = 27", "q^{@p{3}} = 27", "q = @r{3} // #3*3*3 = 27#"]} />
           <P>E por que não dividi 27 por 3 pulos, como na PA? Na PA os pulos se somam, e 5 pulos iguais somando 25 são 5 cada um. Na PG eles se multiplicam. Se cada pulo valesse 9, os três dariam #9*9*9 = 729#, e não 27.</P>
+          <Fig>
+            <SomaOuProduto />
+          </Fig>
         </Ex>
         <P>Com quantidade **par** de pulos aparecem duas respostas. Se #a_1 = 5# e #a_3 = 45#, então #q^2 = 9#, e #q# pode ser 3 ou −3:</P>
         <Trechos
@@ -499,7 +506,16 @@ export function P3() {
             </Folha>
           </Fig>
           <Conta l={["2^{n - 1} = 2^9 // bases iguais, então os expoentes são iguais", "n - 1 = 9", "n = @p{10}"]} />
-          <P>De novo, 9 é a quantidade de pulos, e a posição é 10.</P>
+          <P>De novo, 9 é a quantidade de pulos, e a posição é 10. É o mesmo caminho de volta da PA, com a divisão no lugar da subtração:</P>
+          <Fig>
+            <Esteira
+              r="Ida: 9 pulos, 2 elevado a 9 é 512, vezes 3 é 1536. Volta: 1536, dividido por 3 é 512, contando as divisões por 2 são 9, mais 1 é 10"
+              l={[
+                { t: "da posição|ao termo", v: [10, 9, 512, 1536], o: ["-1", "2^9", "*3"], alvo: 3 },
+                { t: "do termo|à posição", v: [1536, 512, 9, 10], o: ["÷3", "conto ÷2", "+1"], alvo: 3 },
+              ]}
+            />
+          </Fig>
         </Ex>
         <P>E o 60, pertence? #60 ÷ 3 = 20#. Dividindo por 2: 20, 10, 5, e parou, pois 5 não é divisível por 2. Não cheguei a 1, então 20 não é potência de 2, e o 60 não está na PG. Se já na primeira divisão sobrar resto, como em 100 ÷ 3, nem preciso continuar.</P>
         <P>Para “o primeiro termo maior que 1.000”, eu volto à tabela: #1000 ÷ 3 = 333#, com resto. A primeira potência de 2 que passa de 333 é #2^9 = 512#, pois #2^8 = 256# ainda fica abaixo. São 9 pulos: 10ª posição, valendo 1.536.</P>
@@ -557,14 +573,35 @@ export function P3() {
         <Regra f="S_n = @f{a_1*(@r{q}^{@p{n}} - 1)}{@r{q} - 1}" />
         <Conta l={["S_5 = @f{3*(2^5 - 1)}{2 - 1}", "S_5 = 3*31", "S_5 = 93"]} />
         <P>Calma com o expoente. No termo geral era #n - 1#, e na soma é #n#. Por quê? O 96 da figura é o termo que viria **depois** do último somado. Eu somei 5 termos, e o 96 é o 6º: #3*2^5#. A soma usa esse termo seguinte, por isso o expoente tem um a mais.</P>
+        <Fig>
+          <TermoSeguinte />
+        </Fig>
         <Ex r="Com outras palavras">
-          <P>“Uma campanha arrecadou R$ 2 mil no primeiro dia e, a cada dia, o triplo do dia anterior. Quanto arrecadou **ao todo** nos 6 primeiros dias?”</P>
-          <P>“Ao todo” pede soma. #a_1 = 2#, #q = 3#, #n = 6#:</P>
+          <Marcado>{`Uma campanha arrecadou {R$ 2 mil|#a_1 = 2#} no primeiro dia e, a cada dia, {o triplo|#q = 3#} do dia anterior. Quanto arrecadou {ao todo|quer soma} {nos 6 primeiros dias|#n = 6#}?`}</Marcado>
+          <P>“Ao todo” pede soma, e na soma o expoente é o próprio 6:</P>
           <Conta l={["S_6 = @f{2*(3^6 - 1)}{3 - 1}", "S_6 = @f{2*728}{2} // #3^6 = 729#", "S_6 = 728"]} />
           <P>R$ 728 mil. Caso a pergunta fosse “no 6º dia”, seria um termo só: #2*3^5 = 486#, ou seja, R$ 486 mil.</P>
         </Ex>
         <P>Quando a PG desce, eu somo de trás para a frente. Em 48 + 24 + 12 + 6, a razão é 1/2, e a fórmula traz fração. Lendo ao contrário, 6 + 12 + 24 + 48, a razão é 2 e a soma é a mesma: #6*(2^4 - 1) = 90#.</P>
         <P>E se #q = 1#? A fórmula teria divisão por zero. Porém, nesse caso, todos os termos são iguais, e a soma é a quantidade vezes o termo: 5 + 5 + 5 + 5 = #4*5#.</P>
+      </Sec>
+
+      <Sec id="pg-escondida">
+        <P>{`Nas provas do Escrevente, a PG quase nunca vem limpa. Ela aparece com um número somado em cada termo, dividida em colunas ou dentro dos saltos. Aqui estão as duas primeiras formas; a dos saltos está na [[dif-pg]].`}</P>
+        <h4>Um número a mais em cada termo</h4>
+        <Ex>
+          <P>Qual é o 9º termo de 3, 5, 9, 17, 33, …?</P>
+          <P>{`#5 ÷ 3# e #9 ÷ 5# não dão o mesmo resultado, então não é PG. Porém os termos **quase** dobram: o dobro de 5 é 10, e veio 9; o dobro de 9 é 18, e veio 17. Quando quase dobra, eu tiro ou ponho 1 em todos e olho de novo:`}</P>
+          <Fig>
+            <MaisUm />
+          </Fig>
+          <P>{`A fila de baixo é PG, com #a_1 = 2# e #q = 2#. Faço a conta nela e só no fim devolvo o 1:`}</P>
+          <Conta l={["2*2^8 = 512 // o 9º da PG, com 8 pulos", "512 + 1 = 513 // o 9º da fila dada"]} />
+        </Ex>
+        <P>{`Como saber que número tirar? Eu olho as diferenças: 2, 4, 8, 16. Elas dizem a razão, que é 2. Depois comparo o primeiro termo com a potência mais próxima: 3 é #2 + 1#, 5 é #4 + 1#, 9 é #8 + 1#. O que sobra é igual em todos, e é ele que eu tiro.`}</P>
+        <h4>PG de razão 10</h4>
+        <P>{`Multiplicar por 10 acrescenta um zero. Então, em uma PG como 7, 70, 700, 7 000, a quantidade de zeros é a quantidade de pulos, e nem preciso de potência. O 6º termo tem 5 zeros: 700 000.`}</P>
+        <P>{`A banca usou isso em 2014 com quatro filas misturadas: 10, 11, 12, 13, 100, 110, 120, 130, 1 000. A pista é a quantidade de **algarismos** subir a cada quatro termos. A questão está resolvida na [[tj-pg]].`}</P>
       </Sec>
 
       <Sec id="pg-infinita">
@@ -579,10 +616,10 @@ export function P3() {
         <P>Uma aplicação que aparece em livro: a dízima 0,777… é 0,7 + 0,07 + 0,007 + …, uma PG com #a_1 = 0,7# e #q = 0,1#. A soma é #0,7 ÷ 0,9 = 7/9#.</P>
         <h4>Produto dos termos</h4>
         <P>{`Para multiplicar todos os termos de uma PG positiva, eu uso os pares das pontas, que têm o mesmo produto. Em 1, 2, 4, 8 são dois pares de 8, e #8*8 = 64#. Escrito para qualquer quantidade: #P_n = (a_1*a_n)^{n ÷ 2}#.`}</P>
-        <P>{`Nenhuma das 16 questões da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
+        <P>{`Nenhuma das 21 questões da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
       </Sec>
 
-      <Sec id="pg-pa" nova>
+      <Sec id="pg-pa">
         <P>As duas progressões fazem as mesmas perguntas. O que muda é a operação.</P>
         <Tab
           cab={["", "PA", "PG"]}

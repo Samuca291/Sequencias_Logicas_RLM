@@ -1,4 +1,5 @@
 import { emblemas } from "../emblemas";
+import { Incidencia, PassoOuDireto, Prova70 } from "../figuras";
 import { Fila, Folha, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
 
@@ -141,6 +142,18 @@ export function P1() {
             ["elemento de uma dada posição", "É a pergunta. A banca dá o lugar, por exemplo a 26ª posição, e quer saber quem está nele. Às vezes ela inverte: dá o elemento e pede a posição."],
           ]}
         />
+        <h4>Quanto isso pesa na prova</h4>
+        <P>{`A prova de 2025 teve 70 questões, e o edital de 2026 repete o formato: 16 de Português, 30 de Direito e 24 de conhecimentos gerais. Dentro dessas 24 estão as 7 de Raciocínio Lógico.`}</P>
+        <Fig>
+          <Prova70 />
+        </Fig>
+        <P>{`Esse último bloco não elimina ninguém sozinho, porém conta na nota final e na classificação. E sequência apareceu em todas as provas que eu consegui localizar desde 2017.`}</P>
+        <P>{`Aqui cada quadrado é uma questão de Raciocínio Lógico, e os escuros são de sequência:`}</P>
+        <Fig>
+          <Incidencia />
+        </Fig>
+        <p className="fonte">O edital vigente é o de nº 02/2026, para as circunscrições da 2ª à 10ª região, com prova marcada para 14/03/2027. Confira datas e retificações na página da VUNESP.</p>
+        <h4>O que caiu de verdade</h4>
         <P>{`Perceba que o edital não escreve PA nem PG. Porém, quando eu resolvi as provas, as duas estavam lá, dentro de sequências maiores. Veja o que caiu e o que resolveu cada questão:`}</P>
         <Tab
           cab={["Prova", "Começo da sequência", "O que resolveu"]}
@@ -155,15 +168,20 @@ export function P1() {
             ["2023", "1, 2, 4, 7, 9, … e 100, 97, 95, …", "a diferença entre as duas é **PA** de razão −4"],
             ["2023", "letras com um bloco cinza", "soma dos termos de uma **PA**"],
             ["2023", "20, 5, 4, 40, 10, 8, …", "três filas, cada uma **PA**"],
+            ["2023", "quadrados sombreados e com diagonais", "grupos de 3 peças, contados por **PA**"],
             ["2023", "1, 3, 9, 13, 25, 31, …", "quadrados dos ímpares"],
             ["2021", "45, 41, 42, 38, 40, 36, …", "duas filas com diferenças em **PA**"],
             ["2021", "heptágono com setas", "ciclo de 7 figuras"],
             ["2021", "1A2E3I4O5U6A …", "ciclo de 5 vogais"],
             ["2018", "1, 2, 3, 6, 7, 8, 21, …", "blocos com saltos em **PG** de razão 3"],
+            ["2018", "símbolo que muda de casa", "ciclo de 8 figuras, sobrepostas"],
             ["2017", "2, 3, 5, 9, 17, 33, …", "diferenças em **PG** de razão 2"],
+            ["2017", "4 figuras com 5 símbolos", "ciclo de 20 símbolos"],
+            ["2015", "−3, 1, −5, 3, −7, 5, …", "duas filas, cada uma **PA**"],
+            ["2014", "10; 11; 12; 13; 100; 110; …", "quatro filas, cada uma **PG** de razão 10"],
           ]}
         />
-        <P>{`Das 16, sete dependem de PA e duas de PG. É por isso que as duas ocupam a maior parte deste caderno. Eu resolvi as 16, linha por linha, na [[tjsp]].`}</P>
+        <P>{`Das 21, nove dependem de PA e três de PG. É por isso que as duas ocupam a maior parte deste caderno. Eu resolvi as 21, linha por linha, na [[tjsp]].`}</P>
       </Sec>
 
       <Sec id="termo">
@@ -221,6 +239,10 @@ export function P1() {
         <P>“A sequência é dada por #a_n = 2n + 3#, com #n# natural a partir de 1.” Aqui eu troco o #n# pela posição que me interessa:</P>
         <Conta solta l={["a_{@p{1}} = 2*@p{1} + 3 = 5", "a_{@p{2}} = 2*@p{2} + 3 = 7", "a_{@p{10}} = 2*@p{10} + 3 = 23 // fui direto ao 10º"]} />
         <P>Perceba que eu não passei pelo 9º para chegar ao 10º. Com a regra em palavras, um termo depende do anterior. Com a regra em #n#, cada termo depende só da própria posição.</P>
+        <Fig>
+          <PassoOuDireto />
+        </Fig>
+        <P>{`O “n natural a partir de 1” também tem função. Ele diz qual é o primeiro número que entra no lugar do #n#. Caso fosse “a partir de 0”, o primeiro termo seria #2*0 + 3 = 3#, e o 5 passaria a ser o segundo.`}</P>
         <P>(O ponto no meio da linha, em #2*10#, é o sinal de vezes. Vou usar esse ponto no caderno inteiro, para o “vezes” não se confundir com a letra x.)</P>
       </Sec>
 

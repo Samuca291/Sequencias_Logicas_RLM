@@ -37,6 +37,7 @@ export const partes: ParteInfo[] = [
       { id: "pa-soma", t: "Soma dos termos" },
       { id: "pa-termo-soma", t: "Termo ou soma: a palavra que decide" },
       { id: "pa-falta-n", t: "Quando a soma é dada" },
+      { id: "pa-duas", t: "Duas PAs ao mesmo tempo" },
     ],
   },
   {
@@ -55,6 +56,7 @@ export const partes: ParteInfo[] = [
       { id: "pg-meio", t: "O termo do meio e os pares das pontas" },
       { id: "pg-inserir", t: "Inserir meios geométricos" },
       { id: "pg-soma", t: "Soma dos termos" },
+      { id: "pg-escondida", t: "PG disfarçada" },
       { id: "pg-infinita", t: "Soma infinita e produto" },
       { id: "pg-pa", t: "PA e PG lado a lado" },
     ],
@@ -87,6 +89,7 @@ export const partes: ParteInfo[] = [
       { id: "contar", t: "Contar quantos aparecem" },
       { id: "giro", t: "Figuras que giram" },
       { id: "duas-mudancas", t: "Duas mudanças ao mesmo tempo" },
+      { id: "sobrepor", t: "Sobrepor figuras" },
       { id: "crescem", t: "Figuras que crescem" },
       { id: "letras", t: "Letras" },
       { id: "semana", t: "Dias da semana" },
@@ -99,6 +102,7 @@ export const partes: ParteInfo[] = [
     r: "Da palavra do enunciado para a conta no papel.",
     s: [
       { id: "palavras", t: "A palavra e a conta que ela pede" },
+      { id: "traduzir", t: "Palavras que escondem a pergunta" },
       { id: "quase-iguais", t: "Enunciados quase iguais" },
       { id: "formulas", t: "Folha de fórmulas" },
     ],
@@ -107,12 +111,13 @@ export const partes: ParteInfo[] = [
     n: 7,
     id: "tjsp",
     t: "Questões do TJSP no papel",
-    r: "Dezesseis questões de Escrevente, de 2017 a 2025, com o caminho inteiro.",
+    r: "Vinte e uma questões de Escrevente, de 2014 a 2025, e três da mesma banca para outros cargos.",
     s: [
       { id: "tj-pa", t: "PA escondida" },
       { id: "tj-pg", t: "PG escondida" },
       { id: "tj-quadrados", t: "Quadrados e regra própria" },
       { id: "tj-ciclos", t: "Ciclos" },
+      { id: "tj-outros", t: "Mesma banca, outros cargos" },
     ],
   },
   {

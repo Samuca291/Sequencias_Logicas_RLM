@@ -1,4 +1,5 @@
 import { emblemas } from "../emblemas";
+import { SomaAlgarismos, TodasDiferencas } from "../figuras";
 import { Arco, Caixa, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
 
@@ -256,6 +257,9 @@ export function P4() {
           </Fig>
           <P>Em vermelho estão as diferenças: 2, 3, 4, 5, 6. Elas crescem sempre 1, então formam uma PA. A próxima diferença é 7, e o próximo termo é #23 + 7 = 30#.</P>
           <P>Para o 20º termo eu saio do 3 e vou juntando diferenças. Da 1ª à 20ª caixa são 19 diferenças. Preciso da última delas e depois da soma de todas:</P>
+          <Fig>
+            <TodasDiferencas />
+          </Fig>
           <Conta l={["d_{19} = 2 + 18*1 = 20 // a 19ª diferença", "S_{19} = (2 + 20)*19 ÷ 2 = 209 // as 19 juntas", "a_{20} = 3 + 209 = 212"]} />
           <P>Por que 19 em uma linha e 18 na outra? São duas contagens encaixadas. Entre 20 termos há 19 diferenças. E para chegar à 19ª diferença, saindo da primeira, são 18 pulos.</P>
           <P>Eu confiro a montagem com um termo que já tenho. Para o 6º são 5 diferenças, de 2 a 6, que somam 20, e #3 + 20 = 23#. Está na lista.</P>
@@ -272,6 +276,7 @@ export function P4() {
           <P>A sequência não é PG: #7 ÷ 5# dá 1,4 e #11 ÷ 7# dá mais de 1,5. Quem está em PG são as diferenças: 2, 4, 8, 16. A seguinte é 32, e o termo é #35 + 32 = 67#.</P>
         </Ex>
         <P>Há outra leitura para essa mesma fila: o dobro do anterior, menos 3. Teste: #2*5 - 3 = 7#, #2*7 - 3 = 11#, #2*11 - 3 = 19#. Também explica todos os termos e também chega a 67. Quando duas regras servem para a fila inteira, eu fico com a que dá menos conta.</P>
+        <P>{`Para uma posição distante, a segunda leitura não ajuda, pois ela obriga a passar por todos os termos. Aí eu somo as diferenças. O 12º termo de 5, 7, 11, 19, … é o 5 mais 11 diferenças em PG, 2, 4, 8, …, que somam #2*(2^{11} - 1) = 4094#. O 12º termo é #5 + 4094 = 4099#.`}</P>
       </Sec>
 
       <Sec id="revezam">
@@ -402,6 +407,9 @@ export function P4() {
         <Ex>
           <P>Qual é o próximo termo de 13, 17, 25, 32, 37, 47, …?</P>
           <P>As diferenças são 4, 8, 7, 5, 10. Parecem soltas. Eu olho para os algarismos de cada termo: no 13, #1 + 3 = 4#. No 17, #1 + 7 = 8#. No 25, #2 + 5 = 7#. São exatamente as diferenças.</P>
+          <Fig>
+            <SomaAlgarismos />
+          </Fig>
           <P>Cada termo é o anterior mais a soma dos algarismos dele. No 47, #4 + 7 = 11#, e o próximo é #47 + 11 = 58#.</P>
         </Ex>
         <Ex r="EX.">

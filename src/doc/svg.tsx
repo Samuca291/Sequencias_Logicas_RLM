@@ -344,9 +344,19 @@ export function Colunas({
 /* Formas dos ciclos                                                   */
 /* ------------------------------------------------------------------ */
 
-export type NomeForma = "tri" | "cir" | "qua" | "los" | "est" | "triv" | "cirv" | "quav" | "losv" | "estv";
+export type NomeForma = "tri" | "cir" | "qua" | "los" | "est" | "triv" | "cirv" | "quav" | "losv" | "estv" | "pau" | "our" | "cop" | "esp";
+
+/* Naipes desenhados em um quadrado de 20 por 20, com centro no zero. */
+const bola = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const NAIPE: Record<string, string> = {
+  pau: `${bola(0, -5, 4.7)}${bola(-5.2, 2.4, 4.7)}${bola(5.2, 2.4, 4.7)}M-1.8 -4L-1.6 3L-3.2 10H3.2L1.6 3L1.8 -4Z`,
+  our: "M0 -10.5L7.6 0L0 10.5L-7.6 0Z",
+  cop: "M0 9.5C-4 5 -10 1.5 -10 -4C-10 -7.6 -7.6 -9.4 -5 -9.4C-2.6 -9.4 -0.9 -7.8 0 -5.6C0.9 -7.8 2.6 -9.4 5 -9.4C7.6 -9.4 10 -7.6 10 -4C10 1.5 4 5 0 9.5Z",
+  esp: "M0 -10.5C4 -5.5 9.8 -1.5 9.8 3.2C9.8 6.2 7.6 7.8 5.2 7.8C3.4 7.8 1.9 7 1.2 5.6L3 10.2H-3L-1.2 5.6C-1.9 7 -3.4 7.8 -5.2 7.8C-7.6 7.8 -9.8 6.2 -9.8 3.2C-9.8 -1.5 -4 -5.5 0 -10.5Z",
+};
 
 export function Forma({ n, x, y, r = 9 }: { n: NomeForma; x: number; y: number; r?: number }) {
+  if (n in NAIPE) return <path d={NAIPE[n]} transform={`translate(${x} ${y}) scale(${r / 10})`} fill={cor.tinta} />;
   const vazia = n.endsWith("v");
   const base = vazia ? n.slice(0, -1) : n;
   const p = { fill: vazia ? cor.papel : cor.tinta, stroke: cor.tinta, strokeWidth: 1.7, strokeLinejoin: "round" as const };
@@ -364,7 +374,7 @@ export function Forma({ n, x, y, r = 9 }: { n: NomeForma; x: number; y: number; 
   return <path d={"M" + pts.map(([a, b]) => `${(x + a * r).toFixed(1)} ${(y + b * r).toFixed(1)}`).join("L") + "Z"} {...p} />;
 }
 
-const NOMES: Record<string, string> = { tri: "triângulo", cir: "círculo", qua: "quadrado", los: "losango", est: "estrela" };
+const NOMES: Record<string, string> = { tri: "triângulo", cir: "círculo", qua: "quadrado", los: "losango", est: "estrela", pau: "paus", our: "ouros", cop: "copas", esp: "espadas" };
 
 export function FormaTexto({ nome }: { nome: NomeForma }) {
   const v = nome.endsWith("v");

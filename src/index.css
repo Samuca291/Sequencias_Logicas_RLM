@@ -107,6 +107,35 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 .folha { display: block; width: 100%; height: auto; font-family: var(--font-texto); }
 .forma { display: inline-block; width: 1.02em; height: 1.02em; vertical-align: -0.16em; }
 
+/* pergunta curta no fim da seção */
+.vez { position: relative; margin: 1.25rem 0 0.4rem; padding: 0.8rem 1.1rem 0.85rem; border: 2px solid var(--color-tinta); }
+.vez p { margin: 0; }
+.vez summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vez summary:hover { color: var(--color-azul); }
+.vez details { margin-bottom: -0.35rem; }
+.vez details[open] { margin-bottom: 0; }
+.respostas h4 { margin: 0 0 0.4rem; font: 700 1.1rem/1.25 var(--font-titulo); }
+.respostas ol { margin: 0; padding: 0; list-style: none; }
+.respostas li { position: relative; padding: 0.3rem 0 0.3rem 3rem; border-bottom: 1px solid var(--color-grade); font-size: 0.93rem; line-height: 1.42; }
+.respostas li > b { position: absolute; left: 0; font: 700 0.93rem/1.42 var(--font-titulo); color: var(--color-azul); }
+
+/* enunciado com anotação embaixo */
+.doc .marcado { margin: 0.3rem 0 1rem; padding: 0.85rem 1.1rem 0.75rem; background: var(--color-claro); line-height: 1.75; }
+.marcado .alvo { display: inline-block; vertical-align: top; text-align: center; margin: 0 0.1rem; line-height: 1.55; }
+.marcado .alvo mark { display: block; padding: 0.02em 0.3em; }
+.marcado .alvo small { display: block; margin: 0.1rem 0 0.3rem; font: 500 0.8rem/1.2 var(--font-titulo); color: var(--color-verm); }
+
+/* conta que escapa e conta certa */
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; margin: 0.6rem 0 1.05rem; padding-top: 0.55rem; border-top: 2px solid var(--color-tinta); }
+.dupla .titulo { display: block; font: 700 0.93rem/1.25 var(--font-titulo); }
+.dupla .conta-dupla { display: inline-block; margin: 0.2rem 0 0.25rem; font-size: 1.2rem; line-height: 1.5; font-weight: 600; }
+.dupla .riscada { color: var(--color-verm); }
+.dupla p { margin: 0; line-height: 1.42; }
+.dupla .porque { grid-column: 1 / -1; margin-top: 0.55rem; }
+
+.mudou { position: relative; margin: 0.9rem 0 0.6rem; padding-top: 0.55rem; border-top: 1px solid var(--color-tinta); }
+.mudou p { margin-bottom: 0.4rem; }
+
 .passos { margin: 0.2rem 0 1rem; padding: 0; list-style: none; counter-reset: passo; }
 .passos li { position: relative; margin: 0 0 0.5rem; padding-left: 2.1rem; counter-increment: passo; line-height: 1.48; }
 .passos li::before { content: counter(passo); position: absolute; left: 0; top: 0.02em; font: 700 1.12rem/1.3 var(--font-titulo); color: var(--color-azul); }
@@ -175,6 +204,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .trechos > div { grid-template-columns: 1fr; padding: 0.35rem 0; }
   .abertura { margin-inline: -1.25rem; padding-inline: 1.25rem; }
   .abertura h2 { font-size: 2.1rem; }
+  .dupla { grid-template-columns: 1fr; gap: 0.8rem; }
   .abertura .emblema { display: none; }
   .doc table { min-width: 31rem; }
   .pares > div, .fichas { grid-template-columns: 1fr; }
@@ -275,6 +305,17 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .ficha dl > div { padding: 0.5rem 0.7rem 0.55rem; }
   .ficha dd { font-size: 1.26rem; }
   .pagina-nova { break-before: page; }
+
+  .vez details { display: none; }
+  .resposta { break-before: avoid; }
+  .vez { break-before: avoid; margin-top: 1rem; }
+  .vez, .marcado, .dupla, .mudou p, .respostas li { break-inside: avoid; }
+  .vez .rot { top: 0.8rem; left: calc(-1 * var(--margem) - 2px); }
+  .mudou .rot { top: 0.6rem; }
+  .respostas { margin: 1.8rem 0 0; }
+  .respostas ol { columns: 2; column-gap: 9mm; }
+  .respostas li { padding-left: 2.4rem; font-size: 0.88rem; }
+  .respostas h4, .ex > p:first-of-type, .conta + .n { break-after: avoid; }
 
   .rot { position: absolute; top: 0.12rem; left: calc(-1 * var(--margem)); width: calc(var(--margem) - 5mm); margin: 0; }
   .questao .rot { top: 0.8rem; }

@@ -1,6 +1,7 @@
 import { emblemas } from "../emblemas";
+import { QCadeias, QDoisDoze, QMenosTres, QOnzeMil, QParaTras, QPaus, QPorDez, QVinte } from "../questoesNovas";
 import { Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
-import { Conta, Fig, P, Parte, Questao, Resposta, Sec, Trechos } from "../texto";
+import { Conta, Fig, Mudou, P, Parte, Questao, Resposta, Sec, Trechos } from "../texto";
 import { DoisNiveis } from "./P4";
 
 /* ---------------------------- figuras ---------------------------- */
@@ -291,7 +292,7 @@ function DuasLinhas2021() {
   );
 }
 
-function Pares({ h, r }: { h: ([string, number | string, string, number | string, boolean?, boolean?] | null)[]; r: string }) {
+export function Pares({ h, r }: { h: ([string, number | string, string, number | string, boolean?, boolean?] | null)[]; r: string }) {
   const w = 560 / h.length;
   return (
     <Folha h={170} r={r}>
@@ -480,7 +481,7 @@ export function P7() {
     <Parte n={7} emblema={emblemas[6]}>
       <Sec id="tj-pa">
         <P>{`Em nenhuma destas a banca escreveu “progressão aritmética”. Em todas, a conta que resolve é a da Parte 2. Vale tentar cada enunciado antes de ler a resolução.`}</P>
-        <p className="fonte">Conferi os enunciados nos cadernos da VUNESP de 2021 a 2025. Os de 2017 e 2018 vieram de sites que reproduzem as provas. A ordem das alternativas muda conforme a versão do caderno.</p>
+        <p className="fonte">Os enunciados de 2021 a 2025 foram conferidos nos cadernos da VUNESP. Os de 2014 a 2018 e os de outros cargos vieram de sites que reproduzem as provas, e as figuras foram redesenhadas a partir deles. A ordem das alternativas muda conforme a versão do caderno.</p>
 
         <Questao
           n={1}
@@ -496,6 +497,7 @@ export function P7() {
           <Conta solta l={["200 ÷ 2 = 100 pulos // para o 200 virar 0", "100 + 1 = 101ª linha // pulos mais 1"]} />
           <P>O 0 abre a 101ª linha. Antes dela há 100 linhas completas, com 3 números cada: 300 posições. O próximo lugar é o 301.</P>
           <Resposta>Alternativa D.</Resposta>
+          <Mudou l={[["“O número 1 aparece em que posições?”", "Agora interessam as colunas ímpares. O 207 vira 1 com 103 pulos: 104ª linha, 2º lugar, posição #103*3 + 2 = 311#. O 209 vira 1 com 104 pulos: posição #104*3 + 3 = 315#. São duas posições. Já o 0, que é par, aparece uma vez só, como diz o enunciado."], ["“Qual é o 245º termo?”", "#245 ÷ 3 = 81#, resto 2: 82ª linha, 2ª coluna. #207 - 81*2 = 45#."]]} />
         </Questao>
 
         <Questao
@@ -518,6 +520,7 @@ export function P7() {
           <Conta l={["100 + 60*3 = 280"]} />
           <P>Algarismos do 280: 2, 8, 0. O segundo é 8.</P>
           <Resposta>Alternativa A.</Resposta>
+          <Mudou l={[["“O 100º termo de B é”", "#100 - 63 = 37#, e #37 ÷ 3 = 12#, resto 1. É o 1º algarismo do 13º número de três algarismos, #100 + 12*3 = 136#. Resposta: 1."]]} />
         </Questao>
 
         <Questao
@@ -535,6 +538,7 @@ export function P7() {
           <P>Com 13 pulos paro em 107, antes do 112. Com 14 pulos, em 114, que já passou. São 14 pulos: 15ª posição.</P>
           <P>A alternativa C é o 14, a quantidade de pulos. Voltando ao enunciado, ele pediu a posição.</P>
           <Resposta>Alternativa B.</Resposta>
+          <Mudou l={[["“O primeiro termo maior do que 5”", "5 é 140/28. #(140 - 16) ÷ 7 = 17#, resto 5. Com 18 pulos passa: 19ª posição."]]} />
         </Questao>
 
         <Questao
@@ -560,6 +564,7 @@ export function P7() {
           </Fig>
           <P>3 na 25ª, 1 na 26ª, 5 na 27ª. A menor é a da 26ª. O 25 está entre as alternativas para quem para no último valor positivo.</P>
           <Resposta>Alternativa E.</Resposta>
+          <Mudou l={[["“Qual é a diferença entre os termos da posição 20?”", "É só o 20º termo da PA das diferenças: #99 - 19*4 = 23#."]]} />
         </Questao>
 
         <Questao
@@ -579,6 +584,7 @@ export function P7() {
           </Fig>
           <P>Embaixo do C é a 14ª figura dessa volta. #88 + 14 = 102#.</P>
           <Resposta>Alternativa C.</Resposta>
+          <Mudou l={[["“Como é a 100ª figura?”", "#100 - 88 = 12#. É a 12ª da volta de nove letras, com o bloco embaixo do A."]]} />
         </Questao>
 
         <Questao
@@ -595,6 +601,7 @@ export function P7() {
           <Conta solta l={["K = 9*5 = 45 // 9ª linha", "L = 9*4 = 36", "M = 13*5 = 65 // #260 ÷ 20 = 13#, 13ª linha", "N = 13*4 = 52"]} />
           <P>Somando: #45 + 36 + 65 + 52 = 198#. Aqui não precisei tirar 1 da linha, pois a coluna começa no próprio 20, e múltiplo já conta a partir do primeiro.</P>
           <Resposta>Alternativa D.</Resposta>
+          <Mudou l={[["“Qual é o 50º termo?”", "#50 ÷ 3 = 16#, resto 2: 17ª linha, 2ª coluna. #17*5 = 85#."]]} />
         </Questao>
 
         <Questao
@@ -612,13 +619,17 @@ export function P7() {
           <P>**Posição 26.** Par, fila escura: #26 ÷ 2 = 13#. Preciso do 13º da branca e depois tiro 4. A branca segue com +7 e +8: #60 + 7 = 67#, #67 + 8 = 75#. Então o 13º da escura é #75 - 4 = 71#.</P>
           <Conta l={["60 + 71 = 131"]} />
           <Resposta>Alternativa E.</Resposta>
+          <Mudou l={[["“O elemento da posição 24”", "Par: #24 ÷ 2 = 12º# da fila escura. O 12º da branca é 67, então a resposta é #67 - 4 = 63#."]]} />
         </Questao>
+
+        <QCadeias n={8} />
+        <QMenosTres n={9} />
       </Sec>
 
       <Sec id="tj-pg">
-        <P>Nestas duas, a PG não está nos termos. Está nos saltos entre eles.</P>
+        <P>{`Nas duas primeiras, a PG não está nos termos. Está nos saltos entre eles. Na terceira, ela está nas colunas.`}</P>
         <Questao
-          n={8}
+          n={10}
           fonte="TJSP 2017"
           enun={["Na sequência numérica 2, 3, 5, 9, 17, 33, 65, 129, …, mantida a ordem preestabelecida, o próximo elemento é"]}
           alt={["273.", "257.", "249.", "281.", "265."]}
@@ -630,10 +641,11 @@ export function P7() {
           <Conta l={["129 + 128 = 257"]} />
           <P>Outra leitura: cada termo é o dobro do anterior menos 1. #2*129 - 1 = 257#. As duas concordam.</P>
           <Resposta>Alternativa B.</Resposta>
+          <Mudou l={[["“Qual é o 10º termo?”", "Do 1º ao 10º são 9 diferenças: 1, 2, 4, …, 256. A soma é #2^9 - 1 = 511#, e #2 + 511 = 513#."]]} />
         </Questao>
 
         <Questao
-          n={9}
+          n={11}
           fonte="TJSP 2018 (interior), questão 92"
           enun={["Na sequência numérica 1, 2, 3, 6, 7, 8, 21, 22, 23, 66, 67, 68, …, os termos se sucedem segundo um padrão. Mantido o padrão, o décimo quarto termo é o número"]}
           alt={["229.", "308.", "282.", "255.", "202."]}
@@ -645,12 +657,15 @@ export function P7() {
           <P>Os saltos 5, 15, 45 formam uma PG de razão 3. O próximo é 135, e o 5º bloco começa em #66 + 135 = 201#.</P>
           <P>Agora a posição. #14 ÷ 3 = 4#, resto 2: passaram 4 blocos e o 14º termo é o 2º do 5º bloco. O bloco é 201, 202, 203.</P>
           <Resposta>202, alternativa E.</Resposta>
+          <Mudou l={[["“O vigésimo termo”", "#20 ÷ 3 = 6#, resto 2: 2º número do 7º bloco. Os blocos abrem em 201, #201 + 405 = 606# e #606 + 1215 = 1821#. O 2º é 1.822."]]} />
         </Questao>
+
+        <QPorDez n={12} />
       </Sec>
 
       <Sec id="tj-quadrados">
         <Questao
-          n={10}
+          n={13}
           fonte="TJSP 2023 (capital), questão 94"
           enun={["A sequência a seguir foi criada com um padrão lógico: 1, 3, 9, 13, 25, 31, 49, 57, …", "Nessa sequência, a diferença entre o menor termo maior que 1 000 e o maior termo menor que 1 000 é"]}
           alt={["119.", "108.", "87.", "96.", "128."]}
@@ -667,10 +682,11 @@ export function P7() {
           <Conta l={["1089 - 993 = 96"]} />
           <P>Quem esquece o 993 faz #1089 - 961 = 128#, que é a alternativa E.</P>
           <Resposta>Alternativa D.</Resposta>
+          <Mudou l={[["“Qual é o 15º termo?”", "15 é ímpar: #(15 + 1) ÷ 2 = 8º# quadrado de ímpar. O 8º ímpar é 15, e #15*15 = 225#."]]} />
         </Questao>
 
         <Questao
-          n={11}
+          n={14}
           fonte="TJSP 2024 (interior), questão 99"
           enun={["Considere a sequência de números a seguir: 400, 420, 361, 380, 324, 342, 289, …, 9, 12, 4, 6, 1, 2, 0, 0.", "Seguindo o mesmo padrão lógico de formação, o décimo nono termo menos o vigésimo quarto termo é igual a"]}
           alt={["34.", "31.", "25.", "37.", "28."]}
@@ -686,10 +702,11 @@ export function P7() {
           <P>**24º termo.** Par, a outra fila: #24 ÷ 2 = 12#. São 11 pulos para baixo: #20 - 11 = 9#. O termo é #81 + 9 = 90#.</P>
           <Conta l={["121 - 90 = 31"]} />
           <Resposta>Alternativa B.</Resposta>
+          <Mudou l={[["“O décimo termo”", "Par: 5º da fila de baixo. O número da vez é #20 - 4 = 16#, e o termo é #16*16 + 16 = 272#."]]} />
         </Questao>
 
         <Questao
-          n={12}
+          n={15}
           fonte="TJSP 2024 (capital), questão 92"
           enun={[
             "O padrão lógico de formação de uma sequência de números inteiros, cujo primeiro elemento é um inteiro aleatório, é definido por uma regra específica, aplicada a todos os seus termos, para a determinação do termo seguinte. Essa regra estabelece, conforme sua satisfação ou violação, qual operação deve ser realizada no termo atual para determinar o termo seguinte.",
@@ -713,12 +730,13 @@ export function P7() {
           </Fig>
           <P>Último é o 21º, penúltimo o 20º, **antepenúltimo** o 19º. #49 - 8 = 41#.</P>
           <Resposta>Alternativa B.</Resposta>
+          <Mudou l={[["“E se o primeiro termo fosse 100?”", "100 não divide por 6, então tira 1 até 96: 100, 99, 98, 97, 96. O 96 divide, e o 6º termo é 16."]]} />
         </Questao>
       </Sec>
 
       <Sec id="tj-ciclos">
         <Questao
-          n={13}
+          n={16}
           fonte="TJSP 2024 (interior), questão 93"
           enun={["A sequência de letras a seguir foi criada com um padrão lógico de formação e utiliza apenas as cinco primeiras letras do alfabeto.", "ABCDE EDCB BCDEA AEDC CDEAB BAED DEABC …", "As quatro letras que ocupam as posições de 60ª a 63ª são, nesta ordem,"]}
           alt={["A E D C", "B A E D", "C B A E", "D C B A", "E D C B"]}
@@ -731,10 +749,11 @@ export function P7() {
           <P>Passaram 6 pares, 54 letras. O resto 6 cai na 6ª letra do 7º par, que é a primeira do bloco de 4. Então as posições 60 a 63 são esse bloco inteiro.</P>
           <P>Com que letra começa o 7º par? São cinco letras, então o 6º par volta a começar com A, e o 7º começa com B: B C D E A, A E D C.</P>
           <Resposta>A E D C, alternativa A.</Resposta>
+          <Mudou l={[["“Qual é a 100ª letra?”", "#100 ÷ 9 = 11#, resto 1: 1ª letra do 12º par. Os pares abrem em A, B, C, D, E, A, …, e #12 ÷ 5# deixa resto 2. É o B."]]} />
         </Questao>
 
         <Questao
-          n={14}
+          n={17}
           fonte="TJSP 2024 (capital), questão 100"
           enun={["Considere a sequência de letras, criada com cinco letras e um único padrão lógico: J K L N J K M N J L M N K L M J K L N J K M N J L M N K L M J K L N…", "Considerando da 99ª letra da sequência até a 158ª, a quantidade de vezes que aparece a letra M é igual a"]}
           alt={["11.", "9.", "10.", "13.", "12."]}
@@ -747,10 +766,11 @@ export function P7() {
           <Conta l={["158 - 99 + 1 = 60", "60 ÷ 15 = 4 // resto 0, quatro blocos exatos", "4*3 = 12"]} />
           <P>A 99ª não abre um bloco. Isso atrapalha? Não, pois 60 letras seguidas dão exatamente quatro voltas no ciclo, e cada volta passa pelas 3 letras M, não importa de onde eu saia.</P>
           <Resposta>Alternativa E.</Resposta>
+          <Mudou l={[["“Quantas letras M há nas 100 primeiras?”", "#100 ÷ 15 = 6#, resto 10. São #6*3 = 18# nos blocos, e as 10 primeiras letras do bloco, J K L N J K M N J L, têm mais uma. Total 19."]]} />
         </Questao>
 
         <Questao
-          n={15}
+          n={18}
           fonte="TJSP 2021, questão 97"
           enun={["A sequência das figuras a seguir é infinita e seus sete primeiros termos se repetem, sempre na mesma ordem e com o mesmo padrão de formação.", "Se forem sobrepostos, um exatamente sobre o outro, o 10º, o 18º e o 42º termos, o único vértice da figura resultante que ficará sem ter uma seta apontando para ele é"]}
           fig={<SeteHeptagonos />}
@@ -764,10 +784,11 @@ export function P7() {
             <Sobrepostos />
           </Fig>
           <Resposta>O do topo, alternativa D.</Resposta>
+          <Mudou l={[["“Se forem sobrepostos o 14º e o 15º termos…”", "#14 ÷ 7# deixa resto 0, igual à 7ª. #15 ÷ 7# deixa resto 1, igual à 1ª, que tem as duas setas no vértice do topo."]]} />
         </Questao>
 
         <Questao
-          n={16}
+          n={19}
           fonte="TJSP 2021, questão 98"
           enun={["A sequência a seguir foi criada com um padrão. Os números seguidos por um espaço tracejado são antecedidos por uma vogal, e o número antecedido por um espaço tracejado é seguido por uma vogal.", "1A2E3I4O5U6A7E8I9O10U11A12E … 35_ … 41_ … 59_ … 67_ … _70 … E98I99O100", "As letras que ocuparão os espaços tracejados, na ordem em que aparecem, são"]}
           alt={["UAOEO", "UAIEO", "EAIUO", "UAEIO", "AUIEI"]}
@@ -784,7 +805,18 @@ export function P7() {
           <Conta solta l={["35 -> resto 0 // U", "41 -> resto 1 // A", "59 -> resto 4 // O", "67 -> resto 2 // E"]} />
           <P>No último, o traço está **antes** do 70: “_70”. A vogal que vem antes do 70 é a que vem depois do 69. #69 ÷ 5# deixa resto 4: O. Se eu usasse o 70, daria U.</P>
           <Resposta>U A O E O, alternativa A.</Resposta>
+          <Mudou l={[["“E o traço de 100_?”", "O número vem antes do traço, então uso o próprio 100: resto 0, vogal U."]]} />
         </Questao>
+
+        <QPaus n={20} />
+        <QVinte n={21} />
+      </Sec>
+
+      <Sec id="tj-outros">
+        <P>{`Estas três são da VUNESP, porém não são de Escrevente. Duas são do próprio TJSP, para Oficial de Justiça, e uma é de prefeitura. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
+        <QOnzeMil n={22} />
+        <QDoisDoze n={23} />
+        <QParaTras n={24} />
       </Sec>
     </Parte>
   );

@@ -56,6 +56,7 @@ const pa: Item[] = [
   { e: ["Um auditório tem 20 fileiras. A primeira tem 14 cadeiras, e cada fileira seguinte tem 2 cadeiras a mais que a da frente. O total de cadeiras do auditório é"], a: ["52.", "660.", "640.", "680.", "1.040."], g: 1, r: "“Total” pede soma, e a soma pede o último termo: #a_{20} = 14 + 19*2 = 52#. Depois #(14 + 52)*10 = 660#." },
   { e: ["O primeiro ônibus de uma linha sai às 6h10, e os seguintes saem de 25 em 25 minutos. O 14º ônibus sai às"], a: ["11h10.", "11h25.", "11h35.", "12h00.", "12h25."], g: 2, r: "13 pulos de 25 minutos são 325 minutos, ou 5h25. #6h10 + 5h25 = 11h35#. Com 14 pulos daria 12h00." },
   { e: ["Uma rua reta de 240 m receberá postes de 15 em 15 metros, com um poste em cada ponta. Uma pista circular de 240 m receberá postes com o mesmo espaçamento. A rua e a pista terão, respectivamente,"], a: ["16 e 16 postes.", "16 e 17 postes.", "15 e 16 postes.", "17 e 17 postes.", "17 e 16 postes."], g: 4, r: "#240 ÷ 15 = 16# vãos nos dois casos. Na rua, um poste a mais que vãos: 17. Na pista, a volta fecha e empata: 16." },
+  { e: ["As sequências (3, 8, 13, 18, …) e (4, 10, 16, 22, …) são PAs. O segundo número que aparece nas duas é"], a: ["28.", "34.", "43.", "58.", "88."], g: 3, r: "Escrevendo as duas, o primeiro encontro é 28. O seguinte vem depois do MMC de 5 e 6, que é 30: #28 + 30 = 58#. O 28 é o primeiro, e ele pediu o segundo." },
 ];
 
 const pg: Item[] = [
@@ -67,6 +68,8 @@ const pg: Item[] = [
   { e: ["A soma dos 8 primeiros termos da PG (2, 4, 8, …) é"], a: ["254.", "256.", "512.", "510.", "1.022."], g: 3, r: "#2*(2^8 - 1) ÷ (2 - 1) = 2*255 = 510#. O 256 é só o 8º termo." },
   { e: ["Na PG (3, 9, 27, …), o número 2.187 ocupa a posição"], a: ["7ª.", "6ª.", "8ª.", "9ª.", "729ª."], g: 0, r: "#2187 ÷ 3 = 729#, e #729 = 3^6#. São 6 pulos: 7ª posição." },
   { e: ["Uma PA e uma PG, ambas crescentes, começam com 4 e têm o mesmo segundo termo. O terceiro termo da PG é 36. O terceiro termo da PA é"], a: ["12.", "16.", "28.", "36.", "20."], g: 4, r: "Na PG, #x^2 = 4*36 = 144#, então #x = 12#. Na PA: 4, 12, e #r = 8#. O terceiro é 20." },
+  { e: ["Na sequência (5; 6; 7; 50; 60; 70; 500; 600; 700; …), o 14º termo é"], a: ["6 000.", "50 000.", "60 000.", "70 000.", "600 000."], g: 2, r: "Três filas, cada uma PG de razão 10. #14 ÷ 3 = 4#, resto 2: 2º número da 5ª linha. São 4 pulos, então o 6 ganha 4 zeros: 60 000." },
+  { e: ["O 11º termo da sequência 2, 5, 11, 23, 47, … é"], a: ["1.535.", "3.071.", "3.072.", "3.069.", "6.143."], g: 1, r: "Somando 1 em cada um: 3, 6, 12, 24, 48, uma PG de razão 2. O 11º dela é #3*2^{10} = 3072#, e o da fila é 1 a menos: 3.071. O 3.072 é de quem esqueceu de tirar o 1." },
 ];
 
 const outras: Item[] = [
@@ -80,6 +83,7 @@ const outras: Item[] = [
   { e: ["Hexágonos são montados com palitos, lado a lado em fila, e cada hexágono novo aproveita um palito do anterior, como na figura. Com exatamente 96 palitos, a fila terá"], a: ["16 hexágonos.", "18 hexágonos.", "20 hexágonos.", "19 hexágonos.", "21 hexágonos."], g: 3, r: "6, 11, 16: PA de razão 5. #(96 - 6) ÷ 5 = 18# pulos, então 19 hexágonos.", fig: <Hexagonos /> },
   { e: ["Hoje é segunda-feira. Daqui a 200 dias será"], a: ["quarta-feira.", "quinta-feira.", "sábado.", "domingo.", "sexta-feira."], g: 4, r: "“Daqui a” dá os pulos: #200 ÷ 7 = 28#, resto 4. Segunda mais 4 dias é sexta." },
   { e: ["Considerando o alfabeto de 26 letras, a próxima letra da sequência B, D, G, K, P, … é"], a: ["T.", "U.", "V.", "W.", "X."], g: 2, r: "2, 4, 7, 11, 16: os pulos são 2, 3, 4, 5, e o próximo é 6. #16 + 6 = 22#, letra V." },
+  { e: ["Uma sequência de figuras repete as seis primeiras, sempre na mesma ordem. Sobrepor a 100ª, a 75ª e a 48ª figuras é o mesmo que sobrepor"], a: ["a 4ª, a 3ª e a 1ª.", "a 4ª, a 3ª e a 6ª.", "a 4ª, a 5ª e a 6ª.", "a 6ª, a 5ª e a 4ª.", "a 2ª, a 3ª e a 6ª."], g: 1, r: "#100 ÷ 6# deixa resto 4, #75 ÷ 6# deixa resto 3 e #48 ÷ 6# deixa resto 0, que é a última do bloco, a 6ª." },
 ];
 
 const Lista = ({ l, ini }: { l: Item[]; ini: number }) => (

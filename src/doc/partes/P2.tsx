@@ -1,6 +1,7 @@
 import { emblemas } from "../emblemas";
+import { Acumula, Esteira, NivelaImpar, TermoZero, TermosComuns, XisTermos } from "../figuras";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
-import { Conta, Ex, Fig, P, Parte, Passos, Regra, Sec, Tab, Trechos } from "../texto";
+import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Passos, Regra, Sec, Tab, Trechos } from "../texto";
 
 /* ---------------------------- figuras ---------------------------- */
 
@@ -377,7 +378,10 @@ export function P2() {
         </Ex>
         <P>No papel, eu acho a razão escolhendo um termo e tirando dele o que veio **antes**:</P>
         <Conta l={["r = a_2 - a_1", "r = 7 - 3", "r = @r{4}"]} />
-        <P>E se eu inverter e fizer 3 − 7? Dá −4. O sinal de menos diria que a fila está descendo, e ela está subindo. Por isso o termo da direita vem primeiro na conta: quem chegou menos quem estava antes.</P>
+        <Dupla
+          ruim={["3 - 7 = -4", "Comecei por quem estava antes. O sinal de menos diz que a fila desce, e ela está subindo."]}
+          bom={["7 - 3 = 4", "Comecei por quem chegou. O termo da direita vem primeiro na conta."]}
+        />
         <P>Agora um caso que quase serve: 3, 7, 11, 16. As diferenças são 4, 4 e 5. As duas primeiras concordam e a última não. Faltou o “sempre o mesmo número”, então não é PA. Uma diferença só que fuja já derruba a sequência inteira.</P>
         <h4>Quando os números são negativos</h4>
         <P>Na PA −9, −6, −3, 0, 3, a conta fica assim:</P>
@@ -418,7 +422,11 @@ export function P2() {
           </Folha>
         </Fig>
         <Conta l={["a_{@p{20}} = 3 + @p{19}*@r{4}", "a_{20} = 3 + 76 // a multiplicação vem antes da soma", "a_{20} = 79"]} />
-        <P>Por que multiplicar antes? Se eu fizesse 3 + 19 primeiro, o 3 entraria na multiplicação também e seria contado quatro vezes. Ele entra uma vez só, no começo.</P>
+        <P>Por que multiplicar antes de somar? Compare:</P>
+        <Dupla
+          ruim={["(3 + 19)*4 = 88", "O 3 entrou na multiplicação e foi contado quatro vezes."]}
+          bom={["3 + 19*4 = 79", "O 3 entra uma vez só, no começo. Quem se repete é o pulo."]}
+        />
         <P>Escrevendo isso para qualquer posição, temos o **termo geral** da PA:</P>
         <Regra f="a_n = a_1 + (@p{n - 1})*@r{r}" />
         <Trechos
@@ -431,17 +439,16 @@ export function P2() {
         />
         <P>Se eu usasse 20 pulos, pararia no 21º termo, que é 83. Para saber se o #n - 1# entrou certo, eu testo a conta com um termo que já está na lista: #a_4 = 3 + 3*4 = 15#. O 15 está mesmo na 4ª caixa.</P>
         <Ex r="Com outras palavras">
-          <P>“Uma unidade digitalizou 3 processos no primeiro dia de um mutirão. A cada dia, digitalizou 4 a mais que no dia anterior. Quantos processos digitalizou no 20º dia?”</P>
-          <Trechos
-            l={[
-              ["3 processos no primeiro dia", "É o #a_1#."],
-              ["4 a mais que no dia anterior", "“A mais” pede soma, e “cada dia” diz que a soma se repete. É a razão."],
-              ["no 20º dia", "É a posição. A pergunta é sobre um dia só, e não sobre o total dos vinte."],
-            ]}
-          />
-          <P>Os números são os mesmos, a conta também: 79 processos.</P>
+          <P>Este é o mesmo problema, agora escrito como a banca escreve. Embaixo de cada trecho está o que eu anoto no caderno de prova:</P>
+          <Marcado>{`Uma unidade digitalizou {3 processos|de onde saio} no {primeiro dia|posição 1} de um mutirão. {A cada dia|o pulo se repete}, digitalizou {4 a mais|soma: razão 4} que no dia anterior. Quantos processos digitalizou {no 20º dia|quer um termo: 19 pulos}?`}</Marcado>
+          <P>{`“A mais” pede soma, e “a cada dia” diz que ela se repete. “No 20º dia” pergunta sobre um dia só, e não sobre o total dos vinte. Os números são os mesmos, a conta também: 79 processos.`}</P>
         </Ex>
         <P>A banca pode entregar a PA já arrumada, no formato #a_n = 4n - 1#. É a mesma fila: #4*1 - 1 = 3#, #4*2 - 1 = 7#, #4*3 - 1 = 11#. Nesse formato, o número que multiplica o #n# é a razão, pois cada vez que o #n# sobe 1, o termo sobe 4. Já o −1 não é o primeiro termo. O primeiro termo só aparece quando eu troco #n# por 1.</P>
+        <P>{`E de onde saiu esse −1? Eu dou um pulo **para trás** a partir do 3 e paro em −1, em uma posição 0 que não existe na fila:`}</P>
+        <Fig>
+          <TermoZero />
+        </Fig>
+        <P>{`Saindo dessa posição 0, chegar à posição #n# custa #n# pulos, sem tirar 1. É por isso que #4n - 1# e #3 + (n - 1)*4# dão sempre o mesmo resultado: uma sai do zero, a outra sai do primeiro.`}</P>
       </Sec>
 
       <Sec id="pa-depois">
@@ -500,6 +507,16 @@ export function P2() {
           <P>O 29 parece a resposta, e ele pode estar entre as alternativas. Porém 29 é a quantidade de pulos. Quem sai da 1ª caixa e dá 29 pulos para na 30ª. Voltando ao enunciado, ele pediu a posição, então eu somo o 1.</P>
         </Ex>
         <P>Dá para usar a fórmula e chegar ao mesmo lugar: #92 = 5 + (n - 1)*3#. Passando o 5 para o outro lado, #87 = (n - 1)*3#. Dividindo por 3, #29 = n - 1#. É a mesma conta, com o “somar 1” escondido no último passo.</P>
+        <P>Colocando a ida em cima e a volta embaixo, dá para ver que eu só desfaço cada operação, da última para a primeira:</P>
+        <Fig>
+          <Esteira
+            r="Ida: posição 30, menos 1 dá 29, vezes 3 dá 87, mais 5 dá 92. Volta: 92, menos 5 dá 87, dividido por 3 dá 29, mais 1 dá 30"
+            l={[
+              { t: "da posição|ao termo", v: [30, 29, 87, 92], o: ["-1", "*3", "+5"], alvo: 3 },
+              { t: "do termo|à posição", v: [92, 87, 29, 30], o: ["-5", "÷3", "+1"], alvo: 3 },
+            ]}
+          />
+        </Fig>
         <Ex r="EX.">
           <P>E o número 100, pertence a essa PA?</P>
           <Conta l={["100 - 5 = 95", "95 ÷ 3 = 31, e sobram 2"]} />
@@ -576,7 +593,10 @@ export function P2() {
           <P>“Os números #x + 1#, #3x# e #4x + 2# formam, nessa ordem, uma PA. Qual é a razão?”</P>
           <P>“Nessa ordem” diz que #3x# é o do meio. Então o dobro dele é a soma dos vizinhos:</P>
           <Conta l={["2*3x = (x + 1) + (4x + 2)", "6x = 5x + 3 // juntei os x e juntei os números", "x = 3"]} />
-          <P>A conta ainda não acabou, pois a pergunta era a razão. Troco o #x# por 3 e escrevo os três termos: 4, 9, 14. A razão é #9 - 4 = 5#.</P>
+          <Fig>
+            <XisTermos />
+          </Fig>
+          <P>A conta ainda não acabou, pois a pergunta era a razão, e o 3 é o #x#. Troco o #x# por 3 e escrevo os três termos: 4, 9, 14. A razão é #9 - 4 = 5#.</P>
         </Ex>
         <P>Quando a questão dá a **soma** dos três, o do meio sai na primeira linha. “Três irmãos têm idades em PA que somam 45 anos, e o mais velho tem 8 anos a mais que o mais novo.” Os vizinhos se equilibram em volta do meio, então a soma é três vezes ele:</P>
         <Conta solta l={["45 ÷ 3 = 15 // idade do irmão do meio", "8 ÷ 2 = 4 // do mais novo ao mais velho são 2 pulos", "11, 15 e 19 // 15 − 4, 15 e 15 + 4"]} />
@@ -646,6 +666,9 @@ export function P2() {
           <Conta l={["S_{20} = @f{(4 + 61)*20}{2}", "S_{20} = 65*10 // para facilitar, dividi o 20 por 2 antes de multiplicar", "S_{20} = 650"]} />
         </Ex>
         <P>E quando a quantidade é ímpar, quem fica sem par? Em 4, 7, 10, 13, 16, os pares são 4 com 16 e 7 com 13, e o 10 sobra no centro. Cada par vale 20, ou seja, dois 10. No fim, é como se fossem cinco 10:</P>
+        <Fig>
+          <NivelaImpar />
+        </Fig>
         <Conta l={["S_5 = 5*10 = 50 // quantidade vezes o termo do meio"]} />
         <P>A fórmula dá o mesmo: #(4 + 16)*5 ÷ 2 = 50#. O atalho do termo do meio só existe quando há um termo no meio, ou seja, com quantidade ímpar.</P>
       </Sec>
@@ -688,6 +711,18 @@ export function P2() {
           <P>Bateu de primeira: 10 semanas. Se eu tivesse testado 9, daria #(10 + 50)*9 ÷ 2 = 270#. Faltariam 55, que é justamente o depósito da 10ª semana.</P>
           <P>Sem alternativas, a equação é #(10 + 5n + 5)*n ÷ 2 = 325#, que arruma em #n^2 + 3n = 130#. Escrevendo como #n*(n + 3) = 130#, eu procuro dois números com distância 3 e produto 130: 10 e 13.</P>
         </Ex>
+        <h4>Quando o total passa de um valor</h4>
+        <P>{`Rafael continua guardando 10, 15, 20, … Em que semana o **total** passa pela primeira vez de R$ 500? Aqui eu escrevo o acumulado perto do valor e olho onde ele atravessa:`}</P>
+        <Tab
+          cls="numeros"
+          cab={["Semana", "10ª", "11ª", "12ª", "13ª"]}
+          lin={[
+            ["Depósito", "55", "60", "65", "70"],
+            ["Total", "325", "385", "450", "==520=="],
+          ]}
+        />
+        <P>{`Cada total é o anterior mais o depósito novo: #325 + 60 = 385#. A 13ª semana é a primeira que passa de 500.`}</P>
+        <P>{`Trocando uma palavra, “em que semana o **depósito** passa de R$ 50?”, a pergunta volta a ser sobre um termo: #(50 - 10) ÷ 5 = 8# pulos dão exatamente 50, que não passa de 50. Mais um pulo, 9, e a resposta é a 10ª semana.`}</P>
         <h4>Quando a soma vem em fórmula</h4>
         <P>“A soma dos #n# primeiros termos de uma PA é #S_n = n^2 + 4n#. Qual é a razão?”</P>
         <Passos
@@ -698,7 +733,43 @@ export function P2() {
             "Agora a razão: #r = 7 - 5 = 2#.",
           ]}
         />
-        <P>{`O passo que decide é o segundo. O #S# acumula, e para achar um termo só eu preciso tirar o acumulado anterior: #a_n = S_n - S_{n-1}#.`}</P>
+        <Fig>
+          <Acumula />
+        </Fig>
+        <P>{`O passo que decide é o segundo. A parte amarela é o que entrou por último. O #S# acumula, e para achar um termo só eu preciso tirar o acumulado anterior: #a_n = S_n - S_{n-1}#.`}</P>
+      </Sec>
+
+      <Sec id="pa-duas">
+        <P>{`A banca pode colocar duas PAs lado a lado, como fez em 2023. Existem três perguntas possíveis, e cada uma tem um começo próprio.`}</P>
+        <h4>Quando as duas ficam iguais?</h4>
+        <Ex>
+          <P>A seção X tem 10 processos e recebe 4 por dia. A seção Y tem 100 e baixa 6 por dia. Em que dia as duas têm a mesma quantidade?</P>
+          <P>Eu escrevo uma embaixo da outra e crio uma terceira linha, a **diferença**:</P>
+          <Tab
+            cls="numeros"
+            cab={["Dia", "1º", "2º", "3º", "…", "10º"]}
+            lin={[
+              ["X", "10", "14", "18", "…", "46"],
+              ["Y", "100", "94", "88", "…", "46"],
+              ["Y − X", "90", "80", "70", "…", "==0=="],
+            ]}
+          />
+          <P>{`A terceira linha é uma PA de razão −10. Por que 10? Pois em um dia X sobe 4 e Y desce 6, e a distância encolhe pelos dois lados. Agora é uma fila só:`}</P>
+          <Conta l={["90 ÷ 10 = 9 pulos", "9 + 1 = 10º dia"]} />
+          <P>{`E se as duas subissem? Com X subindo 4 e Y subindo 1, a distância encolheria só 3 por dia. Sentidos contrários somam, mesmo sentido subtrai.`}</P>
+        </Ex>
+        <h4>Quando a diferença é a menor?</h4>
+        <P>{`É a mesma terceira linha. Se ela não parar no zero, eu olho o último valor de um lado e o primeiro do outro, e comparo sem o sinal. Foi essa a questão de 2023, resolvida na [[tj-pa]].`}</P>
+        <h4>Que números aparecem nas duas?</h4>
+        <Ex r="EX.">
+          <P>Que termos são comuns às PAs 2, 5, 8, 11, … e 3, 7, 11, 15, …?</P>
+          <Fig>
+            <TermosComuns />
+          </Fig>
+          <P>{`O primeiro encontro eu acho escrevendo as duas: é o 11. O próximo só acontece quando uma quantidade inteira de pulos de 3 empata com uma quantidade inteira de pulos de 4. O primeiro número que serve para os dois é 12, o MMC de 3 e 4.`}</P>
+          <P>{`Então os termos comuns formam outra PA: 11, 23, 35, …, com razão 12. O 10º termo comum é #11 + 9*12 = 119#.`}</P>
+          <P>{`Repare que aqui “mesmo número” não quer dizer “mesma posição”. O 11 é o 4º termo de uma e o 3º da outra. No exemplo das seções, o 46 estava na mesma posição, pois a pergunta era sobre o mesmo dia.`}</P>
+        </Ex>
       </Sec>
     </Parte>
   );
