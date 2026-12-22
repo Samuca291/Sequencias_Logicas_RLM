@@ -1,0 +1,212 @@
+import { useEffect, useId, useState } from "react";
+import { Caixa, Chave, Fila, Folha, Tx, cor } from "./svg";
+import { mat, rico } from "./texto";
+
+/* Desenhos que a pessoa mexe. Só existem na tela: no PDF ficam as figuras fixas da mesma seção. */
+
+const br = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 4 }).replace("-", "−");
+
+/** No celular o desenho encolhe para 340 unidades, para caber sem arrastar. */
+function useLargura() {
+  const [estreita, setEstreita] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(max-width: 40rem)");
+    const ler = () => setEstreita(m.matches);
+    ler();
+    m.addEventListener("change", ler);
+    return () => m.removeEventListener("change", ler);
+  }, []);
+  return estreita ? 340 : 560;
+}
+const sinal = (n: number) => (n < 0 ? `(${br(n)})` : br(n));
+
+function Controle({ t, v, min, max, passo = 1, aoMudar, mostra }: { t: string; v: number; min: number; max: number; passo?: number; aoMudar: (n: number) => void; mostra?: string }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id}>
+        {t} <output htmlFor={id}>{mostra ?? br(v)}</output>
+      </label>
+      <input id={id} type="range" min={min} max={max} step={passo} value={v} onChange={(e) => aoMudar(+e.target.value)} />
+    </div>
+  );
+}
+
+/** Caixas e pulos de uma PA ou de uma PG, com a conta escrita para a posição escolhida. */
+export function MexaProgressao({ tipo }: { tipo: "pa" | "pg" }) {
+  const pg = tipo === "pg";
+  const [a, setA] = useState(3);
+  const [r, setR] = useState(pg ? 2 : 4);
+  const [n, setN] = useState(5);
+  const W = useLargura();
+  const termo = (k: number) => (pg ? a * r ** (k - 1) : a + (k - 1) * r);
+  const curta = n <= (W < 560 ? 4 : 6);
+  const pos: (number | null)[] = curta ? Array.from({ length: n }, (_, i) => i + 1) : W < 560 ? [1, 2, null, n] : [1, 2, 3, null, n - 1, n];
+  const t = pos.map((p) => (p == null ? "…" : br(termo(p))));
+  const maior = Math.max(...t.map((x) => x.length));
+  const pulo = pg ? `*${r === 0.5 ? "1/2" : sinal(r)}` : r >= 0 ? `+${r}` : br(r);
+  const s = pos.slice(1).map((p, i) => (p == null || pos[i] == null ? null : pulo));
+  const w = maior > 6 ? 68 : maior > 4 ? 58 : 46;
+  const g = pos.length > 1 ? Math.min(44, (W - 10 - pos.length * w) / (pos.length - 1)) : 0;
+  const tot = pos.length * w + (pos.length - 1) * g;
+  const x = (W - tot) / 2;
+  const pulos = n - 1;
+  const conta = pg ? `a_{@p{${n}}} = ${a}*@r{${r === 0.5 ? "(1/2)" : sinal(r)}}^{@p{${pulos}}} = ${br(termo(n))}` : `a_{@p{${n}}} = ${a} + @p{${pulos}}*@r{${sinal(r)}} = ${br(termo(n))}`;
+  return (
+    <div className="mexa so-tela">
+      <span className="rot">Mexa nos números</span>
+      <div className="mexa-controles">
+        <Controle t="Primeiro termo" v={a} min={1} max={12} aoMudar={setA} />
+        {pg ? (
+          <fieldset>
+            <legend>Razão</legend>
+            <div className="opcoes">
+              {[2, 3, 0.5, -2].map((q) => (
+                <button key={q} type="button" aria-pressed={q === r} onClick={() => setR(q)}>
+                  {q === 0.5 ? "1/2" : br(q)}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ) : (
+          <Controle t="Razão" v={r} min={-6} max={9} aoMudar={setR} mostra={br(r)} />
+        )}
+        <Controle t="Posição pedida" v={n} min={1} max={pg ? 9 : 20} aoMudar={setN} mostra={`${n}ª`} />
+      </div>
+      <div className="rolagem">
+        <Folha w={W} cheia h={150} r={`As caixas da ${pg ? "PG" : "PA"} de primeiro termo ${a} e razão ${br(r)}, até a ${n}ª posição`}>
+          <Fila t={t} s={s} pos={pos} x={x} y={44} w={w} g={g} fs={maior > 6 ? 13 : maior > 4 ? 15 : 17} alvo={[pos.length - 1]} ha={18} />
+          {n > 1 && <Chave x1={x + w / 2} x2={x + tot - w / 2} y={122} c={cor.verm} t={`${pulos} ${pulos > 1 ? "pulos" : "pulo"}`} />}
+        </Folha>
+      </div>
+      <div className="mexa-leitura" aria-live="polite">
+        <p className="grande">{mat(conta)}</p>
+        <p>
+          {n === 1
+            ? rico("Na 1ª posição não há pulo: o termo já estava lá.")
+            : pg && r === -2
+              ? rico(`O sinal troca a cada pulo. A ${n}ª posição ficou ${termo(n) > 0 ? "positiva" : "negativa"}.`)
+              : rico(`${n}ª posição, ${pulos} ${pulos > 1 ? "pulos" : "pulo"}: a 1ª caixa não pulou.`)}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Posição e tamanho do bloco: a grade mostra o quociente e o resto. */
+export function MexaResto() {
+  const [p, setP] = useState(31);
+  const [b, setB] = useState(7);
+  const W = useLargura();
+  const conta = `${p} ÷ ${b} = ${Math.floor(p / b)}, resto ${p % b}`;
+  const c = 34;
+  const h = 19;
+  const q = Math.floor(p / b);
+  const resto = p % b;
+  const linhas = Math.ceil(p / b);
+  return (
+    <div className="mexa so-tela">
+      <span className="rot">Mexa nos números</span>
+      <div className="mexa-controles">
+        <Controle t="Posição" v={p} min={1} max={42} aoMudar={setP} mostra={`${p}ª`} />
+        <Controle t="Tamanho do bloco" v={b} min={3} max={8} aoMudar={setB} />
+      </div>
+      <div className="rolagem">
+        <Folha w={W} cheia h={300} r={`Posições em linhas de ${b}. A ${p}ª está na ${linhas}ª linha, coluna ${resto || b}`}>
+          <Tx x={32} y={15} a="end" s={12} c={cor.verm} f>
+            resto
+          </Tx>
+          {Array.from({ length: b }, (_, i) => (
+            <Tx key={i} x={36 + i * c + c / 2} y={15} s={12.5} c={i === (resto || b) - 1 ? cor.verm : cor.cinza} f>
+              {(i + 1) % b}
+            </Tx>
+          ))}
+          {Array.from({ length: linhas * b }, (_, i) => {
+            const k = i + 1;
+            return <Caixa key={k} x={36 + (i % b) * c} y={24 + Math.floor(i / b) * h} w={c} h={h} t={k > p ? "" : k} s={11.5} e={k === p ? "alvo" : k > p ? "vazia" : Math.floor(i / b) < q ? "clara" : "normal"} />;
+          })}
+          {W === 560 && (
+            <>
+          <Tx x={330} y={70} a="start" s={19} f>
+            {conta}
+          </Tx>
+          <Tx x={330} y={98} a="start" s={13.5} b={400} f>
+            {q === 0 ? "nenhum bloco completo" : q === 1 ? "1 bloco completo" : `${q} blocos completos`}
+          </Tx>
+          <Tx x={330} y={120} a="start" s={13.5} c={cor.verm} f>
+            {resto === 0 ? "não sobrou: é a última do bloco" : `ando ${resto} no bloco seguinte`}
+          </Tx>
+            </>
+          )}
+        </Folha>
+      </div>
+      <div className="mexa-leitura" aria-live="polite">
+        {W < 560 && <p className="grande">{conta}</p>}
+        <p className="grande">{resto === 0 ? `A ${p}ª é igual à ${b}ª, a última do bloco.` : `A ${p}ª é igual à ${resto}ª do bloco.`}</p>
+        <p>{q === 0 ? rico("A posição é menor que o bloco. O resto é ela mesma.") : rico(`#${b}*${q} = ${b * q}#, e de ${b * q} até ${p} ${resto === 1 ? "falta 1" : resto === 0 ? "não falta nada" : `faltam ${resto}`}.`)}</p>
+      </div>
+    </div>
+  );
+}
+
+/** A escada da soma e a cópia virada, para qualquer PA pequena. */
+export function MexaSoma() {
+  const [a, setA] = useState(2);
+  const [r, setR] = useState(3);
+  const [n, setN] = useState(6);
+  const W = useLargura();
+  const v = Array.from({ length: n }, (_, i) => a + i * r);
+  const ult = v[n - 1];
+  const par = a + ult;
+  const u = 170 / par;
+  const w = Math.min(44, (W < 560 ? 300 : 380) / n);
+  const x = W < 560 ? (340 - n * w) / 2 : 30;
+  const base = 196;
+  return (
+    <div className="mexa so-tela">
+      <span className="rot">Mexa nos números</span>
+      <div className="mexa-controles">
+        <Controle t="Primeiro termo" v={a} min={1} max={8} aoMudar={setA} />
+        <Controle t="Razão" v={r} min={0} max={5} aoMudar={setR} />
+        <Controle t="Quantos termos" v={n} min={2} max={10} aoMudar={setN} />
+      </div>
+      <div className="rolagem">
+        <Folha w={W} cheia h={222} r={`A PA de ${n} termos, de ${a} até ${ult}, e uma cópia virada em cima. Todas as colunas têm altura ${par}`}>
+          {v.map((t, i) => {
+            const X = x + i * w;
+            const alt = t * u;
+            const fs = Math.min(14, w * 0.42);
+            return (
+              <g key={i}>
+                <rect x={X} y={base - par * u} width={w} height={(par - t) * u} fill={cor.tinta} stroke={cor.papel} strokeWidth={1.2} />
+                <rect x={X} y={base - alt} width={w} height={alt} fill={cor.marca} stroke={cor.tinta} strokeWidth={1.4} />
+                {alt > 15 && (
+                  <Tx x={X + w / 2} y={base - alt / 2 + 5} s={fs}>
+                    {t}
+                  </Tx>
+                )}
+                {(par - t) * u > 15 && (
+                  <Tx x={X + w / 2} y={base - par * u + ((par - t) * u) / 2 + 5} s={fs} c={cor.papel}>
+                    {par - t}
+                  </Tx>
+                )}
+              </g>
+            );
+          })}
+          {W === 560 && (
+            <Tx x={x + n * w + 14} y={96} a="start" s={14} f>
+            {`altura ${a} + ${ult} = ${par}`}
+          </Tx>
+          )}
+          <Tx x={x + (n * w) / 2} y={215} s={13.5} f>
+            {W < 560 ? `${n} colunas de altura ${par}` : `${n} colunas`}
+          </Tx>
+        </Folha>
+      </div>
+      <div className="mexa-leitura" aria-live="polite">
+        <p className="grande">{mat(`S_{${n}} = (${a} + ${ult})*${n} ÷ 2 = ${br((par * n) / 2)}`)}</p>
+        <p>{rico(`O retângulo inteiro vale #${par}*${n} = ${br(par * n)}#. A escada amarela é a metade dele.`)}</p>
+      </div>
+    </div>
+  );
+}

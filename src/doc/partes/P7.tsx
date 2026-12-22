@@ -1,5 +1,5 @@
 import { emblemas } from "../emblemas";
-import { QCadeias, QDoisDoze, QMenosTres, QOnzeMil, QParaTras, QPaus, QPorDez, QVinte } from "../questoesNovas";
+import { QCadeias, QDoisDoze, QFatores, QMenosTres, QPaComPg, QOnzeMil, QParaTras, QPaus, QPorDez, QVinte } from "../questoesNovas";
 import { Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Fig, Mudou, P, Parte, Questao, Resposta, Sec, Trechos } from "../texto";
 import { DoisNiveis } from "./P4";
@@ -480,11 +480,13 @@ export function P7() {
   return (
     <Parte n={7} emblema={emblemas[6]}>
       <Sec id="tj-pa">
-        <P>{`Em nenhuma destas a banca escreveu “progressão aritmética”. Em todas, a conta que resolve é a da Parte 2. Vale tentar cada enunciado antes de ler a resolução.`}</P>
-        <p className="fonte">Os enunciados de 2021 a 2025 foram conferidos nos cadernos da VUNESP. Os de 2014 a 2018 e os de outros cargos vieram de sites que reproduzem as provas, e as figuras foram redesenhadas a partir deles. A ordem das alternativas muda conforme a versão do caderno.</p>
+        <P>{`Em nenhuma destas a banca escreveu “progressão aritmética”. Em todas, a conta que resolve é a da Parte 2. Tente cada uma antes de ler a resolução. Se travar, a linha “Por onde eu entro” diz o que olhar primeiro, sem entregar a conta.`}</P>
+        <p className="fonte">As contas de todas as questões foram refeitas por um segundo caminho, e os resultados batem com as alternativas indicadas. Os enunciados de 2021 a 2025 foram conferidos nos cadernos da VUNESP. Os de 2014 a 2018 e os de outros cargos vieram de sites que reproduzem as provas, e as figuras foram redesenhadas a partir deles. A ordem das alternativas muda conforme a versão do caderno.</p>
 
         <Questao
           n={1}
+          g={3}
+          pista="Escreva as diferenças. Elas se repetem de 3 em 3, então a sequência pede linhas de 3."
           fonte="TJSP 2025, questão 69"
           enun={["Considere a sequência 200, 207, 209, 198, 205, 207, 196, 203, 205, 194, … Essa sequência tem alguns elementos que se repetem, como, por exemplo, o 205, que está nas posições 5 e 9, e alguns elementos que ocorrem apenas uma vez, como o 0 (zero), que se encontra na posição"]}
           alt={["312.", "292.", "295.", "301.", "323."]}
@@ -502,6 +504,8 @@ export function P7() {
 
         <Questao
           n={2}
+          g={0}
+          pista="Compare A com B em volta do 10. O que era uma caixa em A virou duas em B."
           fonte="TJSP 2025, questão 65"
           enun={["Considere a sequência A = (1, 4, 7, 10, 13, 16, 19, …), formada a partir de um padrão lógico. A partir da sequência A, foi formada a sequência B = (1, 4, 7, 1, 0, 1, 3, 1, 6, 1, 9, …). O 245º termo da sequência B é"]}
           alt={["8.", "4.", "0.", "5.", "7."]}
@@ -525,7 +529,9 @@ export function P7() {
 
         <Questao
           n={3}
-          fonte="TJSP 2024 (capital), questão 94"
+          g={1}
+          pista="Passe todas as frações, e também o 4, para o mesmo denominador."
+          fonte="TJSP 2024 (capital, reaplicação), questão 94"
           enun={["Considere a sequência de números racionais criada com um padrão lógico:", "#@f{4}{7}; @f{23}{28}; @f{15}{14}; @f{37}{28}; @f{11}{7}; …#", "Nessa sequência, o primeiro termo que é maior do que 4 ocupa a posição"]}
           alt={["16ª.", "15ª.", "14ª.", "20ª.", "21ª."]}
         >
@@ -543,6 +549,8 @@ export function P7() {
 
         <Questao
           n={4}
+          g={4}
+          pista="O enunciado já deu duas diferenças, 99 e 75. Faça as que estão entre elas."
           fonte="TJSP 2023 (capital), questão 100"
           enun={[
             "Considere duas sequências, A e B, cada uma criada com o próprio padrão lógico. Na sequência A, o primeiro termo apresentado é o 1, e o último termo é o 97.",
@@ -569,6 +577,8 @@ export function P7() {
 
         <Questao
           n={5}
+          g={2}
+          pista="Conte quantas figuras existem em cada volta: com A, com AB, com ABC."
           fonte="TJSP 2023 (capital), questão 92"
           enun={["Estão, a seguir, as 14 primeiras figuras de uma sequência figural ilimitada, criada com um padrão lógico. A figura pedida ocupa a posição:"]}
           fig={<BlocosCinza />}
@@ -589,6 +599,8 @@ export function P7() {
 
         <Questao
           n={6}
+          g={3}
+          pista="O número grande só volta depois de três casas. São três filas."
           fonte="TJSP 2023 (Grande SP), questão 94"
           enun={["A sequência a seguir é ilimitada e foi criada com um padrão lógico: 20, 5, 4, 40, 10, 8, 60, 15, 12, 80, 20, 16, …, 180, **K**, **L**, …, 260, **M**, **N**, …", "O valor de K + L + M + N é"]}
           alt={["192.", "202.", "186.", "198.", "208."]}
@@ -606,6 +618,8 @@ export function P7() {
 
         <Questao
           n={7}
+          g={4}
+          pista="Os números descem e sobem. Separe as posições ímpares das pares."
           fonte="TJSP 2021, questão 96"
           enun={["Na sequência a seguir (45, 41, 42, 38, 40, 36, 39, 35, 39, 35, 40, 36, 42, 38, 45, 41, 49, …), a soma entre o elemento da posição 21 e o elemento da posição 26 é igual a"]}
           alt={["129.", "134.", "138.", "143.", "131."]}
@@ -630,7 +644,9 @@ export function P7() {
         <P>{`Nas duas primeiras, a PG não está nos termos. Está nos saltos entre eles. Na terceira, ela está nas colunas.`}</P>
         <Questao
           n={10}
-          fonte="TJSP 2017"
+          g={1}
+          pista="Escreva as diferenças e olhe de uma para a outra, e não de um termo para o outro."
+          fonte="TJSP 2017, questão 99"
           enun={["Na sequência numérica 2, 3, 5, 9, 17, 33, 65, 129, …, mantida a ordem preestabelecida, o próximo elemento é"]}
           alt={["273.", "257.", "249.", "281.", "265."]}
         >
@@ -646,6 +662,8 @@ export function P7() {
 
         <Questao
           n={11}
+          g={4}
+          pista="São três números seguidos e um salto. Olhe só quem abre cada grupo de três."
           fonte="TJSP 2018 (interior), questão 92"
           enun={["Na sequência numérica 1, 2, 3, 6, 7, 8, 21, 22, 23, 66, 67, 68, …, os termos se sucedem segundo um padrão. Mantido o padrão, o décimo quarto termo é o número"]}
           alt={["229.", "308.", "282.", "255.", "202."]}
@@ -666,6 +684,8 @@ export function P7() {
       <Sec id="tj-quadrados">
         <Questao
           n={13}
+          g={3}
+          pista="Leia só as posições ímpares: 1, 9, 25, 49."
           fonte="TJSP 2023 (capital), questão 94"
           enun={["A sequência a seguir foi criada com um padrão lógico: 1, 3, 9, 13, 25, 31, 49, 57, …", "Nessa sequência, a diferença entre o menor termo maior que 1 000 e o maior termo menor que 1 000 é"]}
           alt={["119.", "108.", "87.", "96.", "128."]}
@@ -687,6 +707,8 @@ export function P7() {
 
         <Questao
           n={14}
+          g={1}
+          pista="Comece pelo fim da sequência, onde os números são pequenos: 9, 4, 1, 0."
           fonte="TJSP 2024 (interior), questão 99"
           enun={["Considere a sequência de números a seguir: 400, 420, 361, 380, 324, 342, 289, …, 9, 12, 4, 6, 1, 2, 0, 0.", "Seguindo o mesmo padrão lógico de formação, o décimo nono termo menos o vigésimo quarto termo é igual a"]}
           alt={["34.", "31.", "25.", "37.", "28."]}
@@ -707,7 +729,9 @@ export function P7() {
 
         <Questao
           n={15}
-          fonte="TJSP 2024 (capital), questão 92"
+          g={1}
+          pista="Separe os pulos em dois tipos: os que dividiram e os que tiraram 1."
+          fonte="TJSP 2024 (capital, reaplicação), questão 92"
           enun={[
             "O padrão lógico de formação de uma sequência de números inteiros, cujo primeiro elemento é um inteiro aleatório, é definido por uma regra específica, aplicada a todos os seus termos, para a determinação do termo seguinte. Essa regra estabelece, conforme sua satisfação ou violação, qual operação deve ser realizada no termo atual para determinar o termo seguinte.",
             "Os primeiros 11 termos de uma sequência, que possui 21 termos e que segue esse padrão, são: 400002, 66667, 66666, 11111, 11110, 11109, 11108, 11107, 11106, 1851, 1850, …",
@@ -737,6 +761,8 @@ export function P7() {
       <Sec id="tj-ciclos">
         <Questao
           n={16}
+          g={0}
+          pista="Um bloco de 5 letras e um de 4 se revezam. Juntos, quantas letras eles têm?"
           fonte="TJSP 2024 (interior), questão 93"
           enun={["A sequência de letras a seguir foi criada com um padrão lógico de formação e utiliza apenas as cinco primeiras letras do alfabeto.", "ABCDE EDCB BCDEA AEDC CDEAB BAED DEABC …", "As quatro letras que ocupam as posições de 60ª a 63ª são, nesta ordem,"]}
           alt={["A E D C", "B A E D", "C B A E", "D C B A", "E D C B"]}
@@ -754,7 +780,9 @@ export function P7() {
 
         <Questao
           n={17}
-          fonte="TJSP 2024 (capital), questão 100"
+          g={4}
+          pista="Procure onde J K L N volta inteiro, e não só o J K."
+          fonte="TJSP 2024 (capital, reaplicação), questão 100"
           enun={["Considere a sequência de letras, criada com cinco letras e um único padrão lógico: J K L N J K M N J L M N K L M J K L N J K M N J L M N K L M J K L N…", "Considerando da 99ª letra da sequência até a 158ª, a quantidade de vezes que aparece a letra M é igual a"]}
           alt={["11.", "9.", "10.", "13.", "12."]}
         >
@@ -771,6 +799,8 @@ export function P7() {
 
         <Questao
           n={18}
+          g={3}
+          pista="O enunciado já disse o tamanho do ciclo. Falta o resto de cada posição."
           fonte="TJSP 2021, questão 97"
           enun={["A sequência das figuras a seguir é infinita e seus sete primeiros termos se repetem, sempre na mesma ordem e com o mesmo padrão de formação.", "Se forem sobrepostos, um exatamente sobre o outro, o 10º, o 18º e o 42º termos, o único vértice da figura resultante que ficará sem ter uma seta apontando para ele é"]}
           fig={<SeteHeptagonos />}
@@ -789,6 +819,8 @@ export function P7() {
 
         <Questao
           n={19}
+          g={0}
+          pista="As vogais são um ciclo de 5. No último espaço, repare de que lado do número está o traço."
           fonte="TJSP 2021, questão 98"
           enun={["A sequência a seguir foi criada com um padrão. Os números seguidos por um espaço tracejado são antecedidos por uma vogal, e o número antecedido por um espaço tracejado é seguido por uma vogal.", "1A2E3I4O5U6A7E8I9O10U11A12E … 35_ … 41_ … 59_ … 67_ … _70 … E98I99O100", "As letras que ocuparão os espaços tracejados, na ordem em que aparecem, são"]}
           alt={["UAOEO", "UAIEO", "EAIUO", "UAEIO", "AUIEI"]}
@@ -813,10 +845,12 @@ export function P7() {
       </Sec>
 
       <Sec id="tj-outros">
-        <P>{`Estas três são da VUNESP, porém não são de Escrevente. Duas são do próprio TJSP, para Oficial de Justiça, e uma é de prefeitura. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
+        <P>{`Estas cinco são da VUNESP, porém não são de Escrevente. Duas são do próprio TJSP, para Oficial de Justiça, e as outras são de prefeituras e do Ministério Público. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
         <QOnzeMil n={22} />
         <QDoisDoze n={23} />
         <QParaTras n={24} />
+        <QPaComPg n={25} />
+        <QFatores n={26} />
       </Sec>
     </Parte>
   );

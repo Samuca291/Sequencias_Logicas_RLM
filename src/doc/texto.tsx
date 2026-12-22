@@ -1,5 +1,6 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { partes, secao } from "./indice";
+import { caiu } from "./caiu";
 import { vez } from "./vez";
 import { FormaTexto, type NomeForma } from "./svg";
 
@@ -64,7 +65,7 @@ export function mat(s: string): ReactNode[] {
       continue;
     }
     if (c === "*") {
-      add("\u202f·\u202f");
+      add("\u00a0×\u00a0");
       i++;
       continue;
     }
@@ -116,6 +117,12 @@ export function rico(s: string): ReactNode[] {
     }
     if (p.startsWith("[[")) {
       const id = p.slice(2, -2);
+      if (/^q\d+$/.test(id))
+        return (
+          <a key={i} href={`#${id}`}>
+            {`questão\u00a0${id.slice(1)}`}
+          </a>
+        );
       return (
         <a key={i} href={`#${id}`}>
           {secao(id).num}
@@ -219,7 +226,7 @@ export function Passos({ l }: { l: string[] }) {
 
 export function Tab({ cab, lin, cls }: { cab: string[]; lin: string[][]; cls?: string }) {
   return (
-    <div className="rolagem">
+    <div className={lin.length > 11 ? "rolagem" : "rolagem inteira"}>
       <table className={cls}>
         <thead>
           <tr>
@@ -246,19 +253,39 @@ export function Tab({ cab, lin, cls }: { cab: string[]; lin: string[][]; cls?: s
 
 const LETRA = "ABCDE";
 
-export function Alternativas({ l, coluna }: { l: string[]; coluna?: boolean }) {
+type Escolha = { marcou: number | null; certa?: number; aoMarcar?: (i: number) => void };
+
+/** Na tela cada alternativa é um botão. No papel ela volta a ser texto. */
+export function Alternativas({ l, coluna, marcou = null, certa, aoMarcar }: { l: string[]; coluna?: boolean } & Partial<Escolha>) {
   return (
     <ol className={coluna ? "alts coluna" : "alts"}>
-      {l.map((t, i) => (
-        <li key={i}>
-          <b>({LETRA[i]})</b> {rico(t)}
-        </li>
-      ))}
+      {l.map((t, i) => {
+        const conteudo = (
+          <>
+            <b>({LETRA[i]})</b> {rico(t)}
+          </>
+        );
+        const estado = marcou === i ? (i === certa ? " certa" : " errada") : "";
+        return (
+          <li key={i}>
+            {aoMarcar ? (
+              <button type="button" className={`alt${estado}`} aria-pressed={marcou === i} onClick={() => aoMarcar(i)}>
+                {conteudo}
+              </button>
+            ) : (
+              conteudo
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
-/** Questão com enunciado, alternativas e, opcionalmente, a resolução. */
+/**
+ * Questão com enunciado, alternativas e resolução.
+ * Na tela a resolução fica fechada até a pessoa marcar ou pedir. No papel ela sai inteira.
+ */
 export function Questao({
   n,
   rotulo = "Questão",
@@ -269,6 +296,9 @@ export function Questao({
   coluna,
   children,
   id,
+  g,
+  pista,
+  conta,
 }: {
   n: number;
   rotulo?: string;
@@ -279,9 +309,25 @@ export function Questao({
   coluna?: boolean;
   children?: ReactNode;
   id?: string;
+  /** Índice da alternativa certa. */
+  g?: number;
+  /** O que olhar primeiro, sem entregar a resposta. */
+  pista?: string;
+  /** Resolução curta, só na tela. No papel ela está no gabarito. */
+  conta?: string;
 }) {
+  const [marcou, setMarcou] = useState<number | null>(null);
+  const [comPista, setComPista] = useState(false);
+  const [aberta, setAberta] = useState(false);
+  const responde = g != null;
+  const acertou = marcou === g;
+  const marcar = (i: number) => {
+    setMarcou(i);
+    if (i === g) setAberta(true);
+    else if (pista) setComPista(true);
+  };
   return (
-    <article className={children ? "questao" : "questao so-enunciado"} id={id}>
+    <article className={children ? "questao" : "questao so-enunciado"} id={id ?? (rotulo === "Questão" ? `q${n}` : undefined)}>
       <span className="rot">
         {rotulo} {n}
         {fonte && <small>{fonte}</small>}
@@ -291,9 +337,46 @@ export function Questao({
           <p key={i}>{rico(t)}</p>
         ))}
         {fig && <div className="rolagem">{fig}</div>}
-        {alt.length > 0 && <Alternativas l={alt} coluna={coluna} />}
+        {alt.length > 0 ? (
+          <Alternativas l={alt} coluna={coluna} {...(responde ? { marcou, certa: g, aoMarcar: marcar } : {})} />
+        ) : (
+          responde && (
+            <div className="so-tela">
+              <Alternativas l={["", "", "", "", ""]} marcou={marcou} certa={g} aoMarcar={marcar} />
+            </div>
+          )
+        )}
       </div>
-      {children}
+      {responde && (
+        <div className="retorno so-tela">
+          <p role="status" className="veredito">
+            {marcou == null ? "" : acertou ? `(${LETRA[marcou]}) está certa. Confira se o seu caminho foi o mesmo.` : `Não é a (${LETRA[marcou]}). Dá para tentar outra antes de ver a conta.`}
+          </p>
+          {!aberta && (
+            <div className="acoes">
+              {pista && !comPista && (
+                <button type="button" onClick={() => setComPista(true)}>
+                  Ver uma pista
+                </button>
+              )}
+              <button type="button" onClick={() => setAberta(true)}>
+                Ver a resolução
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+      {pista && (
+        <p className={comPista || aberta ? "pista" : "pista so-papel"}>
+          <strong>Por onde eu entro.</strong> {rico(pista)}
+        </p>
+      )}
+      {conta && aberta && (
+        <p className="so-tela conta-curta">
+          <strong>({LETRA[g ?? 0]})</strong> {rico(conta)}
+        </p>
+      )}
+      {children && <div className={responde && !aberta ? "resolucao so-papel" : "resolucao"}>{children}</div>}
     </article>
   );
 }
@@ -314,9 +397,32 @@ export function Sec({ id, nova, children }: { id: string; nova?: boolean; childr
         <span className="num">{s.num}</span>
         {s.t}
       </h3>
+      {caiu[id] && <Caiu l={caiu[id]} />}
       {children}
       {vez[id] && <Vez id={id} />}
     </section>
+  );
+}
+
+/** Em que provas a ideia da seção apareceu, com o caminho para a resolução. */
+function Caiu({ l }: { l: [string, number[]][] }) {
+  return (
+    <p className="caiu">
+      <b>Na prova:</b>{" "}
+      {l.map(([ano, qs], i) => (
+        <Fragment key={ano}>
+          {i > 0 && ", "}
+          {ano} ({qs.length > 1 ? "questões " : "questão "}
+          {qs.map((q, k) => (
+            <Fragment key={q}>
+              {k > 0 && (k === qs.length - 1 ? " e " : ", ")}
+              <a href={`#q${q}`}>{q}</a>
+            </Fragment>
+          ))}
+          )
+        </Fragment>
+      ))}
+    </p>
   );
 }
 
@@ -335,7 +441,7 @@ function Vez({ id }: { id: string }) {
   );
 }
 
-function RespostasDaParte({ n }: { n: number }) {
+export function RespostasDaParte({ n }: { n: number }) {
   const l = partes[n - 1].s.filter((s) => vez[s.id]);
   if (!l.length) return null;
   return (
@@ -404,7 +510,7 @@ export function Mudou({ l }: { l: [string, string][] }) {
   );
 }
 
-export function Parte({ n, emblema, children }: { n: number; emblema: ReactNode; children: ReactNode }) {
+export function Parte({ n, emblema, semRespostas, children }: { n: number; emblema: ReactNode; /** Quando a parte já colocou as respostas em outro ponto. */ semRespostas?: boolean; children: ReactNode }) {
   const p = partes[n - 1];
   return (
     <section className={`parte parte-${n}`} id={p.id}>
@@ -417,7 +523,7 @@ export function Parte({ n, emblema, children }: { n: number; emblema: ReactNode;
         {emblema}
       </header>
       {children}
-      <RespostasDaParte n={n} />
+      {!semRespostas && <RespostasDaParte n={n} />}
     </section>
   );
 }

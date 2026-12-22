@@ -1,5 +1,7 @@
 import { emblemas } from "../emblemas";
 import { Esteira, MaisUm, SomaOuProduto, TermoSeguinte } from "../figuras";
+import { SobeDesce } from "../figurasNovas";
+import { MexaProgressao } from "../mexer";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Grade, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Regra, Sec, Tab, Trechos } from "../texto";
 import { Pontas } from "./P2";
@@ -376,6 +378,12 @@ export function P3() {
             ["aumentou **para** 200%", "O 200% já é o total. É dobrar, #q = 2#."],
           ]}
         />
+        <h4>Aumenta 20% e depois diminui 20%</h4>
+        <P>Parece que volta ao começo. Não volta, pois os 20% da descida são tirados de um valor que já cresceu:</P>
+        <Fig>
+          <SobeDesce />
+        </Fig>
+        <P>{`Entraram 20 e saíram 24. Porcentagens seguidas se **multiplicam**: #1,20*0,80 = 0,96#, ou seja, sobraram 96% do começo. Pelo mesmo motivo, três aumentos seguidos de 10% não dão 30%. Dão #1,1*1,1*1,1 = 1,331#, um aumento de 33,1%.`}</P>
         <h4>Aumenta R$ 50 ou aumenta 50%?</h4>
         <Fig>
           <RealOuPorcento />
@@ -398,6 +406,7 @@ export function P3() {
           ]}
         />
         <P>{`Na alternante, a posição já entrega o sinal. Em 1, −2, 4, −8, 16, as posições ímpares são positivas e as pares são negativas. O 10º termo tem 9 pulos, #2^9 = 512#, e a posição é par: −512.`}</P>
+        <P>{`Isso vale porque o primeiro termo é positivo. Em −1, 2, −4, 8, com a mesma razão −2, a troca é ao contrário: as ímpares ficaram negativas. Então eu olho o sinal do 1º termo antes de responder pela posição.`}</P>
         <P>O 1/2 é positivo, e mesmo assim a fila cai. Razão positiva não garante crescimento; o que garante é passar de 1.</P>
         <P>Os dois primeiros casos supõem o primeiro termo positivo, como quase sempre acontece em problema com pessoas ou dinheiro. Com termo negativo, o sentido inverte: em −3, −6, −12, a razão é 2 e a fila desce, pois −6 é menor que −3.</P>
       </Sec>
@@ -416,6 +425,7 @@ export function P3() {
           ruim={["(3*2)^7 = 279936", "O 3 foi repetido sete vezes junto com o 2."]}
           bom={["3*2^7 = 384", "O expoente está só no 2. O 3 entra uma vez, no começo."]}
         />
+        <MexaProgressao tipo="pg" />
         <P>{`Para achar #2^7# no papel, eu não uso fórmula: vou dobrando e contando nos dedos. 2, 4, 8, 16, 32, 64, 128. Sete números, parei. Vale a pena chegar à prova com esta tabela na cabeça:`}</P>
         <Tab
           cls="numeros"
@@ -518,6 +528,7 @@ export function P3() {
           </Fig>
         </Ex>
         <P>E o 60, pertence? #60 ÷ 3 = 20#. Dividindo por 2: 20, 10, 5, e parou, pois 5 não é divisível por 2. Não cheguei a 1, então 20 não é potência de 2, e o 60 não está na PG. Se já na primeira divisão sobrar resto, como em 100 ÷ 3, nem preciso continuar.</P>
+        <P>{`E o 1,5? #1,5 ÷ 3 = 0,5#, que é metade. Isso é um pulo **para trás** a partir do 3, e antes do primeiro termo não existe caixa. Vale o mesmo cuidado da PA: o número precisa estar do primeiro termo em diante.`}</P>
         <P>Para “o primeiro termo maior que 1.000”, eu volto à tabela: #1000 ÷ 3 = 333#, com resto. A primeira potência de 2 que passa de 333 é #2^9 = 512#, pois #2^8 = 256# ainda fica abaixo. São 9 pulos: 10ª posição, valendo 1.536.</P>
       </Sec>
 

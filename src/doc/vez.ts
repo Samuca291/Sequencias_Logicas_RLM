@@ -6,6 +6,8 @@ export const vez: Record<string, [string, string]> = {
   procurar: ["Qual é o próximo termo de 5, 6, 8, 11, 15, …?", "As diferenças são 1, 2, 3, 4. A próxima é 5, e #15 + 5 = 20#."],
   dois: ["Uma progressão começa com 3 e 9. Qual é o 3º termo se ela for aritmética? E se for geométrica?", "Aritmética: soma 6, e o 3º é 15. Geométrica: multiplica por 3, e o 3º é 27."],
 
+  resto: ["Quais são os restos de 158 e de 90 na divisão por 15?", "#15*10 = 150#, e de 150 até 158 sobram 8. Já #15*6 = 90# fecha a conta: resto 0. Na calculadora o primeiro daria 10,53…, e o resto não é 5 nem 53."],
+
   /* parte 2 */
   "pa-razao": ["Qual é a razão da PA 14, 9, 4, −1, …?", "#9 - 14 = -5#. Se deu 5, a subtração começou pelo termo que veio antes."],
   "pa-tipos": ["A PA −20, −14, −8, … é crescente ou decrescente?", "Crescente. A razão é #-14 - (-20) = 6#, positiva. Os termos são negativos, porém sobem."],
@@ -36,24 +38,28 @@ export const vez: Record<string, [string, string]> = {
   "pg-inserir": ["Inserindo 2 meios geométricos entre 5 e 40, quais números entram?", "4 termos, 3 pulos: #40 ÷ 5 = 8 = 2^3#. A razão é 2 e entram 10 e 20."],
   "pg-soma": ["Qual é a soma dos 6 primeiros termos de 5, 10, 20, …?", "#5*(2^6 - 1) ÷ (2 - 1) = 5*63 = 315#."],
   "pg-escondida": ["Qual é o 10º termo de 1, 3, 7, 15, 31, …?", "Somando 1 em cada um aparece 2, 4, 8, 16, 32. O 10º da PG é #2^{10} = 1024#, e o da fila é #1024 - 1 = 1023#."],
-  "pg-infinita": ["Quanto vale a soma sem fim 9 + 3 + 1 + 1/3 + …?", "#q = 1/3#. #9 ÷ (1 - 1/3) = 9 ÷ 2/3 = 13,5#."],
+  "pg-infinita": ["Quanto vale a soma sem fim 9 + 3 + 1 + 1/3 + …?", "#q = 1/3#. #1 - 1/3 = 2/3#. Dividir por 2/3 é multiplicar por 3 e dividir por 2: #9*3 ÷ 2 = 13,5#."],
   "pg-pa": ["Salário A: começa em R$ 2.000 e aumenta R$ 200 por ano. Salário B: começa em R$ 2.000 e aumenta 10% por ano. Depois de 2 anos, qual é maior?", "A é PA: 2.400. B é PG: #2000*1,1*1,1 = 2420#. O B já passou, pois o segundo aumento incidiu sobre 2.200."],
 
   /* parte 4 */
   "dif-pa": ["Qual é o 10º termo de 1, 4, 9, 16 se eu não reconhecer os quadrados e usar as diferenças?", "As diferenças são 3, 5, 7, … Até o 10º são 9 diferenças, e a última é #3 + 8*2 = 19#. A soma é #(3 + 19)*9 ÷ 2 = 99#, e #1 + 99 = 100#."],
   "dif-pg": ["Qual é o próximo termo de 4, 5, 8, 17, 44, …?", "As diferenças são 1, 3, 9, 27, uma PG de razão 3. A próxima é 81, e #44 + 81 = 125#."],
+  fatores: ["Qual é o próximo termo de 1, 2, 6, 24, 120, …?", "As divisões são 2, 3, 4, 5. A próxima é 6: #120*6 = 720#."],
   revezam: ["Qual é o próximo termo de 2, 6, 7, 21, 22, 66, …?", "Vezes 3, mais 1, vezes 3, mais 1, vezes 3. Agora é a vez do “mais 1”: 67."],
   filas: ["Na sequência 10, 1, 12, 3, 14, 5, …, qual é o 21º termo?", "21 é ímpar: #(21 + 1) ÷ 2 = 11º# da primeira fila. #10 + 10*2 = 30#."],
   anteriores: ["Cada termo, a partir do terceiro, é a soma dos dois anteriores. O 3º é 9 e o 4º é 14. Qual é o 1º?", "#a_2 = 14 - 9 = 5# e #a_1 = 9 - 5 = 4#. Conferindo: 4, 5, 9, 14."],
   "ida-volta": ["Cada termo é o triplo do anterior, mais 2. O 3º termo é 53. Qual é o 1º?", "Desfaço de trás para a frente: #(53 - 2) ÷ 3 = 17# e #(17 - 2) ÷ 3 = 5#."],
+  teste: ["Se o termo é múltiplo de 5, o seguinte é a quinta parte dele. Se não é, o seguinte é o termo menos 1. Começando em 102, qual é o 5º termo?", "102, 101, 100, 20, 4. O 5º é 4. O 100 é o primeiro que passa no teste."],
   quadrados: ["Qual é o 12º termo de 3, 6, 11, 18, 27, …?", "Cada um é um quadrado mais 2. #12*12 + 2 = 146#."],
   fracoes: ["Qual é o próximo termo de 1/6, 1/3, 1/2, 2/3, …?", "Em sextos: 1/6, 2/6, 3/6, 4/6. O próximo é 5/6, que não simplifica."],
   algarismos: ["Qual é o próximo termo de 21, 24, 30, 33, 39, …, se cada um é o anterior mais a soma dos algarismos dele?", "#3 + 9 = 12#, e #39 + 12 = 51#."],
 
   /* parte 5 */
   ciclo: ["Um ciclo tem 6 figuras. A 90ª figura é igual a qual das seis?", "#90 ÷ 6 = 15#, resto 0. É a última do bloco, a 6ª."],
+  "vai-volta": ["Em 1, 2, 3, 2, 1, 2, 3, 2, 1, …, qual é o 50º termo?", "O bloco é 1, 2, 3, 2, com 4 termos: o 1 e o 3 são as pontas. #50 ÷ 4 = 12#, resto 2: o 50º é 2."],
   comeco: ["Na sequência P, Q, R, 1, 2, 3, 4, 1, 2, 3, 4, …, qual é o 45º elemento?", "Tiro os 3 do começo: 42. #42 ÷ 4 = 10#, resto 2. É o 2."],
   contar: ["Em A, B, A, C, D repetido, quantos A existem nos 48 primeiros?", "#48 ÷ 5 = 9#, resto 3. São #9*2 = 18# nos blocos, e o resto A, B, A traz mais 2. Total 20."],
+  "blocos-crescem": ["Em A, B, B, C, C, C, D, D, D, D, …, qual é a 30ª letra?", "#1 + 2 + 3 + 4 + 5 + 6 + 7 = 28#. Depois da 28ª começa o bloco da 8ª letra, então a 30ª é H."],
   giro: ["Uma figura gira 60° por vez, no sentido horário. A 40ª é igual a qual das primeiras?", "#360 ÷ 60 = 6# no bloco. #40 ÷ 6 = 6#, resto 4: igual à 4ª."],
   "duas-mudancas": ["As formas seguem o ciclo :tri: :cir: :qua: :los: e as cores se alternam, escura e clara. Como é a 23ª figura?", "Forma: #23 ÷ 4 = 5#, resto 3, :qua:. Cor: 23 é ímpar, escura. É um :qua: escuro."],
   sobrepor: ["No ciclo de 4 quadros desta seção, que casas ficam pintadas ao sobrepor a 12ª e a 15ª figuras?", "#12 ÷ 4# deixa resto 0, igual à 4ª. #15 ÷ 4# deixa resto 3, igual à 3ª. Ficam pintadas as duas casas de baixo."],
@@ -64,4 +70,5 @@ export const vez: Record<string, [string, string]> = {
   /* parte 6 */
   palavras: ["“Uma fila de cadeiras tem 9 lugares na 1ª fileira e 3 a mais em cada fileira seguinte. Qual é a primeira fileira com mais de 60 lugares?” O que ele quer, e qual é a resposta?", "Quer uma posição. #(60 - 9) ÷ 3 = 17#, exato: com 17 pulos dá 60, que não é mais de 60. Com 18 pulos, 63, na 19ª fileira."],
   traduzir: ["Uma sequência tem 40 termos. Em que posição está o antepenúltimo? E que posição é a “trigésima sétima”?", "O último é o 40º, o penúltimo é o 39º e o antepenúltimo é o 38º. Trigésima sétima é a 37ª, uma casa antes dele."],
+  conferir: ["Na PA 9, 15, 21, …, alguém marcou 200 como o 33º termo. Dá para saber que está errado sem fazer a conta?", "Dá. Saio de 9, que é ímpar, e somo 6, que é par: todos os termos são ímpares. O 200 é par. O certo é #9 + 32*6 = 201#."],
 };

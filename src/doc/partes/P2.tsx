@@ -1,5 +1,7 @@
 import { emblemas } from "../emblemas";
 import { Acumula, Esteira, NivelaImpar, TermoZero, TermosComuns, XisTermos } from "../figuras";
+import { AntesDoComeco, Encontro, MesesVirada, PassaDecide, SemMeio } from "../figurasNovas";
+import { MexaProgressao, MexaSoma } from "../mexer";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Passos, Regra, Sec, Tab, Trechos } from "../texto";
 
@@ -438,6 +440,7 @@ export function P2() {
           ]}
         />
         <P>Se eu usasse 20 pulos, pararia no 21º termo, que é 83. Para saber se o #n - 1# entrou certo, eu testo a conta com um termo que já está na lista: #a_4 = 3 + 3*4 = 15#. O 15 está mesmo na 4ª caixa.</P>
+        <MexaProgressao tipo="pa" />
         <Ex r="Com outras palavras">
           <P>Este é o mesmo problema, agora escrito como a banca escreve. Embaixo de cada trecho está o que eu anoto no caderno de prova:</P>
           <Marcado>{`Uma unidade digitalizou {3 processos|de onde saio} no {primeiro dia|posição 1} de um mutirão. {A cada dia|o pulo se repete}, digitalizou {4 a mais|soma: razão 4} que no dia anterior. Quantos processos digitalizou {no 20º dia|quer um termo: 19 pulos}?`}</Marcado>
@@ -467,6 +470,13 @@ export function P2() {
             ["6 meses depois, após 6 semanas, passados 6 dias", "Deu os **pulos**. Uso o 6 direto."],
           ]}
         />
+        <h4>Quando a banca dá o nome do mês</h4>
+        <P>{`O enunciado pode dizer só “em julho”. Aí eu numero os meses antes de contar: janeiro é 1, julho é 7, e de um ao outro são #7 - 1 = 6# pulos. Se o período atravessa dezembro, eu continuo a numeração, em vez de voltar para o 1:`}</P>
+        <Fig>
+          <MesesVirada />
+        </Fig>
+        <P>{`De outubro, 10, a março, 15, são 5 pulos. Quem usa o 3 de março monta #3 - 10#, e a conta não diz nada.`}</P>
+        <P>{`E “de outubro a março, **inclusive**”? Agora ele quer a quantidade de meses, e as duas pontas contam: são 6. Os 5 pulos servem para achar o valor de março. Os 6 meses servem para somar tudo.`}</P>
       </Sec>
 
       <Sec id="pa-outro">
@@ -525,7 +535,19 @@ export function P2() {
             <CemNaoPertence />
           </Fig>
         </Ex>
-        <P>Então o teste de “pertence ou não pertence” é este: tiro o primeiro termo e divido pela razão. Divisão exata, pertence. Sobrou resto, não pertence.</P>
+        <h4>Divisão exata ainda não basta</h4>
+        <P>{`Agora teste o 2 na mesma PA 5, 8, 11, … A conta é #2 - 5 = -3# e #-3 ÷ 3 = -1#. Deu exata, sem resto. Porém o sinal de menos diz que o pulo foi **para trás**, e antes do 5 não existe caixa:`}</P>
+        <Fig>
+          <AntesDoComeco />
+        </Fig>
+        <P>Então são três perguntas para dizer que um número pertence à PA:</P>
+        <Trechos
+          l={[
+            ["a divisão deu exata?", "Sobrou resto, não pertence. É o caso do 100."],
+            ["os pulos são zero ou mais?", "Deu negativo, o número ficou antes do começo. É o caso do 2."],
+            ["a fila tem fim?", "Em uma PA de 20 termos, a posição não passa de 20. O 92 é o 30º, então nessa fila curta ele não entraria."],
+          ]}
+        />
       </Sec>
 
       <Sec id="pa-multiplos">
@@ -564,6 +586,7 @@ export function P2() {
             <PassaZero />
           </Fig>
         </Ex>
+        <h4>Sobrou resto ou deu exato</h4>
         <P>Vamos testar o limite. Na PA 48, 45, 42, …, a divisão é exata: #48 ÷ 3 = 16#. Com 16 pulos eu caio em cima do zero. O zero é negativo? Não, ele não é nem positivo nem negativo. Então o primeiro negativo é o seguinte, −3, na 18ª posição. Caso a pergunta fosse “primeiro termo **não positivo**”, o zero serviria, e a resposta seria a 17ª.</P>
         <Ex r="EX.">
           <P>{`Na PA 2, 9, 16, …, qual é o primeiro termo maior que 100? A distância é 98, e #98 ÷ 7 = 14# dá certinho, então #a_{@p{15}} = 100#.`}</P>
@@ -576,6 +599,17 @@ export function P2() {
           />
           <P>Só trocou a palavra, e a posição andou uma casa. Por isso, quando a divisão dá exata, eu paro e releio o enunciado.</P>
         </Ex>
+        <Fig>
+          <PassaDecide />
+        </Fig>
+        <Tab
+          cab={["A divisão", "maior que, menor que, negativo", "pelo menos, no máximo, não positivo"]}
+          lin={[
+            ["sobrou resto", "quociente + 1 pulo", "quociente + 1 pulo"],
+            ["deu exata", "quociente + 1 pulo", "**só o quociente**"],
+          ]}
+        />
+        <P>{`Cuidado com uma coisa: essa tabela dá **pulos**. Para virar posição, ainda somo 1. São dois “mais 1” com motivos diferentes, e às vezes eu preciso dos dois. No 50, 47, 44, … foi assim: a divisão deu 16, precisei de 17 pulos para atravessar, e 17 pulos param na 18ª posição.`}</P>
       </Sec>
 
       <Sec id="pa-meio">
@@ -600,7 +634,11 @@ export function P2() {
         </Ex>
         <P>Quando a questão dá a **soma** dos três, o do meio sai na primeira linha. “Três irmãos têm idades em PA que somam 45 anos, e o mais velho tem 8 anos a mais que o mais novo.” Os vizinhos se equilibram em volta do meio, então a soma é três vezes ele:</P>
         <Conta solta l={["45 ÷ 3 = 15 // idade do irmão do meio", "8 ÷ 2 = 4 // do mais novo ao mais velho são 2 pulos", "11, 15 e 19 // 15 − 4, 15 e 15 + 4"]} />
-        <P>Com cinco termos em PA, a mesma ideia: a soma dividida por 5 dá o do meio.</P>
+        <P>Com cinco termos em PA, a mesma ideia: a soma dividida por 5 dá o do meio. E com quatro? Aí não existe um termo no meio:</P>
+        <Fig>
+          <SemMeio />
+        </Fig>
+        <P>{`A soma de 3, 7, 11, 15 é 36, e #36 ÷ 4 = 9#. O 9 não está na fila. Ele é a metade do caminho entre os dois centrais. Então, com quantidade **par** de termos, a média serve para fazer conta, porém eu não posso responder que ela é um dos termos.`}</P>
       </Sec>
 
       <Sec id="pa-pontas">
@@ -658,6 +696,7 @@ export function P2() {
           <DuasEscadas />
         </Fig>
         <P>#52 ÷ 2 = 26#, e #2 + 5 + 8 + 11 = 26#. Bateu.</P>
+        <MexaSoma />
         <Ex>
           <P>Qual é a soma dos 20 primeiros termos de 4, 7, 10, …?</P>
           <P>A fórmula pede o último termo, #a_n#, e ele não foi dado. Então a primeira conta não é a soma. É o 20º termo:</P>
@@ -687,8 +726,9 @@ export function P2() {
           lin={[
             ["**no** 12º dia, **na** 12ª fileira", "um termo: #a_{12}#"],
             ["**nos** 12 primeiros dias, **até** o 12º dia", "a soma: #S_{12}#, com o 12º incluído"],
+            ["**antes do** 12º dia", "a soma até o 11º: #S_{11}#, pois o 12º fica de fora"],
             ["ao todo, no total, acumulado, juntou", "a soma"],
-            ["do 6º ao 15º dia", "um pedaço da soma, como no exemplo abaixo"],
+            ["do 6º ao 15º dia", "um pedaço da soma, com o 6º e o 15º dentro, como no exemplo abaixo"],
           ]}
         />
         <Ex r="EX.">
@@ -754,6 +794,9 @@ export function P2() {
               ["Y − X", "90", "80", "70", "…", "==0=="],
             ]}
           />
+          <Fig>
+            <Encontro />
+          </Fig>
           <P>{`A terceira linha é uma PA de razão −10. Por que 10? Pois em um dia X sobe 4 e Y desce 6, e a distância encolhe pelos dois lados. Agora é uma fila só:`}</P>
           <Conta l={["90 ÷ 10 = 9 pulos", "9 + 1 = 10º dia"]} />
           <P>{`E se as duas subissem? Com X subindo 4 e Y subindo 1, a distância encolheria só 3 por dia. Sentidos contrários somam, mesmo sentido subtrai.`}</P>

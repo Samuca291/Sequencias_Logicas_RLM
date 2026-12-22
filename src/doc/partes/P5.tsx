@@ -1,7 +1,8 @@
 import { emblemas } from "../emblemas";
 import { BlocosMaisResto, CicloQuadros, SobrepoeQuadros, VoltaAlfabeto } from "../figuras";
+import { BlocoCresce, GiraOuEspelha, SemanaParaTras, VaiVolta } from "../figurasNovas";
 import { Caixa, Chave, Fila, Folha, Forma, Pos, Seta, Traco, Tx, cor, type NomeForma } from "../svg";
-import { Conta, Ex, Fig, P, Parte, Sec, Trechos } from "../texto";
+import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Trechos } from "../texto";
 
 const CICLO: NomeForma[] = ["tri", "cir", "qua", "los"];
 
@@ -307,7 +308,7 @@ export function P5() {
           </Fig>
           <P>O 12 conta os blocos que já passaram completos. O resto 2 diz quantas figuras eu ando no bloco seguinte: :tri: e :cir:. A 50ª é o :cir:.</P>
         </Ex>
-        <P>Perceba que eu usei o resto, e não o 12. O 12 só serviria se a pergunta fosse quantas vezes o bloco apareceu.</P>
+        <P>Perceba que eu usei o resto, e não o 12. O 12 só serviria se a pergunta fosse quantas vezes o bloco apareceu. (Se a divisão travou, ela está explicada desde o começo na [[resto]].)</P>
         <h4>E quando o resto é zero?</h4>
         <P>Este é o ponto que merece mais papel. Na 48ª figura, #48 ÷ 4 = 12#, resto 0. O 48 fechou o 12º bloco e não sobrou figura para andar. Então a 48ª é a **última** do bloco, o :los:. Não existe “posição zero” nem “figura antes da primeira”.</P>
         <Fig>
@@ -320,6 +321,22 @@ export function P5() {
           <FalsoCiclo />
         </Fig>
         <P>O :tri: já voltou na 3ª posição, e daria vontade de dizer que o bloco tem 2. Porém depois do primeiro :tri: vem :cir:, e depois do segundo vem :qua:. O bloco só acaba quando **tudo** volta na mesma ordem: são 4.</P>
+      </Sec>
+
+      <Sec id="vai-volta">
+        <P>Este bloco engana na hora de contar o tamanho. A fila vai até o fim, volta pelo mesmo caminho e recomeça.</P>
+        <Ex>
+          <P>A sequência A, B, C, D, C, B, A, B, C, D, C, B, … segue assim. Qual é a 70ª letra?</P>
+          <Fig>
+            <VaiVolta />
+          </Fig>
+          <P>São 4 letras na ida e 4 na volta, e daria vontade de dizer 8. Porém o D serve ao mesmo tempo de fim da ida e começo da volta, e aparece uma vez só. Com o A acontece o mesmo. Tiro essas duas repetições: #4 + 4 - 2 = 6#.</P>
+          <Dupla
+            ruim={["70 ÷ 8 = 8, resto 6", "Com bloco de 8, contei o A e o D duas vezes. A resposta sairia C."]}
+            bom={["70 ÷ 6 = 11, resto 4", "A 4ª letra do bloco A, B, C, D, C, B é D."]}
+          />
+        </Ex>
+        <P>Agora o limite. Se o enunciado mostrasse A, B, C, D, **D**, C, B, A, **A**, B, …, as pontas apareceriam dobradas, e aí o bloco teria mesmo 8. Quem decide é a ponta que está escrita, e não uma fórmula. Eu sublinho a primeira virada antes de contar.</P>
       </Sec>
 
       <Sec id="comeco">
@@ -351,6 +368,20 @@ export function P5() {
         <P>E “da 11ª à 30ª figura”, quantas são? A conta 30 − 11 dá 19, porém a 11ª também conta. São #30 - 11 + 1 = 20#. É o mesmo +1 dos múltiplos de 7: pulos de um lado, termos do outro.</P>
       </Sec>
 
+      <Sec id="blocos-crescem">
+        <P>No ciclo, todos os blocos têm o mesmo tamanho. Se cada bloco é maior que o anterior, dividir não funciona. Eu somo os tamanhos até chegar perto da posição.</P>
+        <Ex>
+          <P>Na sequência 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …, qual é o 50º termo?</P>
+          <Fig>
+            <BlocoCresce />
+          </Fig>
+          <P>Os tamanhos são 1, 2, 3, 4, …, uma PA. Até o fim do bloco do 9 passaram #(1 + 9)*9 ÷ 2 = 45# termos. O bloco do 10 vai da 46ª à 55ª posição. O 50 está lá dentro, então o 50º termo é 10.</P>
+        </Ex>
+        <P>Repare no que eu procurei: o último total que **não chega** à posição. O 45 diz quantos já ficaram para trás, e #50 - 45 = 5# diz que é o 5º elemento do bloco seguinte. Aqui todos os elementos do bloco são iguais, e esse 5 não fez falta. Quando eles são diferentes, é ele que dá a resposta.</P>
+        <P>No limite: o 45º termo ainda é 9, pois ele fecha o bloco. O 46º já é 10.</P>
+        <P>{`Em 2023 os blocos tinham 4, 6, 8, 10, … figuras, e a conta foi a mesma: somar as voltas completas e depois andar dentro da última. É a [[q5]].`}</P>
+      </Sec>
+
       <Sec id="giro">
         <P>Figura que gira sempre no mesmo ângulo também é ciclo. O tamanho do bloco é quantos giros fecham a volta de 360°.</P>
         <Fig>
@@ -369,6 +400,14 @@ export function P5() {
         />
         <P>Girar 270° no sentido horário e girar 90° no anti-horário param no mesmo lugar, pois #270 + 90 = 360#. Quando o ângulo é grande, eu troco pelo menor, no outro sentido.</P>
         <P>E se 360 não for divisível pelo ângulo, como em 135°? Eu vou somando até cair em um múltiplo de 360: 135, 270, 405, 540, 675, 810, 945, 1.080. O 1.080 é três voltas completas e levou 8 giros. O bloco tem 8 figuras.</P>
+        <h4>Girou ou foi espelhada?</h4>
+        <P>Girar é rodar a folha em cima da mesa. Espelhar é virar a folha do outro lado. As duas mudam a figura, e nenhuma quantidade de giros faz o serviço do espelho:</P>
+        <Fig>
+          <GiraOuEspelha />
+        </Fig>
+        <P>O teste eu faço com o próprio caderno de prova: rodo o papel até a figura ficar em pé. Se ela ficou igual à primeira, girou. Se ficou parecida, porém com os braços para o outro lado, foi espelhada.</P>
+        <P>Com figura simétrica a diferença some. Uma seta para cima, girada 180°, aponta para baixo. Espelhada de cima para baixo, também. Nesse caso as duas descrições estão certas, e eu sigo a que der menos trabalho.</P>
+        <P>{`E quando há duas peças na mesma figura, cada uma girando para um lado? Eu acompanho uma por vez, como se fossem duas sequências. Foi assim com as duas setas do heptágono em 2021, na [[q18]].`}</P>
       </Sec>
 
       <Sec id="duas-mudancas">
@@ -449,9 +488,14 @@ export function P5() {
         <Fig>
           <VoltaAlfabeto />
         </Fig>
+        <P>Para trás é o contrário. Cinco letras antes do C: #3 - 5 = -2#. Não existe letra −2, então somo 26: #-2 + 26 = 24#, que é o X.</P>
         <Ex r="EX.">
           <P>“A palavra TRIBUNAL foi escrita várias vezes, sem espaço: TRIBUNALTRIBUNALTRI… Qual é a 100ª letra?”</P>
           <P>É um ciclo de 8 letras. #100 ÷ 8 = 12#, resto 4. A 4ª letra de TRIBUNAL é o B.</P>
+        </Ex>
+        <Ex r="EX.">
+          <P>Em S, 20, T, 40, U, 60, …, qual é o 16º termo?</P>
+          <P>Letra e número na mesma fila são duas filas misturadas: as letras nas posições ímpares, os números nas pares. O 16 é par, e #16 ÷ 2 = 8#. O 8º número é #8*20 = 160#.</P>
         </Ex>
       </Sec>
 
@@ -468,6 +512,12 @@ export function P5() {
         </Ex>
         <P>Agora troco poucas palavras: “contando hoje como o **1º dia**, em que dia da semana cai o **100º dia**?” O 100 virou posição. Para chegar à 100ª posição são 99 pulos, e #99 ÷ 7 = 14#, resto 1: quinta-feira.</P>
         <P>{`É a mesma separação de “6 meses depois” e “no 6º mês”, lá da [[pa-depois]]. “Daqui a”, “depois de” e “após” dão pulos. “O 100º dia” dá posição.`}</P>
+        <h4>Para trás, e de um ano para o outro</h4>
+        <P>{`“Hoje é quarta-feira. Que dia da semana foi **há** 100 dias?” O resto é o mesmo, 2. O que muda é o sentido: eu volto 2 dias.`}</P>
+        <Fig>
+          <SemanaParaTras />
+        </Fig>
+        <P>{`E a mesma data no ano seguinte? Um ano comum tem 365 dias, e #365 ÷ 7 = 52#, resto 1. A data anda **um** dia da semana. Se no caminho houver um 29 de fevereiro, são 366 dias, e ela anda dois. A prova de 14/03/2027 cai em um domingo. Em 14/03/2028 será terça-feira, pois 2028 tem 29 de fevereiro.`}</P>
       </Sec>
     </Parte>
   );

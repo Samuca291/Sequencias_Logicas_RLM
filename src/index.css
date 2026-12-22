@@ -178,6 +178,11 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 .so-enunciado { margin: 0.95rem 0 1.15rem; }
 .so-enunciado .enunciado { margin-bottom: 0; padding: 0; background: none; }
 
+.pista { margin: 0.2rem 0 0.85rem; }
+.caiu { margin: -0.35rem 0 0.8rem; font-size: 0.93rem; line-height: 1.42; color: var(--color-cinza); }
+.caiu b { font: 700 1em/1.3 var(--font-titulo); color: var(--color-tinta); }
+.alt { all: unset; box-sizing: border-box; }
+
 .gab { margin: 0; padding: 0; list-style: none; }
 .gab li { position: relative; padding: 0.42rem 0 0.42rem 4.6rem; border-bottom: 1px solid var(--color-grade); line-height: 1.5; }
 .gab li > b:first-child { position: absolute; left: 0; font: 700 1rem/1.5 var(--font-titulo); }
@@ -228,6 +233,42 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 .hero svg { display: block; width: 100%; height: 100%; font-family: var(--font-texto); }
 @media screen and (min-width: 48rem) {
   .hero { min-height: clamp(36rem, 44vw, 47rem); }
+}
+@media screen {
+  .alts:has(.alt) { gap: 0.4rem 0.6rem; margin-top: 0.6rem; }
+  .alts.coluna:has(.alt) { align-items: stretch; }
+  .alt { display: flex; align-items: center; gap: 0.35rem; width: 100%; min-height: 2.75rem; padding: 0.35rem 0.85rem; background: #fff; border: 1.5px solid var(--color-tinta); cursor: pointer; transition: background-color 0.12s; }
+  .alt:hover { background: var(--color-marca); }
+  .alt.certa { background: var(--color-tinta); color: #fff; }
+  .alt.errada { background: #fff; border-color: var(--color-verm); color: var(--color-verm); text-decoration: line-through; }
+  .so-enunciado .alts { margin-bottom: 0.2rem; }
+  .retorno { margin: 0 0 0.6rem; }
+  .doc .veredito { margin: 0; font-weight: 600; }
+  .doc .veredito:not(:empty) { margin: 0.5rem 0 0.2rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .acoes button { min-height: 2.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .acoes button:hover { color: var(--color-azul); }
+  .doc .conta-curta { padding: 0.7rem 0 0.75rem; border-top: 1px solid var(--color-tinta); border-bottom: 1px solid var(--color-grade); }
+
+  /* desenhos que a pessoa mexe */
+  .mexa { position: relative; margin: 1.2rem 0 1.3rem; border: 2px solid var(--color-tinta); }
+  .mexa .rot { margin: 0; padding: 0.75rem 1.1rem 0; background: var(--color-claro); }
+  .mexa .rolagem { padding: 0.5rem 0.9rem 0; }
+  .mexa-controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.4rem 1.4rem; padding: 0.75rem 1.1rem 0.8rem; background: var(--color-claro); }
+  .mexa label { display: block; font-size: 0.93rem; line-height: 1.35; }
+  .mexa label output { float: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mexa input[type="range"] { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--color-azul); cursor: pointer; }
+  .mexa fieldset { margin: 0; padding: 0; border: 0; }
+  .mexa legend { padding: 0; font-size: 0.93rem; line-height: 1.35; }
+  .mexa .opcoes { display: flex; gap: 0.3rem; }
+  .mexa .opcoes button { flex: 1; min-height: 2.75rem; padding: 0 0.3rem; background: #fff; border: 1.5px solid var(--color-tinta); font-weight: 600; cursor: pointer; }
+  .mexa .opcoes button[aria-pressed="true"] { background: var(--color-tinta); color: #fff; }
+  .mexa-leitura { padding: 0.35rem 1.1rem 0.85rem; min-height: 6.4rem; }
+  .doc .mexa-leitura p { margin: 0 0 0.3rem; }
+  .doc .mexa-leitura .grande { font-size: 1.2rem; font-weight: 600; }
+}
+@media screen and (min-width: 75rem) {
+  .mexa .rot { top: 0.75rem; left: calc(-1 * var(--margem) - 2px); padding: 0; background: none; }
 }
 @media screen {
   :focus-visible { outline: 3px solid var(--color-azul); outline-offset: 2px; }
@@ -286,8 +327,8 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .indice { page: indice; }
   .indice h2 { margin: 0 0 6mm; font: 800 27pt/1 var(--font-titulo); letter-spacing: -0.015em; }
   .indice-colunas { columns: 2; column-gap: 11mm; }
-  .indice-parte { break-inside: avoid; margin-bottom: 5.4mm; }
-  .doc .indice a { display: flex; justify-content: space-between; gap: 3mm; padding: 0.62mm 0; font-size: 9.7pt; line-height: 1.32; font-weight: 400; }
+  .indice-parte { break-inside: avoid; margin-bottom: 4mm; }
+  .doc .indice a { display: flex; justify-content: space-between; gap: 3mm; padding: 0.36mm 0; font-size: 9.4pt; line-height: 1.3; font-weight: 400; }
   .doc .indice a span { position: relative; padding-left: 8.5mm; }
   .doc .indice a.titulo span { padding-left: 0; }
   .doc .indice a i { position: absolute; left: 0; font-style: normal; color: var(--color-azul); }
@@ -305,6 +346,10 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .ficha dl > div { padding: 0.5rem 0.7rem 0.55rem; }
   .ficha dd { font-size: 1.26rem; }
   .pagina-nova { break-before: page; }
+  .doc .fonte, .pista { break-before: avoid; }
+  .caiu { break-after: avoid; }
+  .cola, .inteira, .ex > p { break-inside: avoid; }
+  .pista, .resposta { break-inside: avoid; }
 
   .vez details { display: none; }
   .resposta { break-before: avoid; }

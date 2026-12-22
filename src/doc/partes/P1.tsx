@@ -1,7 +1,10 @@
 import { emblemas } from "../emblemas";
 import { Incidencia, PassoOuDireto, Prova70 } from "../figuras";
+import { Corte, DozeGrupos, Ferramentas, QuocienteResto, Silhuetas } from "../figurasNovas";
+import { secao } from "../indice";
+import { MexaResto } from "../mexer";
 import { Fila, Folha, Seta, Traco, Tx, cor } from "../svg";
-import { Conta, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
+import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
 
 function Desmonta() {
   return (
@@ -71,18 +74,21 @@ function Bifurca() {
   );
 }
 
+const num = (id: string) => secao(id).num;
 const testes: [string, string, string][] = [
   ["A diferença entre vizinhos", "dá sempre o mesmo número?", "PA: Parte 2"],
   ["A divisão entre vizinhos", "dá sempre o mesmo número?", "PG: Parte 3"],
-  ["As diferenças formam", "uma PA ou uma PG?", "Some as diferenças: 4.1 e 4.2"],
-  ["Os números sobem, descem", "e voltam a subir?", "Separe as filas: 4.4"],
-  ["Cada termo é a soma", "dos que vêm antes?", "Some os anteriores: 4.5"],
-  ["Um pedaço inteiro", "volta na mesma ordem?", "Ciclo e resto: 5.1"],
+  ["As diferenças formam", "uma PA ou uma PG?", `Some as diferenças: ${num("dif-pa")} e ${num("dif-pg")}`],
+  ["As divisões mudam", "seguindo uma regra?", `Escreva as divisões: ${num("fatores")}`],
+  ["Os números sobem, descem", "e voltam a subir?", `Separe as filas: ${num("filas")}`],
+  ["Cada termo é a soma", "dos que vêm antes?", `Some os anteriores: ${num("anteriores")}`],
+  ["Um pedaço inteiro", "volta na mesma ordem?", `Ciclo e resto: ${num("ciclo")}`],
+  ["Desce de 1 em 1", "e de repente despenca?", `Regra com teste: ${num("teste")}`],
 ];
 
 function Mapa() {
   return (
-    <Folha h={386} lisa r="Mapa de testes: diferença, divisão, diferenças das diferenças, filas, soma dos anteriores e ciclo">
+    <Folha h={testes.length * 63 + 8} lisa r="Mapa de testes, na ordem: diferença, divisão, diferenças das diferenças, divisões que mudam, filas, soma dos anteriores, ciclo e regra com teste">
       {testes.map(([a, b, c], i) => {
         const y = 3 + i * 63;
         return (
@@ -106,7 +112,7 @@ function Mapa() {
             <Tx x={344} y={y + 26} a="start" s={14}>
               {c}
             </Tx>
-            {i < 5 && (
+            {i < testes.length - 1 && (
               <>
                 <Seta x1={125} y1={y + 43} x2={125} y2={y + 62} />
                 <Tx x={134} y={y + 57} a="start" s={12.5} b={400}>
@@ -117,9 +123,9 @@ function Mapa() {
           </g>
         );
       })}
-      <Traco d="M125 361V380" tr="3 3" />
-      <Tx x={134} y={378} a="start" s={12.5} b={400}>
-        não: compare com quadrados, leia os números em voz alta (4.7 a 4.9)
+      <Traco d={`M125 ${testes.length * 63 - 17}v19`} tr="3 3" />
+      <Tx x={134} y={testes.length * 63} a="start" s={12.5} b={400}>
+        {`não: compare com quadrados, olhe os algarismos (${num("quadrados")} a ${num("algarismos")})`}
       </Tx>
     </Folha>
   );
@@ -147,41 +153,56 @@ export function P1() {
         <Fig>
           <Prova70 />
         </Fig>
-        <P>{`Esse último bloco não elimina ninguém sozinho, porém conta na nota final e na classificação. E sequência apareceu em todas as provas que eu consegui localizar desde 2017.`}</P>
-        <P>{`Aqui cada quadrado é uma questão de Raciocínio Lógico, e os escuros são de sequência:`}</P>
+        <P>{`Existem dois cortes, e o segundo costuma passar despercebido. O primeiro é por bloco: metade de Português, 8 acertos, e metade de Direito, 15. O segundo é a nota final, que precisa ser 5 ou mais no conjunto das 70. Nota 5 é a metade da prova, ou seja, 35 acertos.`}</P>
+        <Fig>
+          <Corte />
+        </Fig>
+        <P>{`Quem faz só o mínimo dos dois primeiros blocos soma #8 + 15 = 23#. Faltam 12 para chegar aos 35, e esses 12 podem vir de qualquer matéria. Então as 7 de Raciocínio Lógico não eliminam ninguém sozinhas, porém ajudam a passar do segundo corte e contam na classificação.`}</P>
+        <p className="fonte">Regras do Edital nº 02/2026, para as circunscrições da 2ª à 10ª região, com prova marcada para 14/03/2027. Confira datas e retificações na página da VUNESP.</p>
+      </Sec>
+
+      <Sec id="caiu">
+        <P>{`Sequência apareceu em todas as provas de Escrevente que eu consegui localizar desde 2017. Aqui cada quadrado é uma questão de Raciocínio Lógico, e os escuros são de sequência:`}</P>
         <Fig>
           <Incidencia />
         </Fig>
-        <p className="fonte">O edital vigente é o de nº 02/2026, para as circunscrições da 2ª à 10ª região, com prova marcada para 14/03/2027. Confira datas e retificações na página da VUNESP.</p>
-        <h4>O que caiu de verdade</h4>
+        <p className="fonte">Em 2024 a prova da capital foi anulada e aplicada de novo em 24/11/2024. Nos sites de questões ela aparece com o nome “reaplicação”.</p>
         <P>{`Perceba que o edital não escreve PA nem PG. Porém, quando eu resolvi as provas, as duas estavam lá, dentro de sequências maiores. Veja o que caiu e o que resolveu cada questão:`}</P>
         <Tab
-          cab={["Prova", "Começo da sequência", "O que resolveu"]}
+          cab={["Prova", "Começo da sequência", "O que resolveu", "Resolvida na"]}
           lin={[
-            ["2025", "1, 4, 7, 1, 0, 1, 3, 1, 6, …", "**PA** de razão 3, contada por algarismos"],
-            ["2025", "200, 207, 209, 198, 205, …", "três filas, cada uma **PA** de razão −2"],
-            ["2024", "4/7; 23/28; 15/14; 37/28; …", "**PA** de razão 1/4"],
-            ["2024", "400, 420, 361, 380, 324, …", "quadrados em duas filas"],
-            ["2024", "400002, 66667, 66666, …", "regra que muda conforme o número"],
-            ["2024", "ABCDE EDCB BCDEA …", "blocos de letras"],
-            ["2024", "J K L N J K M N J L M N …", "ciclo de 15 letras"],
-            ["2023", "1, 2, 4, 7, 9, … e 100, 97, 95, …", "a diferença entre as duas é **PA** de razão −4"],
-            ["2023", "letras com um bloco cinza", "soma dos termos de uma **PA**"],
-            ["2023", "20, 5, 4, 40, 10, 8, …", "três filas, cada uma **PA**"],
-            ["2023", "quadrados sombreados e com diagonais", "grupos de 3 peças, contados por **PA**"],
-            ["2023", "1, 3, 9, 13, 25, 31, …", "quadrados dos ímpares"],
-            ["2021", "45, 41, 42, 38, 40, 36, …", "duas filas com diferenças em **PA**"],
-            ["2021", "heptágono com setas", "ciclo de 7 figuras"],
-            ["2021", "1A2E3I4O5U6A …", "ciclo de 5 vogais"],
-            ["2018", "1, 2, 3, 6, 7, 8, 21, …", "blocos com saltos em **PG** de razão 3"],
-            ["2018", "símbolo que muda de casa", "ciclo de 8 figuras, sobrepostas"],
-            ["2017", "2, 3, 5, 9, 17, 33, …", "diferenças em **PG** de razão 2"],
-            ["2017", "4 figuras com 5 símbolos", "ciclo de 20 símbolos"],
-            ["2015", "−3, 1, −5, 3, −7, 5, …", "duas filas, cada uma **PA**"],
-            ["2014", "10; 11; 12; 13; 100; 110; …", "quatro filas, cada uma **PG** de razão 10"],
+["2025", "1, 4, 7, 1, 0, 1, 3, 1, 6, …", "**PA** de razão 3, contada por algarismos", "[[q2]]"],
+            ["2025", "200, 207, 209, 198, 205, …", "três filas, cada uma **PA** de razão −2", "[[q1]]"],
+            ["2024", "4/7; 23/28; 15/14; 37/28; …", "**PA** de razão 1/4", "[[q3]]"],
+            ["2024", "400, 420, 361, 380, 324, …", "quadrados em duas filas", "[[q14]]"],
+            ["2024", "400002, 66667, 66666, …", "regra que muda conforme o número", "[[q15]]"],
+            ["2024", "ABCDE EDCB BCDEA …", "blocos de letras", "[[q16]]"],
+            ["2024", "J K L N J K M N J L M N …", "ciclo de 15 letras", "[[q17]]"],
+            ["2023", "1, 2, 4, 7, 9, … e 100, 97, 95, …", "a diferença entre as duas é **PA** de razão −4", "[[q4]]"],
+            ["2023", "letras com um bloco cinza", "soma dos termos de uma **PA**", "[[q5]]"],
+            ["2023", "20, 5, 4, 40, 10, 8, …", "três filas, cada uma **PA**", "[[q6]]"],
+            ["2023", "quadrados sombreados e com diagonais", "grupos de 3 peças, contados por **PA**", "[[q8]]"],
+            ["2023", "1, 3, 9, 13, 25, 31, …", "quadrados dos ímpares", "[[q13]]"],
+            ["2021", "45, 41, 42, 38, 40, 36, …", "duas filas com diferenças em **PA**", "[[q7]]"],
+            ["2021", "heptágono com setas", "ciclo de 7 figuras", "[[q18]]"],
+            ["2021", "1A2E3I4O5U6A …", "ciclo de 5 vogais", "[[q19]]"],
+            ["2018", "1, 2, 3, 6, 7, 8, 21, …", "blocos com saltos em **PG** de razão 3", "[[q11]]"],
+            ["2018", "símbolo que muda de casa", "ciclo de 8 figuras, sobrepostas", "[[q20]]"],
+            ["2017", "2, 3, 5, 9, 17, 33, …", "diferenças em **PG** de razão 2", "[[q10]]"],
+            ["2017", "4 figuras com 5 símbolos", "ciclo de 20 símbolos", "[[q21]]"],
+            ["2015", "−3, 1, −5, 3, −7, 5, …", "duas filas, cada uma **PA**", "[[q9]]"],
+            ["2014", "10; 11; 12; 13; 100; 110; …", "quatro filas, cada uma **PG** de razão 10", "[[q12]]"],
           ]}
         />
-        <P>{`Das 21, nove dependem de PA e três de PG. É por isso que as duas ocupam a maior parte deste caderno. Eu resolvi as 21, linha por linha, na [[tjsp]].`}</P>
+        <P>{`Das 21, nove dependem de PA e três de PG. É por isso que as duas ocupam a maior parte deste caderno.`}</P>
+        <h4>O primeiro passo de cada uma</h4>
+        <P>{`Agora a mesma lista por outro lado. Antes de usar PA ou PG, o que foi preciso fazer **primeiro**?`}</P>
+        <Fig>
+          <Ferramentas />
+        </Fig>
+        <P>{`Oito pediam separar a sequência em filas, e seis pediam o resto de uma divisão. São 14 das 21. A PA costuma aparecer depois, já dentro de cada fila. Ou seja, saber a fórmula não basta se eu não enxergar onde a PA está escondida.`}</P>
+        <P>{`Se o tempo estiver curto, eu faria nesta ordem: [[resto]], [[filas]], [[ciclo]], e só então [[pa-termo]] e [[pa-posicao]]. Depois eu voltaria para o resto do caderno.`}</P>
+        <p className="fonte">Essa divisão por primeiro passo é minha, feita questão por questão. A banca não publica o assunto de cada uma.</p>
       </Sec>
 
       <Sec id="termo">
@@ -243,11 +264,17 @@ export function P1() {
           <PassoOuDireto />
         </Fig>
         <P>{`O “n natural a partir de 1” também tem função. Ele diz qual é o primeiro número que entra no lugar do #n#. Caso fosse “a partir de 0”, o primeiro termo seria #2*0 + 3 = 3#, e o 5 passaria a ser o segundo.`}</P>
-        <P>(O ponto no meio da linha, em #2*10#, é o sinal de vezes. Vou usar esse ponto no caderno inteiro, para o “vezes” não se confundir com a letra x.)</P>
+        <h4>Dois avisos de escrita</h4>
+        <P>{`O sinal #*# é o de vezes, no caderno inteiro. O #x# inclinado, quando aparecer, é um número que falta achar. E número colado em letra também é multiplicação: #2n# quer dizer #2*n#.`}</P>
+        <P>{`A VUNESP imprime mil como 1 000, com espaço. Aqui você vai ver 1 000 e também 1.000. É o mesmo número.`}</P>
       </Sec>
 
       <Sec id="procurar">
-        <P>Eu copio a sequência deixando espaço entre os números e escrevo, em cima, quanto somou de cada um para o seguinte.</P>
+        <P>Antes da primeira conta, eu olho o contorno da fila: ela sobe sempre? Sobe e desce? Dispara? Cada tipo de sequência tem um desenho próprio.</P>
+        <Fig>
+          <Silhuetas />
+        </Fig>
+        <P>O contorno não prova nada, ele só diz por qual teste começar. A prova vem dos números. Eu copio a sequência deixando espaço entre eles e escrevo, em cima, quanto somou de cada um para o seguinte.</P>
         <Ex>
           <P>Qual é o próximo termo de 4, 7, 12, 19, 28, …?</P>
           <Fig>
@@ -263,6 +290,19 @@ export function P1() {
         <Fig>
           <Mapa />
         </Fig>
+        <Ex r="Passando pelo mapa">
+          <P>Qual é o próximo termo de 3, 10, 5, 9, 7, 8, …? Eu respondo cada teste até um dizer sim:</P>
+          <Trechos
+            l={[
+              ["diferença igual?", "+7, −5, +4, −2, +1. Não."],
+              ["divisão igual?", "10 ÷ 3 não dá exato e 5 ÷ 10 dá 0,5. Não."],
+              ["diferenças em PA ou PG?", "7, −5, 4, −2, 1 não têm soma nem multiplicação fixa. Não."],
+              ["divisões com regra?", "3,33…; 0,5; 1,8; 0,77…; 1,14… Não seguem regra nenhuma."],
+              ["sobe, desce, sobe?", "Sim. Separo as filas: 3, 5, 7 nas posições ímpares e 10, 9, 8 nas pares."],
+            ]}
+          />
+          <P>O próximo ocupa a 7ª posição, que é ímpar, então ele é da fila 3, 5, 7: é o 9. Quem parasse no último número e continuasse a fila das pares escreveria 7.</P>
+        </Ex>
       </Sec>
 
       <Sec id="dois">
@@ -275,6 +315,41 @@ export function P1() {
         <Ex r="EX.">
           <P>“O 1º e o 2º termos de uma **progressão geométrica** são 2 e 4. Qual é o 3º?” A palavra “geométrica” manda multiplicar: #4*2 = 8#. Trocando só a palavra por “aritmética”, com os mesmos números: #4 + 2 = 6#.</P>
         </Ex>
+      </Sec>
+
+      <Sec id="resto">
+        <P>Quase toda questão de posição distante acaba em uma divisão com resto. A conta é curta, porém ela tem um tropeço logo no começo, e ele não é de sequência: é da própria divisão.</P>
+        <Ex>
+          <P>Qual é o resto de 50 dividido por 4?</P>
+          <P>Eu procuro na tabuada do 4 o maior número que **não passa** de 50. O #4*12 = 48# cabe. O #4*13 = 52# já passou. Fico com o 12, e o resto é o que falta para chegar ao 50:</P>
+          <Conta l={["4*12 = 48 // o último da tabuada que ainda cabe", "50 - 48 = @r{2} // o resto"]} />
+          <Fig>
+            <DozeGrupos />
+          </Fig>
+        </Ex>
+        <P>Agora o tropeço. Quem continua a divisão encontra 12,5 e fica com um 5 na mão:</P>
+        <Dupla
+          ruim={["50 ÷ 4 = 12,5", "O 5 depois da vírgula não é o resto. Ele diz que sobrou **meio** grupo, e meio grupo de 4 são 2."]}
+          bom={["50 ÷ 4 = 12, resto 2", "Paro no número inteiro e vejo quantos ficaram sem grupo."]}
+          porque="Se você já fez a conta com vírgula, dá para voltar: pegue só a parte inteira, multiplique pelo divisor e tire do número. #12*4 = 48#, e #50 - 48 = 2#."
+        />
+        <h4>O que cada número responde</h4>
+        <P>A mesma divisão entrega dois números, e eles respondem perguntas diferentes:</P>
+        <Fig>
+          <QuocienteResto />
+        </Fig>
+        <h4>Os limites do resto</h4>
+        <Trechos
+          l={[
+            ["o resto é menor que o divisor", "Dividindo por 4, só existem os restos 0, 1, 2 e 3. Se deu 5, ainda cabia mais um grupo."],
+            ["resto 0", "A conta fechou. Na sequência, a posição caiu no **último** lugar do bloco, e não no primeiro."],
+            ["3 ÷ 4", "Nenhum grupo se completa: dá 0, e o 3 sobra inteiro. Se a posição é menor que o bloco, ela já diz o lugar."],
+          ]}
+        />
+        <MexaResto />
+        <h4>Quando o número é grande</h4>
+        <P>{`Para achar o resto de 2.026 por 7, eu vou tirando pedaços fáceis. O #7*200 = 1400# cabe, e sobram 626. O #7*80 = 560# cabe, e sobram 66. O #7*9 = 63# cabe, e sobra 3. O resto é 3.`}</P>
+        <P>Por que isso funciona? Pois tirar grupos completos não mexe no que ficou sem grupo. E perceba que eu nem precisei montar a divisão inteira.</P>
       </Sec>
     </Parte>
   );

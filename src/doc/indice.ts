@@ -10,10 +10,12 @@ export const partes: ParteInfo[] = [
     r: "O que o edital pede e as três palavras que aparecem em toda questão.",
     s: [
       { id: "edital", t: "O que o edital pede" },
+      { id: "caiu", t: "O que caiu de verdade" },
       { id: "termo", t: "Termo é o valor, posição é o lugar" },
       { id: "regra", t: "De onde vem a regra" },
       { id: "procurar", t: "Como eu procuro a regularidade" },
       { id: "dois", t: "Dois termos não decidem" },
+      { id: "resto", t: "O resto da divisão, sem calculadora" },
     ],
   },
   {
@@ -69,13 +71,15 @@ export const partes: ParteInfo[] = [
     s: [
       { id: "dif-pa", t: "As diferenças formam uma PA" },
       { id: "dif-pg", t: "As diferenças formam uma PG" },
+      { id: "fatores", t: "A multiplicação muda a cada pulo" },
       { id: "revezam", t: "Duas operações que se revezam" },
       { id: "filas", t: "Duas filas misturadas" },
       { id: "anteriores", t: "Soma dos anteriores" },
       { id: "ida-volta", t: "Regra em palavras: ida e volta" },
+      { id: "teste", t: "Regra com teste: se der, senão" },
       { id: "quadrados", t: "Quadrados, cubos, triangulares e primos" },
       { id: "fracoes", t: "Frações" },
-      { id: "algarismos", t: "Algarismos e nomes dos números" },
+      { id: "algarismos", t: "Algarismos: somar, contar e ler" },
     ],
   },
   {
@@ -85,9 +89,11 @@ export const partes: ParteInfo[] = [
     r: "O resto da divisão diz em que ponto do bloco a posição caiu.",
     s: [
       { id: "ciclo", t: "Ciclo e resto" },
+      { id: "vai-volta", t: "Ciclo que vai e volta" },
       { id: "comeco", t: "Quando o começo não se repete" },
       { id: "contar", t: "Contar quantos aparecem" },
-      { id: "giro", t: "Figuras que giram" },
+      { id: "blocos-crescem", t: "Quando o bloco cresce" },
+      { id: "giro", t: "Figuras que giram e figuras espelhadas" },
       { id: "duas-mudancas", t: "Duas mudanças ao mesmo tempo" },
       { id: "sobrepor", t: "Sobrepor figuras" },
       { id: "crescem", t: "Figuras que crescem" },
@@ -103,6 +109,7 @@ export const partes: ParteInfo[] = [
     s: [
       { id: "palavras", t: "A palavra e a conta que ela pede" },
       { id: "traduzir", t: "Palavras que escondem a pergunta" },
+      { id: "conferir", t: "Como eu confiro antes de marcar" },
       { id: "quase-iguais", t: "Enunciados quase iguais" },
       { id: "formulas", t: "Folha de fórmulas" },
     ],
@@ -111,7 +118,7 @@ export const partes: ParteInfo[] = [
     n: 7,
     id: "tjsp",
     t: "Questões do TJSP no papel",
-    r: "Vinte e uma questões de Escrevente, de 2014 a 2025, e três da mesma banca para outros cargos.",
+    r: "Vinte e uma questões de Escrevente, de 2014 a 2025, e cinco da mesma banca para outros cargos.",
     s: [
       { id: "tj-pa", t: "PA escondida" },
       { id: "tj-pg", t: "PG escondida" },

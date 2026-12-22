@@ -69,7 +69,7 @@ function pedacos(s: string): Pedaco[] {
   return out;
 }
 
-const troca = (s: string) => s.replace(/-/g, "−").replace(/\*/g, "·");
+const troca = (s: string) => s.replace(/(?<![a-zà-ú])-|-(?![a-zà-ú])/gi, "−").replace(/\*/g, "×");
 
 export function Tx({
   x,
@@ -131,9 +131,9 @@ export function Grade({ w, h, x = 0, y = 0, passo = Q, c = cor.grade, e = 0.8 }:
 }
 
 /** Pedaço de folha quadriculada. */
-export function Folha({ w = 560, h, r, lisa, children }: { w?: number; h: number; r: string; lisa?: boolean; children: ReactNode }) {
+export function Folha({ w = 560, h, r, lisa, cheia, children }: { w?: number; h: number; r: string; lisa?: boolean; /** Ocupa a largura toda e não rola para o lado. */ cheia?: boolean; children: ReactNode }) {
   return (
-    <svg viewBox={`-1 -1 ${w + 2} ${h + 2}`} role="img" aria-label={r} className="folha" style={{ maxWidth: `${(w / 560) * 100}%` }}>
+    <svg viewBox={`-1 -1 ${w + 2} ${h + 2}`} role="img" aria-label={r} className={cheia ? "folha estreita" : "folha"} style={cheia ? undefined : { maxWidth: `${(w / 560) * 100}%` }}>
       {!lisa && <Grade w={w} h={h} />}
       {children}
     </svg>

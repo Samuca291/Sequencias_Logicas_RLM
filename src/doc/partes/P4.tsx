@@ -1,7 +1,8 @@
 import { emblemas } from "../emblemas";
 import { SomaAlgarismos, TodasDiferencas } from "../figuras";
+import { Desvio, FaixasAlgarismos, FatoresEmPA, FatoresInteiros, LinhaColuna } from "../figurasNovas";
 import { Arco, Caixa, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
-import { Conta, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
+import { Conta, Ex, Fig, P, Parte, Passos, Sec, Tab, Trechos } from "../texto";
 
 /* ---------------------------- figuras ---------------------------- */
 
@@ -279,6 +280,26 @@ export function P4() {
         <P>{`Para uma posição distante, a segunda leitura não ajuda, pois ela obriga a passar por todos os termos. Aí eu somo as diferenças. O 12º termo de 5, 7, 11, 19, … é o 5 mais 11 diferenças em PG, 2, 4, 8, …, que somam #2*(2^{11} - 1) = 4094#. O 12º termo é #5 + 4094 = 4099#.`}</P>
       </Sec>
 
+      <Sec id="fatores">
+        <P>Nas duas seções anteriores era a **soma** que mudava, seguindo uma regra. A multiplicação também pode mudar, e aí nem a diferença nem a divisão ficam paradas.</P>
+        <Ex>
+          <P>Qual é o próximo termo de 2, 4, 12, 48, 240, …?</P>
+          <P>As diferenças são 2, 8, 36 e 192. Elas não formam PA, e também não formam PG, pois #8 ÷ 2 = 4# e #36 ÷ 8 = 4,5#. Quando a fila cresce depressa assim, eu largo as diferenças e escrevo as **divisões**:</P>
+          <Conta solta l={["4 ÷ 2 = 2", "12 ÷ 4 = 3", "48 ÷ 12 = 4", "240 ÷ 48 = 5"]} />
+          <Fig>
+            <FatoresInteiros />
+          </Fig>
+          <P>Em vermelho está por quanto cada termo foi multiplicado: 2, 3, 4, 5. O próximo é 6, e o termo é #240*6 = 1440#.</P>
+        </Ex>
+        <P>Isso é PG? Não. Na PG o multiplicador é **sempre o mesmo**. Aqui quem anda certinho é a fila dos multiplicadores, e ela é uma PA de razão 1.</P>
+        <h4>Quando o multiplicador tem vírgula</h4>
+        <P>{`A VUNESP já usou 4, 4, 6, 12, 30, 90. Os dois primeiros termos são iguais, e isso é uma pista: alguém foi multiplicado por **1**. As divisões seguintes são 1,5; 2; 2,5 e 3.`}</P>
+        <Fig>
+          <FatoresEmPA />
+        </Fig>
+        <P>{`Os multiplicadores sobem de 0,5 em 0,5. O próximo é 3,5. Para multiplicar por 3,5 sem armar a conta, faço o triplo e junto a metade: #90*3 = 270#, a metade de 90 é 45, e #270 + 45 = 315#. A questão inteira está resolvida como [[q26]].`}</P>
+      </Sec>
+
       <Sec id="revezam">
         <P>Às vezes são duas regras trabalhando uma de cada vez.</P>
         <Ex>
@@ -312,6 +333,21 @@ export function P4() {
           <Linhas />
         </Fig>
         <P>Para a posição 40: #40 ÷ 3 = 13#, resto 1. Passaram 13 linhas completas, e o resto 1 diz que o 40 é o **primeiro** da linha seguinte, a 14ª. Então é o 14º termo da primeira coluna. Com resto 2, seria a segunda coluna. Com resto 0, a posição fecha a linha: a 39 é a última da 13ª.</P>
+        <h4>O quociente vira linha, o resto vira coluna</h4>
+        <P>É aqui que a conta certa costuma parar no lugar errado, pois o “mais 1” da linha às vezes entra e às vezes não. Veja três posições vizinhas:</P>
+        <Fig>
+          <LinhaColuna />
+        </Fig>
+        <Tab
+          cab={["O resto deu", "A linha é", "A coluna é"]}
+          lin={[
+            ["1", "quociente + 1", "a 1ª"],
+            ["2", "quociente + 1", "a 2ª"],
+            ["0", "**o próprio quociente**", "a última"],
+          ]}
+        />
+        <P>Por que com resto 0 eu não somo 1? O +1 existe porque sobrou alguém, e quem sobrou começou uma linha nova. Se não sobrou ninguém, a última linha fechou ali mesmo.</P>
+        <P>E como eu sei quantas filas são? Olho de quantos em quantos termos o desenho volta. Se é sobe, desce, sobe, desce, são duas. Se o número grande só reaparece depois de três casas, são três. Na dúvida, escrevo em linhas e confiro se **todas** as colunas têm regra.</P>
       </Sec>
 
       <Sec id="anteriores">
@@ -326,6 +362,7 @@ export function P4() {
           <Conta l={["a_4 = 31 - 19 = 12", "a_3 = 19 - 12 = 7", "a_2 = 12 - 7 = 5", "a_1 = 7 - 5 = 2"]} />
           <P>Depois leio de cima para baixo para conferir: 2, 5, 7, 12, 19, 31. Cada um é a soma dos dois anteriores.</P>
         </Ex>
+        <P>E se forem três? Em 1, 1, 2, 4, 7, 13, 24, cada termo, a partir do **quarto**, é a soma dos três anteriores. A pista está no 4: ele não é #1 + 2#, é #1 + 1 + 2#. Quando a soma de dois quase dá certo e falta um pouco, eu testo com três.</P>
       </Sec>
 
       <Sec id="ida-volta">
@@ -346,6 +383,42 @@ export function P4() {
           <Conta l={["19 + 3 = 22 // devolvo o 3", "22 ÷ 2 = 11 // desfaço o dobro"]} />
           <P>Conferindo na ida: #2*11 - 3 = 19#. Se eu tivesse dividido antes, daria #19 ÷ 2 = 9,5#, e o 9,5 já avisaria que a ordem estava trocada.</P>
         </Ex>
+      </Sec>
+
+      <Sec id="teste">
+        <P>Em 2024 a banca avisou que havia uma regra e não disse qual. O enunciado falava em “satisfação ou violação” da regra. Traduzindo: existe um **teste**. O número que passa no teste sofre uma conta. O que não passa sofre outra.</P>
+        <Ex>
+          <P>“Se o termo é par, o seguinte é a metade dele. Se é ímpar, o seguinte é ele menos 1.” Começando em 22, quais são os próximos?</P>
+          <Fig>
+            <Desvio />
+          </Fig>
+          <P>Cada resultado volta para o começo do desenho e responde o teste **de novo**. O 22 é par e vai para 11. O 11 é ímpar e vai para 10. A conta que eu usei no termo anterior não importa mais.</P>
+        </Ex>
+        <h4>Quando a banca esconde o teste</h4>
+        <P>Aí o caminho é o contrário: olho o que aconteceu e descubro a pergunta.</P>
+        <Ex>
+          <P>Qual é a regra de 56, 55, 54, 18, 6, 2, 1?</P>
+          <Passos
+            l={[
+              "Escrevo o que houve em cada pulo: tirou 1, tirou 1, dividiu por 3, dividiu por 3, dividiu por 3, tirou 1.",
+              "Junto os que **dividiram**: 54, 18 e 6. O que eles têm em comum? São múltiplos de 3. Também são pares.",
+              "Confiro com os que **não** dividiram: 56, 55 e 2. O 56 é par e não dividiu, então o teste não é “ser par”. Nenhum deles é múltiplo de 3. Sobrou uma regra só.",
+            ]}
+          />
+          <P>A regra é: se é múltiplo de 3, divide por 3; se não é, tira 1. O terceiro passo é o que decide. Quem para no segundo pode ficar com a pergunta errada.</P>
+        </Ex>
+        <P>Para não armar divisão a cada termo, eu testo pelo jeito do número:</P>
+        <Tab
+          cab={["Dá para dividir por", "quando"]}
+          lin={[
+            ["2", "termina em 0, 2, 4, 6 ou 8"],
+            ["3", "a soma dos algarismos é múltipla de 3: 1.848 dá #1 + 8 + 4 + 8 = 21#, então dá"],
+            ["4", "os dois últimos algarismos formam um múltiplo de 4: em 1.848, o 48"],
+            ["5", "termina em 0 ou 5"],
+            ["6", "passa no teste do 2 **e** no do 3"],
+            ["9", "a soma dos algarismos é múltipla de 9"],
+          ]}
+        />
       </Sec>
 
       <Sec id="quadrados">
@@ -389,6 +462,11 @@ export function P4() {
           <P>Em quartos, a fila é 1/4, 2/4, 3/4, 4/4. Agora se vê uma PA de razão 1/4, e o próximo termo é 5/4. A banca tinha simplificado 2/4 para 1/2 e 4/4 para 1.</P>
         </Ex>
         <P>Com o mesmo denominador, eu trabalho só com os números de cima. O décimo termo tem numerador #1 + 9*1 = 10#: é 10/4, que simplifica para 5/2.</P>
+        <h4>Como achar o denominador comum</h4>
+        <P>{`Em 2024 os denominadores eram 7, 28, 14, 28 e 7. Eu começo pelo maior e pergunto se os outros cabem nele: #28 ÷ 7 = 4# e #28 ÷ 14 = 2#. Cabem, então é o 28. Se não coubessem, eu testaria o dobro, 56, depois o triplo.`}</P>
+        <P>Agora multiplico em cima e embaixo pelo mesmo número, para a fração não mudar de valor:</P>
+        <Conta solta l={["@f{4}{7} = @f{4*4}{7*4} = @f{16}{28}", "@f{15}{14} = @f{15*2}{14*2} = @f{30}{28}", "4 = @f{4*28}{28} = @f{112}{28} // número inteiro também entra na conta"]} />
+        <P>Essa última linha resolve o “maior que 4”. Com tudo em 28 avos, comparar com 4 virou comparar o número de cima com 112.</P>
         <P>Se igualar os denominadores não mostrar nada, o segundo teste é ler as duas linhas em separado:</P>
         <Ex r="EX.">
           <P>1/3, 2/5, 3/7, 4/9, …</P>
@@ -416,7 +494,19 @@ export function P4() {
           <P>2, 10, 12, 16, 17, 18, 19, …</P>
           <P>Nenhuma conta explica o salto do 2 para o 10. Lendo em voz alta: dois, dez, doze, dezesseis, dezessete, dezoito, dezenove. Todos começam com a letra D. O próximo número que começa com D é duzentos: 200.</P>
         </Ex>
-        <P>{`Eu deixo essas duas ideias para o fim da lista de testes. Na dúvida, volto ao mapa da [[procurar]] e recomeço pela diferença.`}</P>
+        <h4>Contar algarismos</h4>
+        <P>{`Em 2025 os números foram escritos um algarismo por posição. A posição distante não cai mais no número de mesmo lugar, pois um número de 2 algarismos gasta **duas** posições. Eu conto por tamanho:`}</P>
+        <Ex>
+          <P>Os números 1, 2, 3, 4, … são escritos sem espaço: 123456789101112… Qual é o 100º algarismo?</P>
+          <Fig>
+            <FaixasAlgarismos />
+          </Fig>
+          <P>Os 9 primeiros números gastam 9 posições. A 100ª está depois da 9ª e antes da 189ª, então ela cai em um número de 2 algarismos:</P>
+          <Conta solta l={["100 - 9 = 91 // posições que faltam, agora de 2 em 2", "91 ÷ 2 = 45, resto @r{1} // passaram 45 números inteiros", "10 + 45 = 55 // o 46º número de 2 algarismos: saio do 10 e dou 45 pulos"]} />
+          <P>O resto 1 pede o 1º algarismo do 55: é 5. E se o resto fosse 0? Nenhum número novo teria começado, e a resposta seria o **último** algarismo do 45º, que é o 54.</P>
+          <P>De onde vieram os 90 números de 10 a 99? #99 - 10 + 1 = 90#. As duas pontas contam. Quem faz só #99 - 10# perde um número, e a contagem inteira escorrega duas posições.</P>
+        </Ex>
+        <P>{`Eu deixo essas três ideias para o fim da lista de testes. Na dúvida, volto ao mapa da [[procurar]] e recomeço pela diferença.`}</P>
       </Sec>
     </Parte>
   );

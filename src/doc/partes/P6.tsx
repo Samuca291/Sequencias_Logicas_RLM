@@ -1,9 +1,10 @@
 import { emblemas } from "../emblemas";
 import { DoFim, Limites, Quadro } from "../figuras";
-import { Conta, Ex, Fig, Marcado, P, Parte, Passos, Sec, Tab, Trechos, mat, rico } from "../texto";
+import { Conta, Ex, Fig, Marcado, P, Parte, Passos, RespostasDaParte, Sec, Tab, Trechos, mat, rico } from "../texto";
 
 const pares: [string, string][] = [
   ["PA 4, 9, 14, … Qual é o ==12º termo==? // **59.** #4 + 11*5#", "PA 4, 9, 14, … Qual é a ==soma dos 12 primeiros==? // **378.** #(4 + 59)*6#"],
+  ["PA 4, 9, 14, … Soma ==até o 10º== termo? // **265.** O 10º entra: #(4 + 49)*5#", "PA 4, 9, 14, … Soma dos termos ==antes do 10º==? // **216.** São 9 termos: #(4 + 44)*9 ÷ 2#"],
   ["Custa R$ 100 e aumenta ==R$ 20== por mês. Preço depois de 3 meses? // **R$ 160.** #100 + 3*20#", "Custa R$ 100 e aumenta ==20%== por mês. Preço depois de 3 meses? // **R$ 172,80.** #100*1,2^3#"],
   ["PG 2, 6, 18, … por dia. Quanto ==no 5º dia==? // **162.** São 4 pulos: #2*3^4#", "PG 2, 6, 18, … por dia. Quanto ==5 dias depois do primeiro==? // **486.** São 5 pulos: #2*3^5#"],
   ["PA 6, 10, 14, … Primeiro termo ==maior que 50==? // **54, na 13ª.** O 50 é termo e não serve", "PA 6, 10, 14, … Primeiro termo ==maior ou igual a 50==? // **50, na 12ª.** O 50 serve"],
@@ -49,6 +50,7 @@ const fContagem: Item[] = [
 const fCiclo: Item[] = [
   ["Ciclo", "posição ÷ tamanho do bloco", "O resto diz o lugar no bloco. Resto 0 é o último."],
   ["Duas filas", "par: n ÷ 2    ímpar: (n + 1) ÷ 2", "É o lugar dentro da própria fila."],
+  ["Linha, em filas de 3", "quociente + 1", "Com resto 0, é o próprio quociente."],
   ["Diferenças em PA ou PG", "a_n = a_1 + soma das n - 1 diferenças"],
   ["Somas prontas", "1 + 2 + … + n = @f{n*(n + 1)}{2}", "Os #n# primeiros ímpares somam #n*n#."],
 ];
@@ -74,7 +76,7 @@ function Bloco({ t, l }: { t: string; l: Item[] }) {
 
 export function P6() {
   return (
-    <Parte n={6} emblema={emblemas[5]}>
+    <Parte n={6} emblema={emblemas[5]} semRespostas>
       <Sec id="palavras">
         <P>{`Quase toda questão de PA ou PG se resolve com duas perguntas. O que acontece em cada pulo? E o que ele quer que eu ache? A conta está no cruzamento das respostas:`}</P>
         <Fig>
@@ -91,6 +93,7 @@ export function P6() {
             ["no 8º dia; na 8ª fila", "deu a posição", "pulos = 8 − 1"],
             ["após 8 dias; 8 dias depois; daqui a 8 dias", "deu os pulos", "uso o 8 direto"],
             ["ao todo; no total; nos 8 primeiros; até o 8º", "quer tudo acumulado", "soma"],
+            ["antes do 8º", "o 8º fica fora", "soma até o 7º"],
             ["mais de 100; maior que 100", "o 100 fica fora", "se cair no 100, ando mais um"],
             ["pelo menos 100; no mínimo 100", "o 100 entra", "se cair no 100, parei"],
             ["no máximo 100; não passa de 100", "o 100 entra, e nada acima dele", "o último que não ultrapassa"],
@@ -163,11 +166,34 @@ export function P6() {
             ["o menor termo maior que 1 000", "Leio de trás para a frente. Primeiro separo os maiores que 1 000, depois pego o menor deles: é o primeiro que passa."],
             ["o maior termo menor que 1 000", "O último antes de passar. Os dois são vizinhos na fila, se a sequência for crescente."],
             ["respectivamente, nessa ordem", "A primeira resposta é da primeira pergunta. A alternativa com os mesmos números trocados está errada."],
+            ["três vezes mais, três vezes maior", "No uso comum, vale como o triplo. Ao pé da letra, daria para entender o valor e **mais** três dele, ou seja, o quádruplo. Eu testo nos termos dados. Se não houver termo para testar, fico com o triplo."],
+            ["entre 100 e 300", "Sem a palavra “inclusive”, conto só o que está do lado de dentro. Isso só faz diferença quando o próprio 100 ou o 300 serviriam."],
+            ["a partir do 6º", "O 6º já entra. “Depois do 6º” começa no 7º."],
             ["excede em 5, supera em 5", "É “5 a mais que”: soma. Não é “5 vezes mais”."],
             ["mantida a regularidade", "É a banca dizendo que a regra achada nos termos dados continua valendo até o fim."],
           ]}
         />
       </Sec>
+
+      <Sec id="conferir">
+        <P>Refazer a conta inteira gasta tempo, e a tendência é repetir o mesmo engano. Estas conferências vão por outro caminho, e cada uma pega um tipo de erro.</P>
+        <Trechos
+          l={[
+            ["serve para o 2º termo?", "Antes de usar a conta na posição 20, eu testo na 2. Se #3 + (n - 1)*4# dá 7 quando #n = 2#, os pulos estão certos. Pega o “menos 1” esquecido."],
+            ["combina com a razão?", "Em 3, 7, 11, … eu saio de ímpar e somo par, então todos os termos são ímpares. Em 5, 10, 15, … todos terminam em 0 ou 5. Alternativa que foge disso sai sem conta."],
+            ["o tamanho faz sentido?", "O 20º termo de uma PA de razão 4 fica perto de #20*4 = 80#. Se deu 820, provavelmente eu somei todos em vez de achar um."],
+            ["foi isso que ele pediu?", "Volto à anotação do lado da questão: termo, posição ou soma. Pega a conta certa que respondeu outra pergunta."],
+            ["o vizinho está nas alternativas?", "Marquei a 15ª e também existem a 14ª e a 16ª? A banca contou com o erro de um pulo. Releio só esse passo."],
+          ]}
+        />
+        <Ex r="Na prova de 2025">
+          <P>{`Em 200, 207, 209, 198, 205, 207, …, o zero estava em uma destas posições: 312, 292, 295, 301 ou 323. São três filas, e só a primeira tem números pares. Ela ocupa as posições 1, 4, 7, 10, …, e todas deixam **resto 1** na divisão por 3.`}</P>
+          <Conta solta l={["312 -> resto 0 // sai", "323 -> resto 2 // sai", "292, 295 e 301 -> resto 1 // continuam"]} />
+          <P>{`Duas alternativas foram embora sem eu achar o termo. Isso não substitui a conta, porém confere: se a minha resposta fosse 312, eu saberia na hora que errei a linha. A resolução completa é a [[q1]].`}</P>
+        </Ex>
+      </Sec>
+
+      <RespostasDaParte n={6} />
 
       <Sec id="quase-iguais" nova>
         <P>Leia cada linha da esquerda para a direita. Os números são os mesmos, só o pedaço marcado mudou, e a resposta também.</P>

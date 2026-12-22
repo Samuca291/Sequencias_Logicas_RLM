@@ -135,8 +135,8 @@ export default function App() {
                 Abrir em outra aba
               </a>
             </div>
-            <p className="mt-4 text-[0.95rem]">
-              {info.paginas} páginas em A4, {(info.kb / 1024).toFixed(1).replace(".", ",")} MB. Ou leia aqui embaixo, é o mesmo texto.
+            <p className="mt-4 max-w-[27rem] text-[0.95rem]">
+              {info.paginas} páginas em A4, {(info.kb / 1024).toFixed(1).replace(".", ",")} MB. Aqui embaixo está o mesmo texto, com questões para responder na tela e desenhos que você mexe.
               <span className="sm:hidden"> As figuras largas correm para o lado: arraste com o dedo.</span>
             </p>
           </div>

@@ -57,6 +57,8 @@ const pa: Item[] = [
   { e: ["O primeiro ônibus de uma linha sai às 6h10, e os seguintes saem de 25 em 25 minutos. O 14º ônibus sai às"], a: ["11h10.", "11h25.", "11h35.", "12h00.", "12h25."], g: 2, r: "13 pulos de 25 minutos são 325 minutos, ou 5h25. #6h10 + 5h25 = 11h35#. Com 14 pulos daria 12h00." },
   { e: ["Uma rua reta de 240 m receberá postes de 15 em 15 metros, com um poste em cada ponta. Uma pista circular de 240 m receberá postes com o mesmo espaçamento. A rua e a pista terão, respectivamente,"], a: ["16 e 16 postes.", "16 e 17 postes.", "15 e 16 postes.", "17 e 17 postes.", "17 e 16 postes."], g: 4, r: "#240 ÷ 15 = 16# vãos nos dois casos. Na rua, um poste a mais que vãos: 17. Na pista, a volta fecha e empata: 16." },
   { e: ["As sequências (3, 8, 13, 18, …) e (4, 10, 16, 22, …) são PAs. O segundo número que aparece nas duas é"], a: ["28.", "34.", "43.", "58.", "88."], g: 3, r: "Escrevendo as duas, o primeiro encontro é 28. O seguinte vem depois do MMC de 5 e 6, que é 30: #28 + 30 = 58#. O 28 é o primeiro, e ele pediu o segundo." },
+  { e: ["Uma PA finita tem 20 termos: (17, 24, 31, …, 150). Qual destes números pertence a ela?"], a: ["10.", "82.", "100.", "157.", "94."], g: 4, r: "#94 - 17 = 77# e #77 ÷ 7 = 11# pulos: é o 12º termo. O 10 e o 157 também dão divisão exata. Porém o 10 fica antes do começo, e o 157 seria o 21º termo de uma fila que acaba no 20º." },
+  { e: ["Uma vara recebeu 30 recursos em setembro e, a cada mês, 8 a mais que no mês anterior. Em fevereiro do ano seguinte, recebeu"], a: ["62.", "66.", "70.", "78.", "300."], g: 2, r: "Setembro é 9 e fevereiro, depois de dezembro, vira 14: são 5 pulos. #30 + 5*8 = 70#. O 78 é de quem deu 6 pulos, e o 300 é a soma dos seis meses." },
 ];
 
 const pg: Item[] = [
@@ -70,6 +72,7 @@ const pg: Item[] = [
   { e: ["Uma PA e uma PG, ambas crescentes, começam com 4 e têm o mesmo segundo termo. O terceiro termo da PG é 36. O terceiro termo da PA é"], a: ["12.", "16.", "28.", "36.", "20."], g: 4, r: "Na PG, #x^2 = 4*36 = 144#, então #x = 12#. Na PA: 4, 12, e #r = 8#. O terceiro é 20." },
   { e: ["Na sequência (5; 6; 7; 50; 60; 70; 500; 600; 700; …), o 14º termo é"], a: ["6 000.", "50 000.", "60 000.", "70 000.", "600 000."], g: 2, r: "Três filas, cada uma PG de razão 10. #14 ÷ 3 = 4#, resto 2: 2º número da 5ª linha. São 4 pulos, então o 6 ganha 4 zeros: 60 000." },
   { e: ["O 11º termo da sequência 2, 5, 11, 23, 47, … é"], a: ["1.535.", "3.071.", "3.072.", "3.069.", "6.143."], g: 1, r: "Somando 1 em cada um: 3, 6, 12, 24, 48, uma PG de razão 2. O 11º dela é #3*2^{10} = 3072#, e o da fila é 1 a menos: 3.071. O 3.072 é de quem esqueceu de tirar o 1." },
+  { e: ["Um produto de R$ 200,00 subiu 10% em um mês e caiu 10% no mês seguinte. Passou a custar"], a: ["R$ 200,00.", "R$ 198,00.", "R$ 202,00.", "R$ 180,00.", "R$ 220,00."], g: 1, r: "Subiu para #200*1,1 = 220#. A queda é sobre 220: #220*0,9 = 198#. Entraram 20 e saíram 22." },
 ];
 
 const outras: Item[] = [
@@ -84,12 +87,18 @@ const outras: Item[] = [
   { e: ["Hoje é segunda-feira. Daqui a 200 dias será"], a: ["quarta-feira.", "quinta-feira.", "sábado.", "domingo.", "sexta-feira."], g: 4, r: "“Daqui a” dá os pulos: #200 ÷ 7 = 28#, resto 4. Segunda mais 4 dias é sexta." },
   { e: ["Considerando o alfabeto de 26 letras, a próxima letra da sequência B, D, G, K, P, … é"], a: ["T.", "U.", "V.", "W.", "X."], g: 2, r: "2, 4, 7, 11, 16: os pulos são 2, 3, 4, 5, e o próximo é 6. #16 + 6 = 22#, letra V." },
   { e: ["Uma sequência de figuras repete as seis primeiras, sempre na mesma ordem. Sobrepor a 100ª, a 75ª e a 48ª figuras é o mesmo que sobrepor"], a: ["a 4ª, a 3ª e a 1ª.", "a 4ª, a 3ª e a 6ª.", "a 4ª, a 5ª e a 6ª.", "a 6ª, a 5ª e a 4ª.", "a 2ª, a 3ª e a 6ª."], g: 1, r: "#100 ÷ 6# deixa resto 4, #75 ÷ 6# deixa resto 3 e #48 ÷ 6# deixa resto 0, que é a última do bloco, a 6ª." },
+  { e: ["O próximo termo da sequência 3, 3, 6, 18, 72, … é"], a: ["144.", "216.", "288.", "360.", "432."], g: 3, r: "As divisões são 1, 2, 3, 4. A próxima é 5: #72*5 = 360#. O 288 é de quem repetiu o 4." },
+  { e: ["Em uma sequência, se o termo é múltiplo de 3, o seguinte é a terça parte dele. Se não é, o seguinte é o termo menos 1. O 1º termo é 110. O 7º termo é"], a: ["12.", "4.", "3.", "1.", "2."], g: 2, r: "110, 109, 108, 36, 12, 4, 3. O 108 é o primeiro múltiplo de 3. Cada termo faz o teste de novo: o 12 passa, o 4 não." },
+  { e: ["Na sequência A, B, C, D, E, D, C, B, A, B, C, D, E, D, …, que vai e volta sem parar, a 100ª letra é"], a: ["A.", "B.", "C.", "D.", "E."], g: 3, r: "O A e o E são as pontas e aparecem uma vez por volta: o bloco é A, B, C, D, E, D, C, B, com 8 letras. #100 ÷ 8 = 12#, resto 4: D. Com bloco de 10 o resto seria 0, e a resposta sairia errada." },
+  { e: ["Na sequência 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …, o 80º termo é"], a: ["11.", "12.", "13.", "14.", "16."], g: 2, r: "Até o fim do bloco do 12 são #(1 + 12)*12 ÷ 2 = 78# termos. O 79º já é 13, e o 80º também." },
+  { e: ["Os números naturais, a partir do 1, são escritos lado a lado, sem espaço: 123456789101112… O 150º algarismo é"], a: ["7.", "8.", "0.", "9.", "5."], g: 1, r: "Saem as 9 primeiras posições: 141. #141 ÷ 2 = 70#, resto 1: é o 1º algarismo do 71º número de 2 algarismos. Ele é #10 + 70 = 80#, e o 1º algarismo é 8." },
+  { e: ["Hoje é terça-feira. Há 150 dias foi"], a: ["sexta-feira.", "sábado.", "domingo.", "quinta-feira.", "segunda-feira."], g: 1, r: "#150 ÷ 7 = 21#, resto 3. “Há” manda voltar: terça menos 3 dias é sábado. A sexta é de quem andou para a frente." },
 ];
 
 const Lista = ({ l, ini }: { l: Item[]; ini: number }) => (
   <>
     {l.map((q, i) => (
-      <Questao key={i} n={ini + i} rotulo="Treino" enun={q.e} alt={q.a} fig={q.fig} />
+      <Questao key={i} n={ini + i} rotulo="Treino" enun={q.e} alt={q.a} fig={q.fig} g={q.g} conta={q.r} />
     ))}
   </>
 );
@@ -99,7 +108,7 @@ export function P8() {
   return (
     <Parte n={8} emblema={emblemas[7]}>
       <Sec id="tr-pa">
-        <P>Antes de cada conta, escreva do lado da questão se ela quer termo, posição ou soma. As alternativas erradas não são aleatórias: quase todas saem de um pulo a mais, de um pulo a menos ou de responder outra pergunta.</P>
+        <P>Escolha a alternativa antes de abrir a conta. Antes de calcular, escreva do lado da questão se ela quer termo, posição ou soma. As alternativas erradas não são aleatórias: quase todas saem de um pulo a mais, de um pulo a menos ou de responder outra pergunta.</P>
         <Lista l={pa} ini={1} />
       </Sec>
       <Sec id="tr-pg">
