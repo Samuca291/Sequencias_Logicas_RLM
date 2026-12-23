@@ -1,6 +1,7 @@
 import { emblemas } from "../emblemas";
 import { Acumula, Esteira, NivelaImpar, TermoZero, TermosComuns, XisTermos } from "../figuras";
 import { AntesDoComeco, Encontro, MesesVirada, PassaDecide, SemMeio } from "../figurasNovas";
+import { Total500 } from "../figurasPadroes";
 import { MexaProgressao, MexaSoma } from "../mexer";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Passos, Regra, Sec, Tab, Trechos } from "../texto";
@@ -107,15 +108,17 @@ function Meses() {
 function OutroTermo() {
   const x = (p: number) => 40 + (p - 1) * 34;
   return (
-    <Folha h={160} r="Saindo da 7ª posição, 8 pulos para a frente chegam à 15ª e 5 pulos para trás chegam à 2ª">
-      <Arco x1={x(7) + 6} x2={x(15)} y={57} h={30} t="8 pulos: +8 * 4" />
-      <Arco x1={x(7) - 6} x2={x(2)} y={57} h={30} t="5 para trás: −5 * 4" />
-      <Caixa x={x(2) - 20} y={60} t={10} e="alvo" />
-      <Caixa x={x(7) - 20} y={60} t={30} />
-      <Caixa x={x(15) - 20} y={60} t={62} e="alvo" />
+    <Folha h={172} r="Saindo da 7ª posição, 8 pulos para a frente chegam à 15ª e 5 pulos para trás chegam à 2ª">
+      <Arco x1={x(7) + 8} x2={x(15) - 2} y={53} h={30} t="+8 * 4" s={14} />
+      <Arco x1={x(7) - 8} x2={x(2) + 2} y={53} h={30} t="-5 * 4" s={14} />
+      <Caixa x={x(2) - 20} y={56} t={10} e="alvo" />
+      <Caixa x={x(7) - 20} y={56} t={30} />
+      <Caixa x={x(15) - 20} y={56} t={62} e="alvo" />
       {Array.from({ length: 15 }, (_, i) => i + 1).map((p) => (
-        <Pos key={p} x={x(p)} y={125} n={p} cheio={[2, 7, 15].includes(p)} />
+        <Pos key={p} x={x(p)} y={114} n={p} cheio={[2, 7, 15].includes(p)} />
       ))}
+      <Chave x1={x(2)} x2={x(7) - 4} y={136} c={cor.verm} t="5 pulos para trás" />
+      <Chave x1={x(7) + 4} x2={x(15)} y={136} c={cor.verm} t="8 pulos para a frente" />
     </Folha>
   );
 }
@@ -761,7 +764,10 @@ export function P2() {
             ["Total", "325", "385", "450", "==520=="],
           ]}
         />
-        <P>{`Cada total é o anterior mais o depósito novo: #325 + 60 = 385#. A 13ª semana é a primeira que passa de 500.`}</P>
+        <Fig>
+          <Total500 />
+        </Fig>
+        <P>{`Cada total é o anterior mais o depósito novo, que é o pedaço amarelo: #325 + 60 = 385#. Na 12ª semana a coluna ainda está embaixo da linha. A 13ª é a primeira que passa de 500.`}</P>
         <P>{`Trocando uma palavra, “em que semana o **depósito** passa de R$ 50?”, a pergunta volta a ser sobre um termo: #(50 - 10) ÷ 5 = 8# pulos dão exatamente 50, que não passa de 50. Mais um pulo, 9, e a resposta é a 10ª semana.`}</P>
         <h4>Quando a soma vem em fórmula</h4>
         <P>“A soma dos #n# primeiros termos de uma PA é #S_n = n^2 + 4n#. Qual é a razão?”</P>
@@ -809,7 +815,7 @@ export function P2() {
           <Fig>
             <TermosComuns />
           </Fig>
-          <P>{`O primeiro encontro eu acho escrevendo as duas: é o 11. O próximo só acontece quando uma quantidade inteira de pulos de 3 empata com uma quantidade inteira de pulos de 4. O primeiro número que serve para os dois é 12, o MMC de 3 e 4.`}</P>
+          <P>{`O primeiro encontro eu acho escrevendo as duas: é o 11. O próximo só acontece quando uma quantidade inteira de pulos de 3 empata com uma quantidade inteira de pulos de 4. O primeiro número que serve para os dois é 12. Ele se chama **MMC** de 3 e 4, o mínimo múltiplo comum.`}</P>
           <P>{`Então os termos comuns formam outra PA: 11, 23, 35, …, com razão 12. O 10º termo comum é #11 + 9*12 = 119#.`}</P>
           <P>{`Repare que aqui “mesmo número” não quer dizer “mesma posição”. O 11 é o 4º termo de uma e o 3º da outra. No exemplo das seções, o 46 estava na mesma posição, pois a pergunta era sobre o mesmo dia.`}</P>
         </Ex>

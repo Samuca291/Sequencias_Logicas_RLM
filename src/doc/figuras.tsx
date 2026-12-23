@@ -39,9 +39,11 @@ export function Incidencia() {
     ["2021", 10, 3],
     ["2018, interior", 10, 2],
     ["2017", 10, 2],
+    ["2015", 10, 2],
+    ["2014", 10, 3],
   ];
   return (
-    <Folha h={222} lisa r="Questões de sequência que localizei em cada prova: 2 em 2025, 3 e 2 em 2024, 3 e 2 em 2023, 3 em 2021, 2 em 2018 e 2 em 2017">
+    <Folha h={276} lisa r="Questões de sequência em cada prova, dentro de Raciocínio Lógico: 2 em 2025, 3 e 2 em 2024, 3 e 2 em 2023, 3 em 2021, 2 em 2018, 2 em 2017, 2 em 2015 e 3 em 2014">
       {l.map(([t, tot, s], i) => {
         const y = 6 + i * 27;
         return (
@@ -72,8 +74,10 @@ export function Esteira({ l, r }: { l: Linha[]; r: string }) {
     <Folha h={l.length * 80} r={r}>
       {l.map((linha, i) => {
         const y = 20 + i * 80;
-        const k = linha.o.length;
-        const passo = (560 - 90 - 20 - 56) / k;
+        /* cada vão tem a largura da pílula que mora nele, para a etiqueta nunca cobrir uma caixa */
+        const larg = linha.o.map((op) => Math.max(44, medir(op, 14) + 22));
+        const folga = (560 - 90 - 20 - linha.v.length * 56 - larg.reduce((a, b) => a + b, 0)) / linha.o.length;
+        const X = linha.v.map((_, j) => 90 + j * (56 + folga) + larg.slice(0, j).reduce((a, b) => a + b, 0));
         return (
           <g key={i}>
             {linha.t.split("|").map((t, j) => (
@@ -82,12 +86,11 @@ export function Esteira({ l, r }: { l: Linha[]; r: string }) {
               </Tx>
             ))}
             {linha.o.map((op, j) => {
-              const x1 = 90 + j * passo + 56;
-              const m = x1 + (passo - 56) / 2;
-              const w = Math.max(44, medir(op, 14) + 22);
+              const w = larg[j];
+              const m = X[j] + 56 + (folga + w) / 2;
               return (
                 <g key={j}>
-                  <Seta x1={x1 + 2} y1={y + 20} x2={x1 + passo - 58} y2={y + 20} e={1.4} />
+                  <Seta x1={X[j] + 58} y1={y + 20} x2={X[j + 1] - 2} y2={y + 20} e={1.4} />
                   <rect x={m - w / 2} y={y + 5} width={w} height={30} rx={15} fill={cor.papel} stroke={cor.verm} strokeWidth={1.7} />
                   <Tx x={m} y={y + 25} s={14} c={cor.verm}>
                     {op}
@@ -96,7 +99,7 @@ export function Esteira({ l, r }: { l: Linha[]; r: string }) {
               );
             })}
             {linha.v.map((v, j) => (
-              <Caixa key={j} x={90 + j * passo} y={y} w={56} t={v} s={16} e={j === linha.alvo ? "alvo" : "normal"} />
+              <Caixa key={j} x={X[j]} y={y} w={56} t={v} s={16} e={j === linha.alvo ? "alvo" : "normal"} />
             ))}
           </g>
         );
@@ -345,16 +348,16 @@ export function PorDez() {
       {L.map((l, i) =>
         f.map((k, j) => {
           const t = j === 0 ? l : l.replace("0", k);
-          return <Caixa key={`${i}-${j}`} x={24 + j * 100} y={6 + i * 41} w={100} h={32} t={t} s={14.5} e={(i === 4 && j === 3) || (i === 5 && j === 0) ? "alvo" : "normal"} />;
+          return <Caixa key={`${i}-${j}`} x={44 + j * 96} y={6 + i * 41} w={96} h={32} t={t} s={14.5} e={(i === 4 && j === 3) || (i === 5 && j === 0) ? "alvo" : "normal"} />;
         }),
       )}
       {L.map((_, i) => (
         <g key={i}>
-          <Tx x={436} y={27 + i * 41} a="start" s={13} b={400}>
+          <Tx x={442} y={27 + i * 41} a="start" s={13} b={400}>
             {`${i + 2} algarismos`}
           </Tx>
           {i < 5 && (
-            <Tx x={10} y={48 + i * 41} s={12.5} c={cor.verm}>
+            <Tx x={24} y={48 + i * 41} s={13} c={cor.verm}>
               *10
             </Tx>
           )}
@@ -366,11 +369,26 @@ export function PorDez() {
 
 /* ------------------------------ outras ------------------------------ */
 
-export function TodasDiferencas() {
+/** O termo distante é o primeiro mais todas as diferenças do caminho. */
+export function TodasDiferencas({
+  t = [3, 5, 8, 12],
+  s = ["+2", "+3", "+4"],
+  ult = "+20",
+  n = 20,
+  soma = "19 diferenças: 2 + 3 + 4 + … + 20 = 209",
+  r = "Do 1º ao 20º termo há 19 diferenças: 2, 3, 4, até 20. O 20º é o 3 mais todas elas",
+}: {
+  t?: number[];
+  s?: string[];
+  ult?: string;
+  n?: number;
+  soma?: string;
+  r?: string;
+}) {
   return (
-    <Folha h={160} r="Do 1º ao 20º termo há 19 diferenças: 2, 3, 4, até 20. O 20º é o 3 mais todas elas">
-      <Fila t={[3, 5, 8, 12, "…", "?"]} s={["+2", "+3", "+4", null, "+20"]} pos={[1, 2, 3, 4, null, 20]} alvo={[5]} />
-      <Chave x1={60} x2={460} y={124} c={cor.verm} t="19 diferenças: 2 + 3 + 4 + … + 20 = 209" />
+    <Folha h={160} r={r}>
+      <Fila t={[...t, "…", "?"]} s={[...s, null, ult]} pos={[1, 2, 3, 4, null, n]} alvo={[5]} />
+      <Chave x1={80} x2={480} y={124} c={cor.verm} t={soma} />
     </Folha>
   );
 }
@@ -394,14 +412,14 @@ export function SomaAlgarismos() {
 
 export function VoltaAlfabeto() {
   return (
-    <Folha h={160} r="Do X, que é 24, cinco pulos levam a 29. Como o alfabeto acaba em 26, o 27 é A, o 28 é B e o 29 é C">
+    <Folha h={150} r="Do X, que é 24, cinco pulos levam a 29. Como o alfabeto acaba em 26, no Z, o 27 é A, o 28 é B e o 29 é C">
       <Fila t={["X", "Y", "Z", "A", "B", "C"]} s={Array(5).fill("+1")} pos={[24, 25, 26, 27, 28, 29]} alvo={[5]} />
-      <Traco d="M240 14V150" c={cor.azul} e={2} />
-      <Tx x={150} y={134} s={13} f>
-        o alfabeto acaba aqui
+      <Traco d="M280 42V142" c={cor.azul} e={2.4} />
+      <Tx x={268} y={134} a="end" s={13} f>
+        o alfabeto acaba no Z
       </Tx>
       {[1, 2, 3].map((n, i) => (
-        <Tx key={n} x={300 + i * 80} y={134} s={13} c={cor.azul} f>
+        <Tx key={n} x={324 + i * 80} y={134} s={12} c={cor.azul} f>
           {`${26 + n} - 26 = ${n}`}
         </Tx>
       ))}
@@ -573,10 +591,10 @@ export function Quadro() {
 
 export function DoFim() {
   return (
-    <Folha h={150} r="Em uma sequência de 21 termos, o último é o 21º, o penúltimo é o 20º e o antepenúltimo é o 19º">
+    <Folha h={128} r="Em uma sequência de 21 termos, o último é o 21º, o penúltimo é o 20º e o antepenúltimo é o 19º">
       <Fila t={["…", 50, 49, 48, 8]} pos={[null, 18, 19, 20, 21]} x={60} y={20} w={48} g={56} alvo={[2]} />
       {["antepenúltimo", "penúltimo", "último"].map((t, i) => (
-        <Tx key={t} x={292 + i * 104} y={i % 2 ? 126 : 112} s={13} f>
+        <Tx key={t} x={292 + i * 104} y={114} s={13} f>
           {t}
         </Tx>
       ))}

@@ -26,6 +26,20 @@ async function imprimir(paginas) {
   return pdf;
 }
 
+/** Se algum elemento passa da largura da folha, o Chrome encolhe o PDF inteiro sem avisar. */
+async function conferirLargura() {
+  const util = Math.floor(((210 - 18 - 20) / 25.4) * 96); // A4 menos as margens do @page
+  const p = await b.newPage({ viewport: { width: util, height: 900 } });
+  await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+  await p.emulateMedia({ media: "print" });
+  await p.evaluate(() => document.fonts.ready);
+  const sobra = (await p.evaluate(() => document.documentElement.scrollWidth)) - util;
+  await p.close();
+  if (sobra > 1) throw new Error(`Um elemento passa ${sobra}px da largura da folha, e o PDF sairia encolhido.`);
+}
+
+await conferirLargura();
+
 async function localizar(pdf) {
   const doc = await pdfjs.getDocument({ data: new Uint8Array(pdf), verbosity: 0 }).promise;
   const pg = {};

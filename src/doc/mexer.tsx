@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { Tabuleiro } from "./figurasFigurais";
 import { Caixa, Chave, Fila, Folha, Tx, cor } from "./svg";
 import { mat, rico } from "./texto";
 
@@ -112,7 +113,7 @@ export function MexaResto() {
         <Controle t="Tamanho do bloco" v={b} min={3} max={8} aoMudar={setB} />
       </div>
       <div className="rolagem">
-        <Folha w={W} cheia h={300} r={`Posições em linhas de ${b}. A ${p}ª está na ${linhas}ª linha, coluna ${resto || b}`}>
+        <Folha w={W} cheia h={Math.max(150, 38 + Math.ceil(42 / b) * h)} r={`Posições em linhas de ${b}. A ${p}ª está na ${linhas}ª linha, coluna ${resto || b}`}>
           <Tx x={32} y={15} a="end" s={12} c={cor.verm} f>
             resto
           </Tx>
@@ -144,6 +145,93 @@ export function MexaResto() {
         {W < 560 && <p className="grande">{conta}</p>}
         <p className="grande">{resto === 0 ? `A ${p}ª é igual à ${b}ª, a última do bloco.` : `A ${p}ª é igual à ${resto}ª do bloco.`}</p>
         <p>{q === 0 ? rico("A posição é menor que o bloco. O resto é ela mesma.") : rico(`#${b}*${q} = ${b * q}#, e de ${b * q} até ${p} ${resto === 1 ? "falta 1" : resto === 0 ? "não falta nada" : `faltam ${resto}`}.`)}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Três pulos que se repetem: quantos blocos inteiros cabem e o que sobra. */
+export function MexaPulos() {
+  const [a, setA] = useState(4);
+  const [p, setP] = useState([3, 1, 5]);
+  const [n, setN] = useState(50);
+  const W = useLargura();
+  const soma = p[0] + p[1] + p[2];
+  const blocos = Math.floor((n - 1) / 3);
+  const sobra = p.slice(0, (n - 1) % 3);
+  const termo = (k: number) => a + Math.floor((k - 1) / 3) * soma + p.slice(0, (k - 1) % 3).reduce((x, y) => x + y, 0);
+  const mais = (v: number) => (v < 0 ? br(v) : `+${v}`);
+  const pos: (number | null)[] = n <= 5 ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, null, n];
+  const w = W < 560 ? 42 : 52;
+  const g = Math.min(44, (W - 10 - pos.length * w) / (pos.length - 1));
+  const x = (W - pos.length * w - (pos.length - 1) * g) / 2;
+  const muda = (i: number) => (v: number) => setP(p.map((q, k) => (k === i ? v : q)));
+  const conta = `a_{@p{${n}}} = ${a} + ${blocos}*@r{${sinal(soma)}}${sobra.map((s) => ` + ${sinal(s)}`).join("")} = ${br(termo(n))}`;
+  return (
+    <div className="mexa so-tela">
+      <span className="rot">Mexa nos números</span>
+      <div className="mexa-controles">
+        <Controle t="Primeiro termo" v={a} min={1} max={12} aoMudar={setA} />
+        {p.map((v, i) => (
+          <Controle key={i} t={`${i + 1}º pulo`} v={v} min={-9} max={9} aoMudar={muda(i)} mostra={mais(v)} />
+        ))}
+        <Controle t="Posição pedida" v={n} min={1} max={60} aoMudar={setN} mostra={`${n}ª`} />
+      </div>
+      <div className="rolagem">
+        <Folha w={W} cheia h={150} r={`Pulos ${p.map(mais).join(", ")}, que se repetem e somam ${br(soma)}. O ${n}º termo é ${br(termo(n))}`}>
+          <Fila t={pos.map((k) => (k == null ? "…" : br(termo(k))))} s={pos.slice(1).map((k, i) => (k == null || pos[i] == null ? null : mais(p[(k - 2) % 3])))} pos={pos} x={x} y={40} w={w} g={g} fs={15} alvo={[n <= 5 ? n - 1 : 5]} ha={18} />
+          <Chave x1={x + w / 2} x2={x + 3 * (w + g) + w / 2} y={120} c={cor.verm} t={`um bloco: ${mais(soma)}`} />
+        </Folha>
+      </div>
+      <div className="mexa-leitura" aria-live="polite">
+        <p className="grande">{mat(conta)}</p>
+        <p>{n === 1 ? "Na 1ª posição não há pulo: o termo já estava lá." : `${n - 1} ${n === 2 ? "pulo" : "pulos"}: ${blocos} ${blocos === 1 ? "bloco inteiro" : "blocos inteiros"} de 3${sobra.length ? ` e mais ${sobra.length}` : ", sem sobra"}.`}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Duas peças em volta do quadrado: cada uma com o próprio passo. */
+export function MexaPecas() {
+  const [n, setN] = useState(20);
+  const [pe, setPe] = useState(1);
+  const [pc, setPc] = useState(2);
+  const W = useLargura();
+  const larga = W === 560;
+  const pulos = n - 1;
+  const peca = (nome: string, sai: number, passo: number) => {
+    const casas = pulos * passo;
+    return { nome, sai, passo, casas, resto: casas % 8, casa: ((sai - 1 + casas) % 8) + 1 };
+  };
+  const e = peca("escura", 1, pe);
+  const c = peca("clara", 4, pc);
+  return (
+    <div className="mexa so-tela">
+      <span className="rot">Mexa nos números</span>
+      <div className="mexa-controles">
+        <Controle t="Figura" v={n} min={1} max={40} aoMudar={setN} mostra={`${n}ª`} />
+        <Controle t="Passo da escura" v={pe} min={1} max={7} aoMudar={setPe} />
+        <Controle t="Passo da clara" v={pc} min={1} max={7} aoMudar={setPc} />
+      </div>
+      <div className="rolagem">
+        <Folha w={W} cheia h={164} r={`Na ${n}ª figura, a peça escura está na casa ${e.casa} e a clara, na casa ${c.casa}`}>
+          <Tabuleiro x={larga ? 40 : 101} y={12} c={46} nums escura={e.casa} clara={c.casa} />
+          {larga &&
+            [e, c].map((q, i) => (
+              <g key={q.nome}>
+                <Tx x={226} y={38 + i * 70} a="start" s={15} f>
+                  {`${q.nome}: ${pulos} * ${q.passo} = ${q.casas} casas`}
+                </Tx>
+                <Tx x={226} y={60 + i * 70} a="start" s={13.5} c={cor.verm} f>
+                  {q.resto ? `sobram ${q.resto} na divisão por 8, saindo da casa ${q.sai}` : `voltas completas: está na casa ${q.sai}, de onde saiu`}
+                </Tx>
+              </g>
+            ))}
+        </Folha>
+      </div>
+      <div className="mexa-leitura" aria-live="polite">
+        <p className="grande">{e.casa === c.casa ? `Na ${n}ª figura as duas estão na casa ${e.casa}.` : `${n}ª figura: escura na casa ${e.casa}, clara na casa ${c.casa}.`}</p>
+        <p>{larga ? `Da 1ª à ${n}ª figura são ${pulos} ${pulos === 1 ? "pulo" : "pulos"}.` : `São ${pulos} pulos. A escura anda ${e.casas} casas e sobram ${e.resto}. A clara anda ${c.casas} e sobram ${c.resto}.`}</p>
       </div>
     </div>
   );

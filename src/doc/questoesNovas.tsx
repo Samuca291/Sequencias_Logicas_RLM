@@ -1,17 +1,16 @@
 import { DuasFilasPara, GrupoDeTres, LinhasDeSeis, OitoCadeias, OitoPaus, PorDez, SobrepoePaus, VinteSimbolos } from "./figuras";
 import { DezQuinzeDois, FatoresEmPA } from "./figurasNovas";
+import { CincoTransparencias, CruzCinco, CruzNumerada, EscadaDezenas, EscadaMarcas, MalhaConta, MalhaTres, SaltosVinte, SobrepoeTransparencias } from "./figurasProvas";
 import { Fila, Folha } from "./svg";
 import { Conta, Fig, Mudou, P, Questao, Resposta, Tab, Trechos } from "./texto";
 import { Pares } from "./partes/P7";
 
-type N = { n: number };
-
 /* ------------------------------ PA ------------------------------ */
 
-export function QCadeias({ n }: N) {
+export function QCadeias() {
   return (
     <Questao
-      n={n} g={2} pista="Quantas peças entram de uma figura para a seguinte? E em que ordem elas entram?"
+      q="23-cadeias" g={2} pista="Quantas peças entram de uma figura para a seguinte? E em que ordem elas entram?"
       fonte="TJSP 2023 (Grande SP), questão 91"
       enun={["A seguir estão desenhadas as oito primeiras figuras de uma sequência ilimitada com um padrão lógico.", "Na 34ª figura dessa sequência, a diferença entre o número de quadriláteros que tem as diagonais traçadas e o número de quadriláteros sombreados é igual a"]}
       fig={<OitoCadeias />}
@@ -32,9 +31,9 @@ export function QCadeias({ n }: N) {
   );
 }
 
-export function QMenosTres({ n }: N) {
+export function QMenosTres() {
   return (
-    <Questao n={n} g={1} pista="O sinal troca a cada termo. Leia só os negativos, depois só os positivos." fonte="TJSP 2015, questão 93" enun={["Mantendo-se a regularidade da sequência numérica −3, 1, −5, 3, −7, 5, …, os dois próximos elementos dessa sequência serão, respectivamente,"]} alt={["−10 e 6.", "−9 e 7.", "−11 e 5.", "−12 e 4.", "−13 e 3."]}>
+    <Questao q="15-sinais" g={1} pista="O sinal troca a cada termo. Leia só os negativos, depois só os positivos." fonte="TJSP 2015, questão 93" enun={["Mantendo-se a regularidade da sequência numérica −3, 1, −5, 3, −7, 5, …, os dois próximos elementos dessa sequência serão, respectivamente,"]} alt={["−10 e 6.", "−9 e 7.", "−11 e 5.", "−12 e 4.", "−13 e 3."]}>
       <P>{`Negativo, positivo, negativo, positivo. O sinal que vai e volta é a pista de duas filas.`}</P>
       <Fig>
         <Folha h={120} r="−3, 1, −5, 3, −7, 5 com as posições ímpares claras e as pares escuras; os próximos são −9 e 7">
@@ -59,13 +58,58 @@ export function QMenosTres({ n }: N) {
   );
 }
 
-/* ------------------------------ PG ------------------------------ */
-
-export function QPorDez({ n }: N) {
+export function QMalha() {
   return (
     <Questao
-      n={n} g={3} pista="Escreva em linhas de 4 e leia uma coluna de cima para baixo."
-      fonte="TJSP 2014"
+      q="14-malha" g={3} pista="Conte os brancos das três figuras. Depois veja quantos entram de uma para a outra."
+      fonte="TJSP 2014, questão 38, em Matemática"
+      enun={["Observe a sequência de figuras feitas em uma malha quadriculada, sendo cada figura composta por quadradinhos brancos e pretos.", "De acordo com a lei de formação dessa sequência, o número de quadradinhos brancos na figura 18 será igual a"]}
+      fig={<MalhaTres />}
+      alt={["113.", "103.", "108.", "93.", "98."]}
+    >
+      <P>{`Conto os brancos: 8, 13, 18. De uma figura para a outra entram sempre 5. É uma PA de razão 5, e a figura 18 é o 18º termo:`}</P>
+      <Conta l={["a_{@p{18}} = 8 + @p{17}*@r{5}", "a_{18} = 8 + 85 = 93"]} />
+      <P>{`De onde sai esse 5? Cada figura nova ganha duas colunas de 3, ou seja, 6 quadradinhos. Um deles é preto, e os outros 5 são brancos.`}</P>
+      <Fig>
+        <MalhaConta />
+      </Fig>
+      <P>{`À direita está a conferência por outro caminho: conto tudo e tiro os pretos. São duas colunas para cada preto e mais uma, 37 colunas de 3. Deu 93 de novo.`}</P>
+      <Resposta>Alternativa D.</Resposta>
+      <P>{`A alternativa E, 98, é de quem deu 18 pulos em vez de 17.`}</P>
+      <Mudou l={[["“Em que figura há 63 quadradinhos brancos?”", "Agora falta a posição: #63 - 8 = 55# e #55 ÷ 5 = 11# pulos. É a figura 12."]]} />
+    </Questao>
+  );
+}
+
+export function QDezenas() {
+  return (
+    <Questao
+      q="14-dezenas" g={1} pista="Escreva uma linha para cada dezena e conte quantos números ela tem."
+      fonte="TJSP 2014, questão 55"
+      enun={["Observe as regularidades da sequência a seguir:", "(10; 11; 20; 21; 22; 30; 31; 32; 33; 40; … ; 98; 99).", "Pode-se afirmar corretamente que a soma dos algarismos que compõem o 38º elemento é"]}
+      alt={["7.", "10.", "9.", "6.", "8."]}
+    >
+      <P>{`Do 11 a fila pula para o 20, e do 22 ela pula para o 30. Em cada dezena entram só alguns números, então eu escrevo uma linha por dezena:`}</P>
+      <Fig>
+        <EscadaDezenas />
+      </Fig>
+      <P>{`O algarismo das unidades nunca passa do das dezenas: a linha do 10 para no 11, a do 20 para no 22, a do 30 para no 33. Os tamanhos são 2, 3, 4, …, uma PA. Vou somando até chegar perto de 38:`}</P>
+      <Conta solta l={["(2 + 8)*7 ÷ 2 = 35 // as 7 linhas, da do 10 à do 70", "38 - 35 = 3 // falta andar 3 na linha do 80"]} />
+      <P>{`A linha do 80 começa no próprio 80: 80, 81, 82. O 38º elemento é o 82. Voltando ao enunciado, ele não pediu o número. Pediu a **soma dos algarismos** dele:`}</P>
+      <Conta l={["8 + 2 = 10"]} />
+      <Resposta>Alternativa B.</Resposta>
+      <Mudou l={[["“Que posição ocupa o 75?”", "Até a linha do 60 são #(2 + 7)*6 ÷ 2 = 27# números. O 75 é o 6º da linha do 70: posição 33."]]} />
+    </Questao>
+  );
+}
+
+/* ------------------------------ PG ------------------------------ */
+
+export function QPorDez() {
+  return (
+    <Questao
+      q="14-por-dez" g={3} pista="Escreva em linhas de 4 e leia uma coluna de cima para baixo."
+      fonte="TJSP 2014, questão 64"
       enun={["Na sequência (10; 11; 12; 13; 100; 110; 120; 130; 1 000; 1 100; 1 200; 1 300; 10 000; …), a diferença entre o menor número de 7 algarismos e o maior número de 6 algarismos é igual a"]}
       alt={["97 000.", "970 000.", "87 000.", "870 000.", "1 130 000."]}
     >
@@ -84,10 +128,10 @@ export function QPorDez({ n }: N) {
 
 /* ------------------------------ ciclos ------------------------------ */
 
-export function QPaus({ n }: N) {
+export function QPaus() {
   return (
     <Questao
-      n={n} g={2} pista="O ciclo tem 8 figuras. Para as três posições, só o resto interessa."
+      q="18-paus" g={2} pista="O ciclo tem 8 figuras. Para as três posições, só o resto interessa."
       fonte="TJSP 2018 (interior), questão 91"
       enun={["Considere os primeiros 8 elementos da sequência de figuras a seguir. Nesta sequência, as figuras 9, 10, 11, 12, 13, 14, 15 e 16 correspondem, respectivamente, às figuras 1, 2, 3, 4, 5, 6, 7, 8, assim como as figuras 17, 18, 19, 20, 21, 22, 23 e 24, e assim segue, mantendo-se esta correspondência.", "Sobrepondo-se as figuras 109, 131 e 152, obtém-se a figura"]}
       fig={<OitoPaus />}
@@ -100,16 +144,16 @@ export function QPaus({ n }: N) {
       </Fig>
       <P>{`E se eu lesse o resto 0 como figura 1? O :pau: iria para o canto de cima à esquerda, e sairia um desenho que não está em nenhuma alternativa. Quando isso acontece, o primeiro lugar que eu reviso é o resto zero.`}</P>
       <Resposta>Alternativa C.</Resposta>
-      <P>{`A prova de 2015 trouxe a mesma ideia com transparências: bloco de 5, sobrepor a 113 e a 206. #113 ÷ 5# deixa resto 3 e #206 ÷ 5# deixa resto 1, então era juntar a 3ª com a 1ª.`}</P>
+      <P>{`A prova de 2015 trouxe a mesma ideia com transparências. Ela é a [[q:15-transparencias]].`}</P>
       <Mudou l={[["“Sobrepondo-se as figuras 100 e 200…”", "#100 ÷ 8# deixa resto 4, canto de baixo à esquerda. #200 ÷ 8# deixa resto 0, figura 8, meio da esquerda."]]} />
     </Questao>
   );
 }
 
-export function QVinte({ n }: N) {
+export function QVinte() {
   return (
     <Questao
-      n={n} g={1} pista="A pergunta é sobre símbolos, e não sobre figuras. Quantos símbolos passam antes de tudo se repetir?"
+      q="17-simbolos" g={1} pista="A pergunta é sobre símbolos, e não sobre figuras. Quantos símbolos passam antes de tudo se repetir?"
       fonte="TJSP 2017, questão 100"
       enun={["Observe as 4 primeiras figuras de uma sequência, em que cada figura contém 5 símbolos:", "Nessa sequência, as figuras 5, 6, 7 e 8 correspondem, respectivamente, às figuras 1, 2, 3 e 4, assim como as figuras 9, 10, 11 e 12, e assim por diante, mantendo-se essa correspondência. Com relação à ordem dos símbolos, o 1º dessa sequência é :pau:, o 8º é :cop:, o 15º é :cir:, e assim por diante. Nestas condições, o 189º símbolo é"]}
       fig={<VinteSimbolos />}
@@ -129,17 +173,67 @@ export function QVinte({ n }: N) {
   );
 }
 
-/* ------------------------------ outros cargos ------------------------------ */
-
-export function QOnzeMil({ n }: N) {
+export function QTransparencias() {
   return (
     <Questao
-      n={n} g={3} pista="As diferenças se repetem de 6 em 6. Quanto elas somam juntas?"
+      q="15-transparencias" g={4} pista="A transparência 6 é igual à 1. Isso diz o tamanho do bloco."
+      fonte="TJSP 2015, questão 94"
+      enun={["Considere as seguintes figuras de uma sequência de transparências, todas enumeradas:", "Na referida sequência, a transparência 6 tem a mesma figura da transparência 1, a transparência 7 tem a mesma figura da transparência 2, a transparência 8 tem a mesma figura da transparência 3, e assim por diante, obedecendo sempre essa regularidade. Dessa forma, sobrepondo-se as transparências 113 e 206, tem-se a figura"]}
+      fig={<CincoTransparencias />}
+      alt={[]}
+    >
+      <P>{`“A transparência 6 tem a mesma figura da 1” é o jeito comprido de dizer que o bloco tem 5. Divido as duas posições por 5:`}</P>
+      <Conta solta l={["113 ÷ 5 = 22, resto @r{3} // igual à 3", "206 ÷ 5 = 41, resto @r{1} // igual à 1"]} />
+      <P>{`Transparência é folha de plástico: o que está pintado em uma aparece através da outra. Então os dois triângulos ficam, cada um no lugar dele.`}</P>
+      <Fig>
+        <SobrepoeTransparencias />
+      </Fig>
+      <Resposta>Alternativa E.</Resposta>
+      <Mudou l={[["“Sobrepondo-se as transparências 100 e 52…”", "#100 ÷ 5# deixa resto 0, igual à 5. #52 ÷ 5# deixa resto 2, igual à 2. Sairia a figura da alternativa A."]]} />
+    </Questao>
+  );
+}
+
+export function QCruz() {
+  return (
+    <Questao
+      q="14-cruz" g={2} pista="Acompanhe um ponto por vez. Quantos cantos cada um anda de uma figura para a outra?"
+      fonte="TJSP 2014, questão 57"
+      enun={["Observe os cinco primeiros elementos da sequência figural ilimitada a seguir. Observando a regularidade apresentada pelos pontos em destaque em cada figura, conclui-se que a 10ª figura é:"]}
+      fig={<CruzCinco />}
+      alt={[]}
+    >
+      <P>{`A cruz é sempre a mesma. O que muda é o lugar dos pontos, e os dois andam no sentido anti-horário. Eu numero os cantos nesse sentido, começando por onde o preto está na 1ª figura. São 12, contando os cantos de dentro:`}</P>
+      <Fig>
+        <CruzNumerada />
+      </Fig>
+      <Trechos
+        l={[
+          ["preto: 1, 2, 3, 4, 5", "Anda 1 canto por figura."],
+          ["branco: 2, 4, 6, 8, 10", "Anda 2 cantos por figura."],
+        ]}
+      />
+      <P>{`Da 1ª à 10ª figura são 9 pulos:`}</P>
+      <Conta solta l={["1 + 9*1 = 10 // preto no canto 10", "2 + 9*2 = 20 // branco: passou de 12, então deu a volta", "20 - 12 = 8 // branco no canto 8"]} />
+      <P>{`Só uma alternativa tem o preto embaixo, no braço da direita, e o branco à direita, no braço de baixo.`}</P>
+      <Resposta>Alternativa C.</Resposta>
+      <P>{`Dá para seguir o desenho até a 10ª, pois faltam só cinco figuras. O risco é pular um canto de dentro, e é isso que a numeração evita.`}</P>
+      <Mudou l={[["“E a 13ª figura?”", "São 12 pulos. O preto anda 12 cantos e o branco anda 24. Os dois completam voltas e param onde saíram: a 13ª é igual à 1ª."]]} />
+    </Questao>
+  );
+}
+
+/* ------------------------------ outros cargos ------------------------------ */
+
+export function QOnzeMil() {
+  return (
+    <Questao
+      q="of23-onze-mil" g={3} pista="As diferenças se repetem de 6 em 6. Quanto elas somam juntas?"
       fonte="TJSP 2023, Oficial de Justiça"
       enun={["Na sequência numérica 1, 4, 7, 8, 11, 14, 19, 22, 25, 26, 29, 32, 37, …, o 1º elemento é o número 1. Mantida a regularidade, o 11 111º elemento é o número"]}
       alt={["33 332.", "31 111.", "33 115.", "33 329.", "32 228."]}
     >
-      <P>{`As diferenças são 3, 3, 1, 3, 3, 5, 3, 3, 1, 3, 3, 5. Elas formam um ciclo de 6. É o mesmo desenho da questão de 2025 com três colunas, agora com seis:`}</P>
+      <P>{`As diferenças são 3, 3, 1, 3, 3, 5, 3, 3, 1, 3, 3, 5. É um bloco de 6 pulos, como os da [[pulos-bloco]]. Escrevo em linhas de 6, no mesmo desenho da questão de 2025, que tinha três colunas:`}</P>
       <Fig>
         <LinhasDeSeis />
       </Fig>
@@ -150,10 +244,51 @@ export function QOnzeMil({ n }: N) {
   );
 }
 
-export function QDoisDoze({ n }: N) {
+export function QSaltosVinte() {
   return (
     <Questao
-      n={n} g={0} pista="Tente escrever cada termo como produto de dois vizinhos: #1*2#, #3*4#, …"
+      q="est15-saltos" g={3} pista="Não calcule os dois termos. Conte os pulos que existem entre eles."
+      fonte="TJSP 2015, Estatístico Judiciário"
+      enun={["Considere a sequência: (12; 13; 15; 22; 32; 33; 35; 42; 52; 53; 55; 62; 72; 73; …). Essa sequência, criada com um padrão lógico, é ilimitada. Dessa forma, é possível determinar que a diferença entre o 353º e o 343º termos da sequência é igual a"]}
+      alt={["43.", "49.", "51.", "57.", "60."]}
+    >
+      <P>{`Os pulos são +1, +2, +7, +10 e voltam na mesma ordem. É um bloco de 4 pulos que soma 20. Dá para ver em quem abre cada bloco: 12, 32, 52, 72.`}</P>
+      <Fig>
+        <SaltosVinte />
+      </Fig>
+      <P>{`Do 343º ao 353º são 10 pulos. Cabem 2 blocos inteiros, que gastam 8, e sobram 2. Quais são esses dois? Depende de onde eu saio:`}</P>
+      <Conta solta l={["343 ÷ 4 = 85, resto @r{3} // o 343º é o 3º de um bloco", "7 + 10 = 17 // do 3º para o 4º é +7, e do 4º para o seguinte é +10", "2*20 + 17 = 57"]} />
+      <Resposta>Alternativa D.</Resposta>
+      <P>{`Se eu calculasse os termos, daria 1.715 e 1.772. A diferença é a mesma, com o dobro do trabalho.`}</P>
+      <Mudou l={[["“Qual é o 100º termo?”", "São 99 pulos: #99 ÷ 4 = 24#, resto 3. São 24 blocos e os três primeiros pulos: #12 + 24*20 + 10 = 502#."]]} />
+    </Questao>
+  );
+}
+
+export function QMarcas() {
+  return (
+    <Questao
+      q="ilha20-marcas" g={3} pista="Feche um bloco em cada múltiplo de 3 e compare os tamanhos."
+      fonte="VUNESP 2020, Prefeitura de Ilhabela"
+      enun={["A sequência a seguir foi criada com um padrão.", "1, 3, 1, 1, 6, 1, 1, 1, 9, 1, 1, 1, 1, 12, 1, …", "O número 27 faz parte dessa sequência e ocupa a posição de número"]}
+      alt={["44.", "47.", "51.", "54.", "58."]}
+    >
+      <P>{`Os múltiplos de 3 funcionam como marcos, e entre eles há cada vez mais números 1. Eu fecho um bloco em cada marco:`}</P>
+      <Fig>
+        <EscadaMarcas />
+      </Fig>
+      <P>{`O 3 fecha o 1º bloco, o 6 fecha o 2º, o 9 fecha o 3º. O 27 é #9*3#, então ele fecha o 9º. Os tamanhos são 2, 3, 4, …, e o 9º bloco tem 10 números: nove 1 e o próprio 27.`}</P>
+      <Conta l={["(2 + 10)*9 ÷ 2 = 54"]} />
+      <P>{`Como o 27 é o **último** do bloco dele, o total já é a posição. Se a pergunta fosse sobre o primeiro 1 do 9º bloco, eu somaria só 8 blocos e andaria 1: #(2 + 9)*8 ÷ 2 + 1 = 45#.`}</P>
+      <Resposta>Alternativa D.</Resposta>
+    </Questao>
+  );
+}
+
+export function QDoisDoze() {
+  return (
+    <Questao
+      q="of24-nonagesimo" g={0} pista="Tente escrever cada termo como produto de dois vizinhos: #1*2#, #3*4#, …"
       fonte="TJSP 2024, Oficial de Justiça"
       enun={["Na sequência 2, 12, 30, 56, 90, 132, …, o número 2 é o primeiro elemento. Mantendo-se a regularidade, o nonagésimo nono elemento dessa sequência é o número"]}
       alt={["39 006.", "38 904.", "38 804.", "39 108.", "38 700."]}
@@ -170,10 +305,10 @@ export function QDoisDoze({ n }: N) {
   );
 }
 
-export function QParaTras({ n }: N) {
+export function QParaTras() {
   return (
     <Questao
-      n={n} g={3} pista="“Do sexto termo em diante” entrega a posição do 31. Separe pares e ímpares a partir dela."
+      q="pinda23-tras" g={3} pista="“Do sexto termo em diante” entrega a posição do 31. Separe pares e ímpares a partir dela."
       fonte="VUNESP 2023, Prefeitura de Pindamonhangaba"
       enun={["Os elementos de uma sequência numérica, do sexto termo em diante, são 31, 129, 39, 513, 47, 2 049, 55, 8 193, …, e o padrão utilizado nos cinco primeiros elementos é o mesmo que é utilizado no restante da sequência. Adicionando-se os dois primeiros elementos dessa sequência, tem-se, como resultado,"]}
       alt={["24.", "22.", "20.", "18.", "16."]}
@@ -197,10 +332,10 @@ export function QParaTras({ n }: N) {
   );
 }
 
-export function QPaComPg({ n }: N) {
+export function QPaComPg() {
   return (
     <Questao
-      n={n}
+      q="campinas23-pa-pg"
       g={4}
       pista="Escreva em linhas de 3. Uma das colunas não soma, multiplica."
       fonte="VUNESP 2023, Prefeitura de Campinas"
@@ -226,10 +361,10 @@ export function QPaComPg({ n }: N) {
   );
 }
 
-export function QFatores({ n }: N) {
+export function QFatores() {
   return (
     <Questao
-      n={n}
+      q="mp16-fatores"
       g={3}
       pista="Divida cada termo pelo anterior e compare os resultados."
       fonte="VUNESP 2016, Ministério Público de SP"

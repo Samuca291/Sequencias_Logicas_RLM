@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { emblemas } from "../emblemas";
+import { Triangulos } from "../figurasFigurais";
+import { DiagonalEscura, HexagonoPecas, MesasCadeiras } from "../figurasProvas";
 import { Folha, Pos, Tx, cor } from "../svg";
 import { P, Parte, Questao, Sec, rico } from "../texto";
 
@@ -59,6 +61,7 @@ const pa: Item[] = [
   { e: ["As sequências (3, 8, 13, 18, …) e (4, 10, 16, 22, …) são PAs. O segundo número que aparece nas duas é"], a: ["28.", "34.", "43.", "58.", "88."], g: 3, r: "Escrevendo as duas, o primeiro encontro é 28. O seguinte vem depois do MMC de 5 e 6, que é 30: #28 + 30 = 58#. O 28 é o primeiro, e ele pediu o segundo." },
   { e: ["Uma PA finita tem 20 termos: (17, 24, 31, …, 150). Qual destes números pertence a ela?"], a: ["10.", "82.", "100.", "157.", "94."], g: 4, r: "#94 - 17 = 77# e #77 ÷ 7 = 11# pulos: é o 12º termo. O 10 e o 157 também dão divisão exata. Porém o 10 fica antes do começo, e o 157 seria o 21º termo de uma fila que acaba no 20º." },
   { e: ["Uma vara recebeu 30 recursos em setembro e, a cada mês, 8 a mais que no mês anterior. Em fevereiro do ano seguinte, recebeu"], a: ["62.", "66.", "70.", "78.", "300."], g: 2, r: "Setembro é 9 e fevereiro, depois de dezembro, vira 14: são 5 pulos. #30 + 5*8 = 70#. O 78 é de quem deu 6 pulos, e o 300 é a soma dos seis meses." },
+  { e: ["Uma lanchonete encosta mesas quadradas em fila. Uma mesa sozinha recebe 4 cadeiras, duas mesas recebem 6 e três recebem 8, como na figura. Uma fila de 15 mesas receberá"], a: ["60 cadeiras.", "34 cadeiras.", "30 cadeiras.", "32 cadeiras.", "28 cadeiras."], g: 3, r: "4, 6, 8: PA de razão 2. São 14 pulos: #4 + 14*2 = 32#. O 60 é de quem fez #15*4# e esqueceu que mesas encostadas perdem lugares. O 34 é de quem deu 15 pulos.", fig: <MesasCadeiras /> },
 ];
 
 const pg: Item[] = [
@@ -93,6 +96,16 @@ const outras: Item[] = [
   { e: ["Na sequência 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …, o 80º termo é"], a: ["11.", "12.", "13.", "14.", "16."], g: 2, r: "Até o fim do bloco do 12 são #(1 + 12)*12 ÷ 2 = 78# termos. O 79º já é 13, e o 80º também." },
   { e: ["Os números naturais, a partir do 1, são escritos lado a lado, sem espaço: 123456789101112… O 150º algarismo é"], a: ["7.", "8.", "0.", "9.", "5."], g: 1, r: "Saem as 9 primeiras posições: 141. #141 ÷ 2 = 70#, resto 1: é o 1º algarismo do 71º número de 2 algarismos. Ele é #10 + 70 = 80#, e o 1º algarismo é 8." },
   { e: ["Hoje é terça-feira. Há 150 dias foi"], a: ["sexta-feira.", "sábado.", "domingo.", "quinta-feira.", "segunda-feira."], g: 1, r: "#150 ÷ 7 = 21#, resto 3. “Há” manda voltar: terça menos 3 dias é sábado. A sexta é de quem andou para a frente." },
+  { e: ["O 61º termo da sequência 3, 5, 6, 10, 12, 13, 17, 19, 20, … é"], a: ["140.", "143.", "145.", "150.", "420."], g: 1, r: "Os pulos são +2, +1, +4 e voltam na mesma ordem: 7 por bloco. São 60 pulos, #60 ÷ 3 = 20# blocos exatos: #3 + 20*7 = 143#. O 140 é de quem esqueceu o primeiro termo, e o 145, de quem deu um pulo a mais." },
+  { e: ["Em um hexágono com os vértices numerados de 1 a 6, o ponto escuro anda 1 vértice por figura e o ponto claro anda 2, os dois no sentido horário. Estas são as três primeiras figuras. Na 15ª figura, o escuro e o claro estarão, respectivamente, nos vértices"], a: ["2 e 3.", "3 e 2.", "3 e 6.", "4 e 4.", "1 e 4."], g: 1, r: "São 14 pulos. Escuro: #14 ÷ 6# deixa resto 2, e do 1 ele vai para o 3. Claro: #14*2 = 28#, e #28 ÷ 6# deixa resto 4; saindo do 4, ele passa por 5, 6, 1 e para no 2. Com 15 pulos os dois cairiam no 4.", fig: <HexagonoPecas /> },
+  { e: ["Nos três triângulos, o número do meio foi obtido dos outros três pela mesma regra. No terceiro, o número do meio é"], a: ["10.", "13.", "15.", "24.", "36."], g: 3, r: "O de cima mais o da esquerda, vezes o da direita: #(2 + 5)*3 = 21# e #(4 + 1)*6 = 30#. No terceiro, #(3 + 3)*4 = 24#. O 13 sai de #3*3 + 4#, regra que já falha no primeiro triângulo.", fig: <Triangulos r="Três triângulos. O primeiro tem 2, 5, 3 e 21 no meio. O segundo tem 4, 1, 6 e 30 no meio. O terceiro tem 3, 3, 4 e uma interrogação" d={[[2, 5, 3, 21], [4, 1, 6, 30], [3, 3, 4, "?"]]} /> },
+  { e: ["Os números naturais foram escritos em linhas: 1 na 1ª linha; 2 e 3 na 2ª; 4, 5 e 6 na 3ª; e assim por diante, sempre com um número a mais por linha. O maior número da 20ª linha é"], a: ["190.", "200.", "210.", "211.", "400."], g: 2, r: "O último de cada linha é a soma 1 + 2 + 3 + … até ela: #(1 + 20)*20 ÷ 2 = 210#. O 190 fecha a 19ª, e o 211 abre a 21ª." },
+  { e: ["Cada figura é um quadrado de peças com uma diagonal escura, como nas três da figura. No quadrado que tem 12 peças de lado, a quantidade de peças brancas é"], a: ["144.", "121.", "120.", "132.", "12."], g: 3, r: "Conto tudo e tiro as escuras: são #12*12 = 144# peças, e a diagonal tem 12. #144 - 12 = 132#. O 144 é o total, e o 12 são só as escuras.", fig: <DiagonalEscura /> },
+  { e: ["Na sequência 0, 1, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 4, …, o número 12 ocupa a posição"], a: ["77.", "78.", "89.", "90.", "91."], g: 3, r: "Cada número fecha um bloco: 0, 1 tem 2 termos; 0, 0, 2 tem 3. O 12 fecha o 12º bloco, que tem 13. #(2 + 13)*12 ÷ 2 = 90#. O 78 é de quem somou só os zeros." },
+  { e: ["Na sequência lei, juiz, fórum, ofício, …, a palavra que mantém o padrão é"], a: ["voto.", "acordo.", "sentença.", "audiência.", "recurso."], g: 4, r: "3, 4, 5 e 6 letras. A próxima tem 7: recurso. “Acordo” tem 6, “sentença” tem 8 e “audiência” tem 9." },
+  { e: ["O algarismo das unidades de #7^{2026}# é"], a: ["1.", "3.", "5.", "7.", "9."], g: 4, r: "7, 49, 343 e 2.401 terminam em 7, 9, 3 e 1, e depois volta o 7. #2026 ÷ 4# deixa resto 2: é o 2º do ciclo, 9." },
+  { e: ["Na dízima 0,381738173817…, a 50ª casa decimal é"], a: ["1.", "3.", "5.", "7.", "8."], g: 4, r: "O bloco 3817 tem 4 algarismos. #50 ÷ 4 = 12#, resto 2: é o 2º do bloco, 8. O zero antes da vírgula não entra na contagem." },
+  { e: ["Um contrato começou em agosto. Contando agosto como o 1º mês, o 30º mês do contrato é"], a: ["dezembro.", "janeiro.", "fevereiro.", "março.", "julho."], g: 1, r: "“30º mês” é posição: são 29 pulos. #29 ÷ 12 = 2#, resto 5. Agosto mais 5 meses é janeiro. Fevereiro é de quem usou 30 pulos." },
 ];
 
 const Lista = ({ l, ini }: { l: Item[]; ini: number }) => (

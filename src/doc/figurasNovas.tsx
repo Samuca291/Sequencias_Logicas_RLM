@@ -1,4 +1,4 @@
-import { Arco, Caixa, Chave, Colunas, Fila, Folha, Forma, Pos, Seta, Traco, Tx, cor, type NomeForma } from "./svg";
+import { Arco, Caixa, Chave, Colunas, Fila, Folha, Forma, Seta, Traco, Tx, cor, type NomeForma } from "./svg";
 
 /* Figuras dos passos que costumam ser feitos de cabeça. */
 
@@ -43,15 +43,15 @@ export function Corte() {
 export function Ferramentas() {
   const l: [string, number][] = [
     ["separar em filas ou em linhas", 8],
-    ["ciclo e resto da divisão", 6],
-    ["contar por partes", 3],
+    ["ciclo e resto da divisão", 8],
+    ["contar por partes", 5],
     ["diferença entre vizinhos", 1],
     ["duas PAs lado a lado", 1],
     ["mesmo denominador", 1],
     ["regra com teste", 1],
   ];
   return (
-    <Folha h={204} lisa r="O primeiro passo de cada uma das 21 questões: 8 pediam separar em filas, 6 ciclo e resto, 3 contar por partes, e 1 cada para diferença, duas PAs, mesmo denominador e regra com teste">
+    <Folha h={204} lisa r="O primeiro passo de cada uma das 25 questões: 8 pediam separar em filas, 8 ciclo e resto, 5 contar por partes, e 1 cada para diferença, duas PAs, mesmo denominador e regra com teste">
       {l.map(([t, n], i) => {
         const y = 4 + i * 29;
         return (
@@ -76,27 +76,30 @@ export function Ferramentas() {
 
 export function Silhuetas() {
   const p: [string, string, number[], number][] = [
-    ["PA", "degraus iguais", [2, 4, 6, 8, 10, 12, 14], 6],
-    ["PG", "dispara", [1, 2, 4, 8, 16, 32], 2.7],
-    ["diferenças em PA", "degraus que crescem aos poucos", [1, 2, 4, 7, 11, 16, 22], 3.9],
-    ["duas filas", "sobe, desce, sobe", [3, 14, 5, 12, 7, 10, 9, 8], 6],
-    ["ciclo", "o mesmo desenho volta", [5, 12, 8, 5, 12, 8, 5, 12], 7],
-    ["regra com teste", "desce de leve e despenca", [29, 28, 27, 9, 3, 1], 3],
+    ["PA", "degraus iguais", [2, 4, 6, 8, 10, 12, 14], 5.4],
+    ["PG", "dispara", [1, 2, 4, 8, 16, 32], 2.4],
+    ["diferenças em PA", "degraus que crescem", [1, 2, 4, 7, 11, 16, 22], 3.4],
+    ["regra com teste", "desce e despenca", [29, 28, 27, 9, 3, 1], 2.6],
+    ["duas filas", "sobe, desce, sobe", [3, 14, 5, 12, 7, 10, 9, 8], 5.4],
+    ["pulos em bloco", "sobe, sobe, recua", [5, 9, 11, 7, 11, 13, 9, 13], 5.8],
+    ["ciclo", "o mesmo desenho volta", [5, 12, 8, 5, 12, 8, 5, 12], 6.2],
+    ["blocos que crescem", "patamares maiores", [1, 2, 2, 3, 3, 3, 4, 4], 18],
   ];
+  const pinta = (nome: string, k: number) => (nome === "duas filas" && k % 2 ? cor.tinta : (nome === "ciclo" || nome === "pulos em bloco") && k % 3 === 0 ? cor.marca : cor.papel);
   return (
-    <Folha h={312} r="Seis contornos: PA sobe em degraus iguais, PG dispara, diferenças em PA crescem aos poucos, duas filas sobem e descem, ciclo repete o desenho, regra com teste desce de leve e despenca">
+    <Folha h={286} r="Oito contornos: PA sobe em degraus iguais, PG dispara, diferenças em PA crescem aos poucos, regra com teste desce de leve e despenca, duas filas sobem e descem, pulos em bloco sobem duas vezes e recuam, ciclo repete o desenho, blocos que crescem formam patamares cada vez maiores">
       {p.map(([a, b, v, u], i) => {
-        const cx = 95 + (i % 3) * 185;
-        const base = 110 + Math.floor(i / 3) * 156;
-        const w = 14;
-        const g = 4;
+        const cx = 72 + (i % 4) * 139;
+        const base = 96 + Math.floor(i / 4) * 144;
+        const w = 11;
+        const g = 3.5;
         return (
           <g key={a}>
-            <Colunas v={v} x={cx - (v.length * (w + g) - g) / 2} base={base} w={w} g={g} u={u} topo={false} risco={false} cores={(k) => (a === "duas filas" && k % 2 ? cor.tinta : a === "ciclo" && k % 3 === 0 ? cor.marca : cor.papel)} />
-            <Tx x={cx} y={base + 17} s={14} f>
+            <Colunas v={v} x={cx - (v.length * (w + g) - g) / 2} base={base} w={w} g={g} u={u} topo={false} risco={false} cores={(k) => pinta(a, k)} />
+            <Tx x={cx} y={base + 17} s={13} f>
               {a}
             </Tx>
-            <Tx x={cx} y={base + 34} s={12} b={400} f>
+            <Tx x={cx} y={base + 33} s={11.5} b={400} f>
               {b}
             </Tx>
           </g>
@@ -581,27 +584,3 @@ export function FatoresInteiros() {
   );
 }
 
-/** O dia de hoje e os dias para trás. */
-export function SemanaParaTras() {
-  const d = ["seg", "ter", "qua"];
-  return (
-    <Folha h={120} r="Hoje é quarta. Voltando 2 dias: terça e segunda">
-      {d.map((t, i) => (
-        <g key={t}>
-          <Caixa x={180 + i * 84} y={44} w={48} h={38} t={t} s={15} e={i === 0 ? "alvo" : "normal"} />
-          {i > 0 && <Arco x1={180 + i * 84 + 20} x2={180 + (i - 1) * 84 + 28} y={41} h={16} t="-1" />}
-        </g>
-      ))}
-      <Tx x={372} y={104} s={13} f>
-        hoje
-      </Tx>
-      <Tx x={204} y={104} s={13} c={cor.verm} f>
-        2 dias antes
-      </Tx>
-      <Pos x={450} y={62} n="2" />
-      <Tx x={468} y={67} a="start" s={13} c={cor.azul} f>
-        o resto
-      </Tx>
-    </Folha>
-  );
-}

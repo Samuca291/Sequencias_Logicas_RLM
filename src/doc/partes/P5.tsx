@@ -1,8 +1,11 @@
 import { emblemas } from "../emblemas";
 import { BlocosMaisResto, CicloQuadros, SobrepoeQuadros, VoltaAlfabeto } from "../figuras";
-import { BlocoCresce, GiraOuEspelha, SemanaParaTras, VaiVolta } from "../figurasNovas";
-import { Caixa, Chave, Fila, Folha, Forma, Pos, Seta, Traco, Tx, cor, type NomeForma } from "../svg";
-import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Trechos } from "../texto";
+import { Alfabeto, CasasDecimais, CemDiasAtras, ContornoConta, IniciaisMeses, PalavrasEmEscada, PecasAndando, TotalMenos, Triangulos, UltimoAlgarismo } from "../figurasFigurais";
+import { BlocoCresce, GiraOuEspelha, VaiVolta } from "../figurasNovas";
+import { EmLinhas } from "../figurasPadroes";
+import { MexaPecas } from "../mexer";
+import { Caixa, Chave, Fila, Folha, Forma, Pos, Seta, Tx, cor, type NomeForma } from "../svg";
+import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
 
 const CICLO: NomeForma[] = ["tri", "cir", "qua", "los"];
 
@@ -146,45 +149,39 @@ function Giros() {
 
 function DuasMudancas() {
   const f: NomeForma[] = ["tri", "cirv", "qua", "triv", "cir", "quav", "tri", "cirv"];
-  const so: NomeForma[] = ["tri", "cir", "qua"];
+  const so = ["tri", "cir", "qua"];
+  const X = (i: number) => 152 + i * 50;
+  const contorno = (n: string, x: number, y: number) => (n === "tri" ? `M${x} ${y - 9}L${x + 10} ${y + 8}H${x - 10}Z` : n === "cir" ? `M${x - 9} ${y}a9 9 0 1 0 18 0a9 9 0 1 0 -18 0` : `M${x - 8} ${y - 8}h16v16h-16Z`);
+  const bloco = (a: number, b: number, y: number, t?: string) => <Chave key={`${a}-${y}`} x1={X(a) - 16} x2={X(b) + 16} y={y} c={cor.verm} t={t} />;
   return (
-    <Folha h={200} r="Formas em ciclo de 3 e preenchimento em ciclo de 2, separados em duas linhas">
-      {f.map((n, i) => {
-        const x = 170 + i * 48;
-        return (
-          <g key={i}>
-            <Caixa x={x - 20} y={16} t="" />
-            <Forma n={n} x={x} y={36} r={11} />
-            <Pos x={x} y={72} n={i + 1} />
-            <path d={so[i % 3] === "tri" ? `M${x} 102L${x + 10} 119H${x - 10}Z` : so[i % 3] === "cir" ? `M${x - 9} 111a9 9 0 1 0 18 0a9 9 0 1 0 -18 0` : `M${x - 8} 103h16v16h-16Z`} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} strokeDasharray="3 2" />
-            <rect x={x - 12} y={148} width={24} height={16} fill={i % 2 ? cor.papel : cor.tinta} stroke={cor.tinta} strokeWidth={1.6} />
-          </g>
-        );
-      })}
-      <Tx x={132} y={41} a="end" f>
-        figura
-      </Tx>
-      <Tx x={132} y={116} a="end" f>
-        só a forma
-      </Tx>
-      <Tx x={132} y={161} a="end" f>
-        só a cor
-      </Tx>
-      <Traco d="M296 98V124M440 98V124" c={cor.verm} e={1.8} />
-      <Tx x={226} y={138} s={12.5} c={cor.verm} f>
-        volta de 3 em 3
-      </Tx>
-      <Traco d="M242 142V170M338 142V170M434 142V170" c={cor.verm} e={1.8} />
-      <Tx x={226} y={186} s={12.5} c={cor.verm} f>
-        volta de 2 em 2
-      </Tx>
+    <Folha h={218} r="Formas em ciclo de 3 e preenchimento em ciclo de 2, separados em duas linhas">
+      {f.map((n, i) => (
+        <g key={i}>
+          <Caixa x={X(i) - 20} y={10} t="" />
+          <Forma n={n} x={X(i)} y={30} r={11} />
+          <Pos x={X(i)} y={66} n={i + 1} />
+          <path d={contorno(so[i % 3], X(i), 104)} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} strokeDasharray="3 2" />
+          <rect x={X(i) - 12} y={164} width={24} height={16} fill={i % 2 ? cor.papel : cor.tinta} stroke={cor.tinta} strokeWidth={1.6} />
+        </g>
+      ))}
+      {bloco(0, 2, 124, "volta de 3 em 3")}
+      {bloco(3, 5, 124)}
+      {bloco(0, 1, 190, "volta de 2 em 2")}
+      {bloco(2, 3, 190)}
+      {bloco(4, 5, 190)}
+      {bloco(6, 7, 190)}
+      {["figura", "só a forma", "só a cor"].map((t, i) => (
+        <Tx key={t} x={118} y={[35, 109, 177][i]} a="end" f>
+          {t}
+        </Tx>
+      ))}
     </Folha>
   );
 }
 
 function Palitos() {
   const L = 40;
-  const X = [30, 110, 230, 390];
+  const X = [22, 102, 222, 382];
   const p = (x: number, y: number, dx: number, dy: number, novo: boolean, k: string) => (
     <path key={k} d={`M${x} ${y}l${dx} ${dy}`} stroke={novo ? cor.verm : cor.tinta} strokeWidth={5} strokeLinecap="round" />
   );
@@ -233,27 +230,6 @@ function Moldura() {
             <Pos x={X[k] + (T * c) / 2} y={126} n={n} />
             <Tx x={X[k] + (T * c) / 2} y={154} s={15} f>
               {4 * n + 4}
-            </Tx>
-          </g>
-        );
-      })}
-    </Folha>
-  );
-}
-
-function Alfabeto() {
-  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  return (
-    <Folha h={140} r="Alfabeto de 26 letras numerado, com K, W e Y destacados">
-      {[...A].map((l, i) => {
-        const x = 20 + (i % 13) * 40;
-        const y = 10 + Math.floor(i / 13) * 64;
-        const kwy = "KWY".includes(l);
-        return (
-          <g key={l}>
-            <Caixa x={x} y={y} w={40} h={34} t={l} s={16} e={kwy ? "vazia" : "normal"} />
-            <Tx x={x + 20} y={y + 50} s={13} c={cor.azul} f>
-              {i + 1}
             </Tx>
           </g>
         );
@@ -379,7 +355,8 @@ export function P5() {
         </Ex>
         <P>Repare no que eu procurei: o último total que **não chega** à posição. O 45 diz quantos já ficaram para trás, e #50 - 45 = 5# diz que é o 5º elemento do bloco seguinte. Aqui todos os elementos do bloco são iguais, e esse 5 não fez falta. Quando eles são diferentes, é ele que dá a resposta.</P>
         <P>No limite: o 45º termo ainda é 9, pois ele fecha o bloco. O 46º já é 10.</P>
-        <P>{`Em 2023 os blocos tinham 4, 6, 8, 10, … figuras, e a conta foi a mesma: somar as voltas completas e depois andar dentro da última. É a [[q5]].`}</P>
+        <P>{`Em 2023 os blocos tinham 4, 6, 8, 10, … figuras, e a conta foi a mesma: somar as voltas completas e depois andar dentro da última. É a [[q:23-bloco-cinza]].`}</P>
+        <P>{`O bloco também pode ter um marco que mostra onde ele começa ou termina. Em 1, 3, 1, 1, 6, 1, 1, 1, 9, …, cada múltiplo de 3 **fecha** um bloco. Em 10, 11, 20, 21, 22, 30, 31, 32, 33, …, cada dezena **abre** um. Nas duas filas os tamanhos são 2, 3, 4, e as duas já foram questão: [[q:ilha20-marcas]] e [[q:14-dezenas]].`}</P>
       </Sec>
 
       <Sec id="giro">
@@ -407,7 +384,43 @@ export function P5() {
         </Fig>
         <P>O teste eu faço com o próprio caderno de prova: rodo o papel até a figura ficar em pé. Se ela ficou igual à primeira, girou. Se ficou parecida, porém com os braços para o outro lado, foi espelhada.</P>
         <P>Com figura simétrica a diferença some. Uma seta para cima, girada 180°, aponta para baixo. Espelhada de cima para baixo, também. Nesse caso as duas descrições estão certas, e eu sigo a que der menos trabalho.</P>
-        <P>{`E quando há duas peças na mesma figura, cada uma girando para um lado? Eu acompanho uma por vez, como se fossem duas sequências. Foi assim com as duas setas do heptágono em 2021, na [[q18]].`}</P>
+        <P>{`E quando há duas peças na mesma figura, cada uma girando para um lado? Eu acompanho uma por vez, como se fossem duas sequências. Foi assim com as duas setas do heptágono em 2021, na [[q:21-heptagono]].`}</P>
+      </Sec>
+
+      <Sec id="andam">
+        <P>Em vez de mudar de forma, a peça muda de lugar. Ela percorre os cantos ou as casas de uma figura, sempre com passos do mesmo tamanho. Cada lugar em que ela pode parar eu chamo de **casa**, e a primeira coisa que eu faço é numerar as casas no sentido em que a peça anda.</P>
+        <Ex>
+          <P>Uma peça escura e uma peça clara andam pelas 8 casas em volta de um quadrado, no sentido horário. Estas são as cinco primeiras figuras. Como é a 20ª?</P>
+          <Fig>
+            <PecasAndando />
+          </Fig>
+          <P>São duas peças, então são duas perguntas. Eu acompanho uma de cada vez e anoto por quais casas ela passou:</P>
+          <Trechos
+            l={[
+              ["escura: 1, 2, 3, 4, 5", "Sai da casa 1 e anda 1 por figura."],
+              ["clara: 4, 6, 8, 2, 4", "Sai da casa 4 e anda 2 por figura. Do 8 ela foi para o 2, pois depois da casa 8 vem a casa 1 de novo."],
+            ]}
+          />
+          <P>Da 1ª à 20ª figura são 19 pulos. Cada pulo da escura vale 1 casa, e cada pulo da clara vale 2. Como o contorno tem 8 casas, andar 8 é voltar ao mesmo lugar, e só interessa o que sobra:</P>
+          <Conta solta l={["19*1 = 19 casas // escura", "19 ÷ 8 = 2, resto @r{3} // saindo da casa 1, ando 3", "19*2 = 38 casas // clara", "38 ÷ 8 = 4, resto @r{6} // saindo da casa 4, ando 6"]} />
+          <Fig>
+            <ContornoConta />
+          </Fig>
+          <P>Os números vermelhos são os passos que sobraram. Na 20ª figura, a escura está na casa 4 e a clara, na casa 2.</P>
+        </Ex>
+        <h4>Por que aqui eu uso 19, e não 20?</h4>
+        <P>{`Na [[ciclo]] eu dividia a própria posição, pois procurava o lugar dela dentro do bloco. Aqui eu procuro quantas casas a peça **andou**, e na 1ª figura ela ainda não andou nada.`}</P>
+        <P>Por isso o resto 0 também muda de sentido. Lá ele era a última do bloco. Aqui ele diz que a peça só deu voltas completas e está na casa **de onde saiu**. Na 9ª figura, com 8 pulos, a escura está na casa 1 outra vez.</P>
+        <MexaPecas />
+        <h4>Quando a figura inteira se repete</h4>
+        <P>A escura leva 8 pulos para voltar ao começo. A clara leva 4, pois #8 ÷ 2 = 4#. As duas voltam juntas no primeiro número que serve para as duas, que é 8. Então a figura inteira é um ciclo de 8, e dá para resolver pela posição: #20 ÷ 8 = 2#, resto 4. A 20ª é igual à 4ª, que já estava desenhada.</P>
+        <P>{`Esse segundo caminho é mais curto quando a volta inteira aparece no enunciado. Em 2014 a banca mostrou só cinco figuras de um ciclo de doze, e aí o primeiro é o que resolve. É a [[q:14-cruz]].`}</P>
+        <Trechos
+          l={[
+            ["sentido anti-horário", "A conta é a mesma. Eu só numero as casas para o outro lado."],
+            ["vértice, canto, casa", "Tanto faz o nome. O que importa é quantos lugares existem antes de voltar ao primeiro: um pentágono tem 5, um hexágono tem 6."],
+          ]}
+        />
       </Sec>
 
       <Sec id="duas-mudancas">
@@ -424,7 +437,7 @@ export function P5() {
       </Sec>
 
       <Sec id="sobrepor">
-        <P>{`Sobrepor é colocar uma figura exatamente em cima da outra, como folhas transparentes. O que está pintado em qualquer uma delas aparece no resultado. A VUNESP pediu isso ao Escrevente em 2015, em 2018 e em 2021.`}</P>
+        <P>{`Sobrepor é colocar uma figura exatamente em cima da outra, como folhas transparentes. O que está pintado em qualquer uma delas aparece no resultado. A VUNESP pediu isso ao Escrevente em 2015, em 2018 e em 2021, e as três estão resolvidas na [[tj-ciclos]].`}</P>
         <Ex>
           <P>Estas quatro figuras se repetem na mesma ordem. O que se vê ao sobrepor a 21ª e a 38ª?</P>
           <Fig>
@@ -466,7 +479,40 @@ export function P5() {
           </Fig>
           <P>8, 12, 16: PA de razão 4. Cada vez que o lado aumenta 1, entra uma peça em cada um dos quatro lados da moldura. As peças dos cantos já estavam contadas desde o começo.</P>
         </Ex>
+        <h4>Contar só uma cor</h4>
+        <P>Quando a figura tem peças de duas cores, pode ser mais fácil contar tudo e tirar a cor que eu não quero. Na 3ª moldura, o quadrado de fora tem lado 5 e o branco de dentro tem lado 3:</P>
+        <Fig>
+          <TotalMenos />
+        </Fig>
+        <P>{`Esse caminho vai direto à posição distante. Na 20ª moldura, o quadrado de dentro tem lado 20 e o de fora, 22: #22*22 - 20*20 = 484 - 400 = 84#. Pela PA dá o mesmo, #8 + 19*4 = 84#. Em 2014 a banca pediu os quadradinhos brancos da figura 18, na [[q:14-malha]].`}</P>
         <P>{`Se as etapas crescem cada vez mais, como nos triângulos de pontos da [[quadrados]] (1, 3, 6, 10), a figura leva às diferenças em PA. A 12ª figura desse tipo tem #1 + 2 + 3 + … + 12 = 78# pontos, que é a soma de uma PA: #(1 + 12)*12 ÷ 2#.`}</P>
+      </Sec>
+
+      <Sec id="dentro">
+        <P>Há questões em que cada figura é uma conta pronta. Os números ficam nos cantos e no meio, e a regra liga uns aos outros **dentro** da mesma figura. As figuras seguintes repetem a regra com números novos.</P>
+        <Ex>
+          <P>A mesma regra foi usada nos três triângulos. Que número vai no lugar da interrogação?</P>
+          <Fig>
+            <Triangulos r="Três triângulos. O primeiro tem 3 em cima, 4 à esquerda, 2 à direita e 14 no meio. O segundo tem 5, 2, 6 e 16 no meio. O terceiro tem 4, 6, 1 e uma interrogação" d={[[3, 4, 2, 14], [5, 2, 6, 16], [4, 6, 1, "?"]]} />
+          </Fig>
+          <P>Eu começo pelo maior número, que costuma ser o resultado, e tento chegar a ele com os outros três. No primeiro triângulo, preciso fazer 14 com 3, 4 e 2:</P>
+          <Trechos
+            l={[
+              ["3 + 4 + 2", "Dá 9. Faltou."],
+              ["3 × 4 × 2", "Dá 24. Passou."],
+              ["3 × 4 + 2", "Dá 14. Serve para o primeiro."],
+            ]}
+          />
+          <P>Uma figura só não prova nada. O teste é o segundo triângulo, com os números nos **mesmos lugares**: o de cima vezes o da esquerda, mais o da direita. #5*2 + 6 = 16#, que é o número do meio. Agora posso usar no terceiro:</P>
+          <Conta l={["4*6 + 1 = 25"]} />
+        </Ex>
+        <P>Repare que eu falei em lugares, e não em tamanhos. “Os dois maiores multiplicados, mais o menor” também dá 14 no primeiro triângulo. No segundo daria #6*5 + 2 = 32#, e o meio é 16. É por isso que eu testo a segunda figura antes de responder.</P>
+        <h4>Quando é um quadro</h4>
+        <P>O quadro funciona igual, e cada linha faz o papel de uma figura:</P>
+        <Fig>
+          <EmLinhas r="Quadro de três linhas: 2, 5, 11; 3, 4, 13; 6, 2 e uma interrogação" l={[{ v: [2, 5, 11] }, { v: [3, 4, 13] }, { v: [6, 2, "?"], alvo: [2] }]} />
+        </Fig>
+        <P>Na primeira linha, #2*5 + 1 = 11#. Na segunda, #3*4 + 1 = 13#. A terceira segue: #6*2 + 1 = 13#. Se as linhas não mostrarem regra, eu leio as **colunas** antes de desistir.</P>
       </Sec>
 
       <Sec id="letras">
@@ -474,7 +520,7 @@ export function P5() {
         <Fig>
           <Alfabeto />
         </Fig>
-        <P>Essa é a numeração com 26 letras. Se o enunciado disser que o alfabeto não tem K, W e Y, são 23, e tudo depois do J muda de número: o L deixa de ser 12 e passa a ser 11. Por isso eu escrevo a tira no rascunho e risco as que a banca tirou.</P>
+        <P>São duas numerações, e quem escolhe é o enunciado. Em azul está a de 26 letras. Se a banca disser que o alfabeto não tem K, W e Y, vale a vermelha, com 23. Até o J as duas concordam. Do L em diante tudo anda: o L deixa de ser 12 e passa a ser 11, e o Z passa de 26 para 23. Por isso eu escrevo a tira no rascunho e risco as letras que a banca tirou.</P>
         <Ex>
           <P>Qual é a próxima letra de A, C, F, J, O, …, no alfabeto de 26 letras?</P>
           <Fig>
@@ -499,8 +545,38 @@ export function P5() {
         </Ex>
       </Sec>
 
+      <Sec id="nomes">
+        <P>Quando a fila é de palavras, o significado quase nunca importa. O que conta é a escrita: quantas letras a palavra tem, com que letra ela começa, em que lista ela aparece.</P>
+        <Ex>
+          <P>Na sequência mar, rosa, livro, estudo, …, qual destas palavras continua a fila: caneta, caderno ou concurso?</P>
+          <P>Procurar assunto em comum não leva a nada. Eu escrevo cada palavra em quadradinhos, e a regra aparece no tamanho:</P>
+          <Fig>
+            <PalavrasEmEscada />
+          </Fig>
+          <P>3, 4, 5, 6 letras. A próxima precisa de 7. “Caneta” tem 6, “concurso” tem 8, e “caderno” tem 7.</P>
+        </Ex>
+        <P>Esta é a ordem em que eu testo:</P>
+        <Tab
+          cab={["Eu olho", "O que eu procuro", "Exemplo"]}
+          lin={[
+            ["o tamanho", "quantidade de letras com regra", "mar, rosa, livro: 3, 4, 5"],
+            ["a primeira letra", "ordem do alfabeto ou iniciais de uma lista", "abril, bola, casa: A, B, C"],
+            ["a última letra", "a mesma coisa, lendo o fim", "vida, lote, gari: A, E, I"],
+            ["uma lista conhecida", "dias, meses, números por extenso", "S, T, Q, Q, S: segunda, terça, quarta, …"],
+          ]}
+        />
+        <Ex r="EX.">
+          <P>Qual é a próxima letra de J, F, M, A, M, J, …?</P>
+          <P>Trocando pelos números do alfabeto, sai 10, 6, 13, 1, 13, 10, e não há regra nenhuma. Quando isso acontece, eu penso em iniciais:</P>
+          <Fig>
+            <IniciaisMeses />
+          </Fig>
+          <P>Depois de junho vem julho, e a letra é J.</P>
+        </Ex>
+      </Sec>
+
       <Sec id="semana">
-        <P>Os dias da semana formam um ciclo de 7. A diferença aqui é que a banca costuma falar em dias que passam, ou seja, em pulos.</P>
+        <P>Os dias da semana formam um ciclo de 7, os meses formam um de 12 e as horas, um de 24. A diferença em relação às figuras é que aqui a banca costuma falar em tempo que passa, ou seja, em pulos.</P>
         <Ex>
           <P>Hoje é quarta-feira. Que dia da semana será **daqui a** 100 dias?</P>
           <Fig>
@@ -515,9 +591,45 @@ export function P5() {
         <h4>Para trás, e de um ano para o outro</h4>
         <P>{`“Hoje é quarta-feira. Que dia da semana foi **há** 100 dias?” O resto é o mesmo, 2. O que muda é o sentido: eu volto 2 dias.`}</P>
         <Fig>
-          <SemanaParaTras />
+          <CemDiasAtras />
         </Fig>
         <P>{`E a mesma data no ano seguinte? Um ano comum tem 365 dias, e #365 ÷ 7 = 52#, resto 1. A data anda **um** dia da semana. Se no caminho houver um 29 de fevereiro, são 366 dias, e ela anda dois. A prova de 14/03/2027 cai em um domingo. Em 14/03/2028 será terça-feira, pois 2028 tem 29 de fevereiro.`}</P>
+        <h4>Meses e horas</h4>
+        <P>É a mesma conta com outro tamanho de bloco:</P>
+        <Tab
+          cab={["O que volta", "De quanto em quanto", "Daqui a 100"]}
+          lin={[
+            ["dia da semana", "7 dias", "de quarta: #100 ÷ 7# deixa resto 2, sexta"],
+            ["mês", "12 meses", "de outubro: #100 ÷ 12# deixa resto 4, fevereiro"],
+            ["hora do dia", "24 horas", "das 15h: #100 ÷ 24# deixa resto 4, 19h"],
+          ]}
+        />
+        <P>O 100 é o mesmo nas três linhas. Quem escolhe o divisor é aquilo que está se repetindo.</P>
+      </Sec>
+
+      <Sec id="escondidos">
+        <P>Há perguntas com números enormes que ninguém espera que você calcule. O que a banca quer é um **pedaço** da conta, e esse pedaço se repete.</P>
+        <h4>Algarismo das unidades de uma potência</h4>
+        <Ex>
+          <P>{`Qual é o algarismo das unidades de #3^{50}#?`}</P>
+          <P>{`O #3^{50}# tem 24 algarismos, e eu não vou escrevê-los. Calculo só as primeiras potências e olho o último algarismo de cada uma:`}</P>
+          <Fig l="Em cima, a potência inteira. Na caixa, só o último algarismo. No círculo, o expoente.">
+            <UltimoAlgarismo />
+          </Fig>
+          <P>3, 9, 7, 1 e de novo 3, 9, 7, 1. É um ciclo de 4, e o expoente faz o papel da posição:</P>
+          <Conta l={["50 ÷ 4 = 12, resto @r{2}"]} />
+          <P>Resto 2, segundo do bloco: o algarismo é 9.</P>
+        </Ex>
+        <P>Por que o último algarismo se repete? Pois para achar o próximo eu só preciso multiplicar o último por 3. O 27 termina em 7, e #7*3 = 21# termina em 1. O resto do número não mexe na unidade. Quando o 3 reaparece, tudo o que vem depois dele reaparece também.</P>
+        <h4>Casa decimal de uma dízima</h4>
+        <Ex r="EX.">
+          <P>Qual é a 100ª casa decimal de 1/7 = 0,142857142857…?</P>
+          <Fig>
+            <CasasDecimais />
+          </Fig>
+          <P>O bloco 142857 tem 6 algarismos. #100 ÷ 6 = 16#, resto 4: é o 4º do bloco, o 8.</P>
+          <P>{`O zero antes da vírgula não entra na contagem, pois a pergunta é sobre casa **decimal**. E em 0,8333…, o 8 fica fora do ciclo. É o caso da [[comeco]]: eu tiro a primeira casa e só depois divido.`}</P>
+        </Ex>
       </Sec>
     </Parte>
   );

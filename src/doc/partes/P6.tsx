@@ -1,5 +1,6 @@
 import { emblemas } from "../emblemas";
 import { DoFim, Limites, Quadro } from "../figuras";
+import { QuemPassa } from "../figurasPadroes";
 import { Conta, Ex, Fig, Marcado, P, Parte, Passos, RespostasDaParte, Sec, Tab, Trechos, mat, rico } from "../texto";
 
 const pares: [string, string][] = [
@@ -12,6 +13,8 @@ const pares: [string, string][] = [
   ["Placas a cada 10 m em ==uma rua de 100 m, com placa nas duas pontas==? // **11.** 10 vãos e mais uma", "Placas a cada 10 m em ==uma pista circular de 100 m==? // **10.** A última é vizinha da primeira"],
   ["Começa em 4 e cada termo é ==o triplo do== anterior. // 4, **12**, 36: PG", "Começa em 4 e cada termo é ==3 a mais que o== anterior. // 4, **7**, 10: PA"],
   ["Sai de 3; cada termo é o dobro do anterior, ==mais 1==. // 3, **7**, 15", "Sai de 3; cada termo é o dobro ==da soma do anterior com 1==. // 3, **8**, 18"],
+  ["Pulos +2, +5, +2, +5, …, saindo de 1. Qual é o ==7º== termo? // **22.** 6 pulos, 3 blocos: #1 + 3*7#", "Pulos +2, +5, +2, +5, …, saindo de 1. Qual é o ==8º== termo? // **24.** 7 pulos: 3 blocos e mais um +2"],
+  ["Cinco figuras se repetem. ==Que figura== é a 40ª? // **A 5ª, a última.** Divido a posição: resto 0", "Uma peça sai da casa 1 e anda por 5 casas, 1 por figura. ==Onde está== na 41ª? // **Na casa 1.** Divido os 40 pulos: resto 0"],
 ];
 
 const Celula = ({ t }: { t: string }) => {
@@ -46,13 +49,16 @@ const fContagem: Item[] = [
   ["Pulo virando posição", "posição = pulos + 1", "Quando saio do 1º termo."],
   ["Quantos termos, da 99ª à 158ª", "158 - 99 + 1 = 60", "As duas pontas contam."],
   ["Porcentagem", "+20% -> *1,20    -20% -> *0,80", "Multiplico pelo que fica."],
+  ["Contar só uma cor", "total - outra cor", "Quando a outra é mais fácil de contar."],
+  ["Somas prontas", "1 + 2 + … + n = @f{n*(n + 1)}{2}", "Os #n# primeiros ímpares somam #n*n#."],
 ];
 const fCiclo: Item[] = [
   ["Ciclo", "posição ÷ tamanho do bloco", "O resto diz o lugar no bloco. Resto 0 é o último."],
+  ["Pulos em bloco", "a_1 + blocos*soma + sobra", "Reparto os #n - 1# pulos em blocos."],
+  ["Peça que anda", "casas = (n - 1)*passo", "Divido pelo número de casas. Resto 0 é a casa de saída."],
   ["Duas filas", "par: n ÷ 2    ímpar: (n + 1) ÷ 2", "É o lugar dentro da própria fila."],
   ["Linha, em filas de 3", "quociente + 1", "Com resto 0, é o próprio quociente."],
   ["Diferenças em PA ou PG", "a_n = a_1 + soma das n - 1 diferenças"],
-  ["Somas prontas", "1 + 2 + … + n = @f{n*(n + 1)}{2}", "Os #n# primeiros ímpares somam #n*n#."],
 ];
 
 function Bloco({ t, l }: { t: string; l: Item[] }) {
@@ -95,6 +101,7 @@ export function P6() {
             ["ao todo; no total; nos 8 primeiros; até o 8º", "quer tudo acumulado", "soma"],
             ["antes do 8º", "o 8º fica fora", "soma até o 7º"],
             ["mais de 100; maior que 100", "o 100 fica fora", "se cair no 100, ando mais um"],
+            ["menos de 100; menor que 100", "o 100 fica fora", "se cair no 100, fico no anterior"],
             ["pelo menos 100; no mínimo 100", "o 100 entra", "se cair no 100, parei"],
             ["no máximo 100; não passa de 100", "o 100 entra, e nada acima dele", "o último que não ultrapassa"],
             ["a partir do terceiro", "os dois primeiros são dados", "a regra começa no 3º"],
@@ -173,6 +180,18 @@ export function P6() {
             ["mantida a regularidade", "É a banca dizendo que a regra achada nos termos dados continua valendo até o fim."],
           ]}
         />
+        <h4>Palavras das questões de figura</h4>
+        <Trechos
+          l={[
+            ["sequência figural", "Feita de figuras. A pergunta continua sendo quem está em certa posição."],
+            ["ilimitada, infinita", "Não acaba. Qualquer posição existe."],
+            ["corresponde, respectivamente", "É igual, na mesma ordem: a 9ª é igual à 1ª, a 10ª é igual à 2ª. Isso já entrega o tamanho do bloco, #9 - 1 = 8#."],
+            ["sobrepostos, um exatamente sobre o outro", "Junto as marcas de todas em um desenho só."],
+            ["vértice", "É o canto da figura. Um pentágono tem 5, um heptágono tem 7."],
+            ["quadrilátero com as diagonais traçadas", "Um quadradinho com um X de canto a canto."],
+            ["sombreado", "Pintado de cinza. Eu conto separado dos brancos."],
+          ]}
+        />
       </Sec>
 
       <Sec id="conferir">
@@ -188,15 +207,17 @@ export function P6() {
         />
         <Ex r="Na prova de 2025">
           <P>{`Em 200, 207, 209, 198, 205, 207, …, o zero estava em uma destas posições: 312, 292, 295, 301 ou 323. São três filas, e só a primeira tem números pares. Ela ocupa as posições 1, 4, 7, 10, …, e todas deixam **resto 1** na divisão por 3.`}</P>
-          <Conta solta l={["312 -> resto 0 // sai", "323 -> resto 2 // sai", "292, 295 e 301 -> resto 1 // continuam"]} />
-          <P>{`Duas alternativas foram embora sem eu achar o termo. Isso não substitui a conta, porém confere: se a minha resposta fosse 312, eu saberia na hora que errei a linha. A resolução completa é a [[q1]].`}</P>
+          <Fig>
+            <QuemPassa />
+          </Fig>
+          <P>{`Duas alternativas foram embora sem eu achar o termo. Isso não substitui a conta, porém confere: se a minha resposta fosse 312, eu saberia na hora que errei a linha. A resolução completa é a [[q:25-zero]].`}</P>
         </Ex>
       </Sec>
 
       <RespostasDaParte n={6} />
 
       <Sec id="quase-iguais" nova>
-        <P>Leia cada linha da esquerda para a direita. Os números são os mesmos, só o pedaço marcado mudou, e a resposta também.</P>
+        <P>Leia cada linha da esquerda para a direita. Os números são os mesmos, só o pedaço marcado mudou, e a resposta também. Para treinar, eu tampo as respostas com a mão, leio só o pedaço marcado e digo em voz alta que conta ele pede.</P>
         <div className="pares">
           {pares.map(([a, b], i) => (
             <div key={i}>
@@ -205,7 +226,6 @@ export function P6() {
             </div>
           ))}
         </div>
-        <P>Para treinar, eu tampo as respostas com a mão, leio só o pedaço marcado e digo em voz alta que conta ele pede. Depois confiro.</P>
       </Sec>
 
       <Sec id="formulas" nova>

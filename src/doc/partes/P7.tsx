@@ -1,5 +1,5 @@
 import { emblemas } from "../emblemas";
-import { QCadeias, QDoisDoze, QFatores, QMenosTres, QPaComPg, QOnzeMil, QParaTras, QPaus, QPorDez, QVinte } from "../questoesNovas";
+import { QCadeias, QCruz, QDezenas, QDoisDoze, QFatores, QMalha, QMarcas, QMenosTres, QOnzeMil, QPaComPg, QParaTras, QPaus, QPorDez, QSaltosVinte, QTransparencias, QVinte } from "../questoesNovas";
 import { Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Fig, Mudou, P, Parte, Questao, Resposta, Sec, Trechos } from "../texto";
 import { DoisNiveis } from "./P4";
@@ -481,10 +481,10 @@ export function P7() {
     <Parte n={7} emblema={emblemas[6]}>
       <Sec id="tj-pa">
         <P>{`Em nenhuma destas a banca escreveu “progressão aritmética”. Em todas, a conta que resolve é a da Parte 2. Tente cada uma antes de ler a resolução. Se travar, a linha “Por onde eu entro” diz o que olhar primeiro, sem entregar a conta.`}</P>
-        <p className="fonte">As contas de todas as questões foram refeitas por um segundo caminho, e os resultados batem com as alternativas indicadas. Os enunciados de 2021 a 2025 foram conferidos nos cadernos da VUNESP. Os de 2014 a 2018 e os de outros cargos vieram de sites que reproduzem as provas, e as figuras foram redesenhadas a partir deles. A ordem das alternativas muda conforme a versão do caderno.</p>
+        <p className="fonte">As contas de todas as questões foram refeitas por um segundo caminho, e os resultados batem com as alternativas indicadas. Os enunciados de 2014, 2015, 2017 e de 2021 a 2025 foram conferidos nos cadernos da VUNESP. Os de 2018 e os de outros cargos vieram de sites que reproduzem as provas. As figuras foram redesenhadas a partir dos originais. A ordem das alternativas muda conforme a versão do caderno.</p>
 
         <Questao
-          n={1}
+          q="25-zero"
           g={3}
           pista="Escreva as diferenças. Elas se repetem de 3 em 3, então a sequência pede linhas de 3."
           fonte="TJSP 2025, questão 69"
@@ -498,12 +498,13 @@ export function P7() {
           <P>Cada coluna é uma PA de razão −2. Qual delas chega ao zero? O 200 é par e, tirando de 2 em 2, passa por todos os pares até o 0. O 207 e o 209 são ímpares: vão passar pelo 1 e pelo −1, sem parar no 0. Só a primeira coluna interessa.</P>
           <Conta solta l={["200 ÷ 2 = 100 pulos // para o 200 virar 0", "100 + 1 = 101ª linha // pulos mais 1"]} />
           <P>O 0 abre a 101ª linha. Antes dela há 100 linhas completas, com 3 números cada: 300 posições. O próximo lugar é o 301.</P>
+          <P>{`Pelo lado dos pulos, como na [[pulos-bloco]], dá no mesmo. O bloco +7, +2, −11 soma −2, então são 100 blocos para descer 200. Cada bloco tem 3 pulos, e 300 pulos a partir da 1ª posição param na 301ª.`}</P>
           <Resposta>Alternativa D.</Resposta>
           <Mudou l={[["“O número 1 aparece em que posições?”", "Agora interessam as colunas ímpares. O 207 vira 1 com 103 pulos: 104ª linha, 2º lugar, posição #103*3 + 2 = 311#. O 209 vira 1 com 104 pulos: posição #104*3 + 3 = 315#. São duas posições. Já o 0, que é par, aparece uma vez só, como diz o enunciado."], ["“Qual é o 245º termo?”", "#245 ÷ 3 = 81#, resto 2: 82ª linha, 2ª coluna. #207 - 81*2 = 45#."]]} />
         </Questao>
 
         <Questao
-          n={2}
+          q="25-algarismos"
           g={0}
           pista="Compare A com B em volta do 10. O que era uma caixa em A virou duas em B."
           fonte="TJSP 2025, questão 65"
@@ -528,7 +529,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={3}
+          q="24-fracoes"
           g={1}
           pista="Passe todas as frações, e também o 4, para o mesmo denominador."
           fonte="TJSP 2024 (capital, reaplicação), questão 94"
@@ -548,7 +549,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={4}
+          q="23-pareadas"
           g={4}
           pista="O enunciado já deu duas diferenças, 99 e 75. Faça as que estão entre elas."
           fonte="TJSP 2023 (capital), questão 100"
@@ -576,7 +577,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={5}
+          q="23-bloco-cinza"
           g={2}
           pista="Conte quantas figuras existem em cada volta: com A, com AB, com ABC."
           fonte="TJSP 2023 (capital), questão 92"
@@ -598,7 +599,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={6}
+          q="23-klmn"
           g={3}
           pista="O número grande só volta depois de três casas. São três filas."
           fonte="TJSP 2023 (Grande SP), questão 94"
@@ -617,7 +618,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={7}
+          q="21-duas-filas"
           g={4}
           pista="Os números descem e sobem. Separe as posições ímpares das pares."
           fonte="TJSP 2021, questão 96"
@@ -636,14 +637,16 @@ export function P7() {
           <Mudou l={[["“O elemento da posição 24”", "Par: #24 ÷ 2 = 12º# da fila escura. O 12º da branca é 67, então a resposta é #67 - 4 = 63#."]]} />
         </Questao>
 
-        <QCadeias n={8} />
-        <QMenosTres n={9} />
+        <QCadeias />
+        <QMenosTres />
+        <QMalha />
+        <QDezenas />
       </Sec>
 
       <Sec id="tj-pg">
         <P>{`Nas duas primeiras, a PG não está nos termos. Está nos saltos entre eles. Na terceira, ela está nas colunas.`}</P>
         <Questao
-          n={10}
+          q="17-dobram"
           g={1}
           pista="Escreva as diferenças e olhe de uma para a outra, e não de um termo para o outro."
           fonte="TJSP 2017, questão 99"
@@ -661,7 +664,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={11}
+          q="18-saltos"
           g={4}
           pista="São três números seguidos e um salto. Olhe só quem abre cada grupo de três."
           fonte="TJSP 2018 (interior), questão 92"
@@ -673,17 +676,18 @@ export function P7() {
             <DoisNiveis t={[1, 6, 21, 66, "?"]} s={["+5", "+15", "+45", "+135"]} s2={["*3", "*3", "*3"]} alvo={[4]} w={40} g={60} r="Os primeiros de cada bloco: 1, 6, 21, 66, com saltos 5, 15 e 45, que triplicam" />
           </Fig>
           <P>Os saltos 5, 15, 45 formam uma PG de razão 3. O próximo é 135, e o 5º bloco começa em #66 + 135 = 201#.</P>
+          <P>Há outro jeito de achar quem abre cada bloco: ele é a soma dos três números de antes. #1 + 2 + 3 = 6#, #6 + 7 + 8 = 21#, #21 + 22 + 23 = 66#. O 5º abre em #66 + 67 + 68 = 201#, o mesmo número.</P>
           <P>Agora a posição. #14 ÷ 3 = 4#, resto 2: passaram 4 blocos e o 14º termo é o 2º do 5º bloco. O bloco é 201, 202, 203.</P>
           <Resposta>202, alternativa E.</Resposta>
           <Mudou l={[["“O vigésimo termo”", "#20 ÷ 3 = 6#, resto 2: 2º número do 7º bloco. Os blocos abrem em 201, #201 + 405 = 606# e #606 + 1215 = 1821#. O 2º é 1.822."]]} />
         </Questao>
 
-        <QPorDez n={12} />
+        <QPorDez />
       </Sec>
 
       <Sec id="tj-quadrados">
         <Questao
-          n={13}
+          q="23-impares"
           g={3}
           pista="Leia só as posições ímpares: 1, 9, 25, 49."
           fonte="TJSP 2023 (capital), questão 94"
@@ -706,7 +710,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={14}
+          q="24-quadrados"
           g={1}
           pista="Comece pelo fim da sequência, onde os números são pequenos: 9, 4, 1, 0."
           fonte="TJSP 2024 (interior), questão 99"
@@ -728,7 +732,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={15}
+          q="24-teste"
           g={1}
           pista="Separe os pulos em dois tipos: os que dividiram e os que tiraram 1."
           fonte="TJSP 2024 (capital, reaplicação), questão 92"
@@ -760,7 +764,7 @@ export function P7() {
 
       <Sec id="tj-ciclos">
         <Questao
-          n={16}
+          q="24-abcde"
           g={0}
           pista="Um bloco de 5 letras e um de 4 se revezam. Juntos, quantas letras eles têm?"
           fonte="TJSP 2024 (interior), questão 93"
@@ -779,7 +783,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={17}
+          q="24-jkln"
           g={4}
           pista="Procure onde J K L N volta inteiro, e não só o J K."
           fonte="TJSP 2024 (capital, reaplicação), questão 100"
@@ -798,7 +802,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={18}
+          q="21-heptagono"
           g={3}
           pista="O enunciado já disse o tamanho do ciclo. Falta o resto de cada posição."
           fonte="TJSP 2021, questão 97"
@@ -818,7 +822,7 @@ export function P7() {
         </Questao>
 
         <Questao
-          n={19}
+          q="21-vogais"
           g={0}
           pista="As vogais são um ciclo de 5. No último espaço, repare de que lado do número está o traço."
           fonte="TJSP 2021, questão 98"
@@ -840,17 +844,21 @@ export function P7() {
           <Mudou l={[["“E o traço de 100_?”", "O número vem antes do traço, então uso o próprio 100: resto 0, vogal U."]]} />
         </Questao>
 
-        <QPaus n={20} />
-        <QVinte n={21} />
+        <QPaus />
+        <QVinte />
+        <QTransparencias />
+        <QCruz />
       </Sec>
 
       <Sec id="tj-outros">
-        <P>{`Estas cinco são da VUNESP, porém não são de Escrevente. Duas são do próprio TJSP, para Oficial de Justiça, e as outras são de prefeituras e do Ministério Público. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
-        <QOnzeMil n={22} />
-        <QDoisDoze n={23} />
-        <QParaTras n={24} />
-        <QPaComPg n={25} />
-        <QFatores n={26} />
+        <P>{`Estas sete são da VUNESP, porém não são de Escrevente. Três são do próprio TJSP, duas para Oficial de Justiça e uma para Estatístico. As outras são de prefeituras e do Ministério Público. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
+        <QOnzeMil />
+        <QSaltosVinte />
+        <QDoisDoze />
+        <QMarcas />
+        <QParaTras />
+        <QPaComPg />
+        <QFatores />
       </Sec>
     </Parte>
   );

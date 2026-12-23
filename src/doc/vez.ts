@@ -54,6 +54,9 @@ export const vez: Record<string, [string, string]> = {
   fracoes: ["Qual é o próximo termo de 1/6, 1/3, 1/2, 2/3, …?", "Em sextos: 1/6, 2/6, 3/6, 4/6. O próximo é 5/6, que não simplifica."],
   algarismos: ["Qual é o próximo termo de 21, 24, 30, 33, 39, …, se cada um é o anterior mais a soma dos algarismos dele?", "#3 + 9 = 12#, e #39 + 12 = 51#."],
 
+  "pulos-bloco": ["Qual é o 40º termo de 5, 8, 9, 14, 17, 18, 23, …?", "Os pulos +3, +1, +5 voltam na mesma ordem e somam 9. São 39 pulos: #39 ÷ 3 = 13# blocos, sem sobra. #5 + 13*9 = 122#."],
+  tabela: ["Os números naturais estão em linhas: 1; 2 e 3; 4, 5 e 6; e assim por diante. Em que linha está o 50, e em que lugar dela?", "Até a 9ª linha são #(1 + 9)*9 ÷ 2 = 45# números. O 50 está na 10ª, e #50 - 45 = 5#: é o 5º dela."],
+
   /* parte 5 */
   ciclo: ["Um ciclo tem 6 figuras. A 90ª figura é igual a qual das seis?", "#90 ÷ 6 = 15#, resto 0. É a última do bloco, a 6ª."],
   "vai-volta": ["Em 1, 2, 3, 2, 1, 2, 3, 2, 1, …, qual é o 50º termo?", "O bloco é 1, 2, 3, 2, com 4 termos: o 1 e o 3 são as pontas. #50 ÷ 4 = 12#, resto 2: o 50º é 2."],
@@ -66,6 +69,11 @@ export const vez: Record<string, [string, string]> = {
   crescem: ["Triângulos com palitos, em fila, usam 3, 5, 7, … palitos. Quantos triângulos dá para formar com 41 palitos?", "#(41 - 3) ÷ 2 = 19# pulos: 20 triângulos."],
   letras: ["Qual é a próxima letra de C, F, I, L, …, no alfabeto de 26 letras?", "3, 6, 9, 12: soma 3. O próximo é 15, a letra O."],
   semana: ["Hoje é sexta-feira. Que dia da semana será daqui a 45 dias?", "#45 ÷ 7 = 6#, resto 3. Sexta mais 3 dias: segunda-feira."],
+
+  andam: ["Em um contorno de 8 casas, uma peça sai da casa 1 e anda 3 por figura. Em que casa ela está na 11ª figura?", "São 10 pulos de 3: 30 casas. #30 ÷ 8 = 3#, resto 6. Saindo da casa 1, ando 6: casa 7."],
+  dentro: ["Em três triângulos, os cantos são 6, 2, 3 com 15 no meio, 4, 5, 1 com 21 no meio e 7, 3, 2 com o meio vazio. Que número vai no meio do terceiro?", "#6*2 + 3 = 15#, e o segundo confirma: #4*5 + 1 = 21#. No terceiro, #7*3 + 2 = 23#."],
+  nomes: ["Qual é a próxima letra de S, T, Q, Q, S, …?", "São as iniciais de segunda, terça, quarta, quinta e sexta. A próxima é a de sábado: S."],
+  escondidos: ["Qual é o algarismo das unidades de #2^{30}#?", "2, 4, 8 e 16 terminam em 2, 4, 8 e 6, e o 32 volta ao 2. #30 ÷ 4 = 7#, resto 2: é o 4."],
 
   /* parte 6 */
   palavras: ["“Uma fila de cadeiras tem 9 lugares na 1ª fileira e 3 a mais em cada fileira seguinte. Qual é a primeira fileira com mais de 60 lugares?” O que ele quer, e qual é a resposta?", "Quer uma posição. #(60 - 9) ÷ 3 = 17#, exato: com 17 pulos dá 60, que não é mais de 60. Com 18 pulos, 63, na 19ª fileira."],

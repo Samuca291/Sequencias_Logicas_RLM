@@ -1,6 +1,8 @@
 import { emblemas } from "../emblemas";
 import { SomaAlgarismos, TodasDiferencas } from "../figuras";
 import { Desvio, FaixasAlgarismos, FatoresEmPA, FatoresInteiros, LinhaColuna } from "../figurasNovas";
+import { Crivo, DuasOrdens, EmLinhas, LeOAnterior, NumeradorDenominador, PulosEmBloco, QuaseQuadrados, TesteEscondido, TrianguloNumeros, VoltaSoma, VoltasMaisResto } from "../figurasPadroes";
+import { MexaPulos } from "../mexer";
 import { Arco, Caixa, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Ex, Fig, P, Parte, Passos, Sec, Tab, Trechos } from "../texto";
 
@@ -278,6 +280,9 @@ export function P4() {
         </Ex>
         <P>Há outra leitura para essa mesma fila: o dobro do anterior, menos 3. Teste: #2*5 - 3 = 7#, #2*7 - 3 = 11#, #2*11 - 3 = 19#. Também explica todos os termos e também chega a 67. Quando duas regras servem para a fila inteira, eu fico com a que dá menos conta.</P>
         <P>{`Para uma posição distante, a segunda leitura não ajuda, pois ela obriga a passar por todos os termos. Aí eu somo as diferenças. O 12º termo de 5, 7, 11, 19, … é o 5 mais 11 diferenças em PG, 2, 4, 8, …, que somam #2*(2^{11} - 1) = 4094#. O 12º termo é #5 + 4094 = 4099#.`}</P>
+        <Fig>
+          <TodasDiferencas t={[5, 7, 11, 19]} s={["+2", "+4", "+8"]} ult="+2.048" n={12} soma="11 diferenças: 2 + 4 + 8 + … + 2.048 = 4.094" r="Do 1º ao 12º termo há 11 diferenças que dobram, de 2 até 2048. Juntas somam 4094" />
+        </Fig>
       </Sec>
 
       <Sec id="fatores">
@@ -297,7 +302,7 @@ export function P4() {
         <Fig>
           <FatoresEmPA />
         </Fig>
-        <P>{`Os multiplicadores sobem de 0,5 em 0,5. O próximo é 3,5. Para multiplicar por 3,5 sem armar a conta, faço o triplo e junto a metade: #90*3 = 270#, a metade de 90 é 45, e #270 + 45 = 315#. A questão inteira está resolvida como [[q26]].`}</P>
+        <P>{`Os multiplicadores sobem de 0,5 em 0,5. O próximo é 3,5. Para multiplicar por 3,5 sem armar a conta, faço o triplo e junto a metade: #90*3 = 270#, a metade de 90 é 45, e #270 + 45 = 315#. A questão inteira está resolvida como [[q:mp16-fatores]].`}</P>
       </Sec>
 
       <Sec id="revezam">
@@ -311,6 +316,48 @@ export function P4() {
           <P>Olhando só os pulos de cima: 3 para 6, 5 para 10, 9 para 18. Dobrou nos três. Do 17 sai um pulo de cima, então o próximo é #17*2 = 34#.</P>
         </Ex>
         <P>Antes de responder, eu confiro de quem é a vez. Se o último pulo dado foi “tira 1”, o próximo é “dobra”. Sem esse cuidado, eu poderia escrever 16.</P>
+      </Sec>
+
+      <Sec id="pulos-bloco">
+        <P>Quando os pulos não são iguais, porém voltam sempre na mesma ordem, eles formam um **bloco de pulos**. A VUNESP usou esse formato no Escrevente de 2025 e no Oficial de Justiça de 2023. A conta é curta: quanto a fila anda em um bloco inteiro e quantos blocos cabem até a posição pedida.</P>
+        <Ex>
+          <P>Na sequência 4, 7, 8, 13, 16, 17, 22, …, qual é o 50º termo?</P>
+          <P>Eu escrevo os pulos em cima: +3, +1, +5, +3, +1, +5. Eles não são iguais, então não é PA. Porém o trio +3, +1, +5 volta inteiro, e é ele o bloco:</P>
+          <Fig>
+            <PulosEmBloco />
+          </Fig>
+          <P>Se você olhar só as caixas amarelas, 4, 13 e 22, a fila sobe 9 a cada três pulos. O 9 é a **soma do bloco**.</P>
+          <P>Agora a posição. Do 1º ao 50º são 49 pulos, e eu reparto esses 49 em blocos de 3:</P>
+          <Conta solta l={["50 - 1 = 49 pulos", "49 ÷ 3 = 16, resto @r{1} // 16 blocos inteiros e mais um pulo", "16*9 = 144 // o que os blocos inteiros somaram", "4 + 144 + 3 = 151 // o pulo que sobrou é o primeiro do bloco, +3"]} />
+          <Fig>
+            <VoltasMaisResto />
+          </Fig>
+          <P>Por que o pulo que sobrou vale 3, e não 9 nem 1? Pois depois de um bloco inteiro a contagem recomeça, e o primeiro pulo do bloco é o +3. Se o resto fosse 2, eu somaria os dois primeiros: #3 + 1 = 4#.</P>
+        </Ex>
+        <MexaPulos />
+        <h4>O mesmo termo, contado em linhas</h4>
+        <P>Também dá para escrever a fila em linhas de 3. Cada linha abre com uma caixa amarela da figura anterior, e cada coluna sobe 9:</P>
+        <Fig>
+          <EmLinhas
+            r="A mesma sequência em linhas de 3. Cada coluna soma 9. A 17ª linha é 148, 151, 152, e o 151 está na posição 50"
+            cab={["+9", "+9", "+9"]}
+            nota="posições"
+            l={[{ t: "1ª linha", v: [4, 7, 8], n: "1, 2, 3" }, { t: "2ª linha", v: [13, 16, 17], n: "4, 5, 6" }, { t: "3ª linha", v: [22, 25, 26], n: "7, 8, 9" }, null, { t: "17ª linha", v: [148, 151, 152], n: "49, 50, 51", alvo: [1] }]}
+          />
+        </Fig>
+        <P>#50 ÷ 3 = 16#, resto 2: 17ª linha, 2ª coluna. A linha abre em #4 + 16*9 = 148#, e o segundo número é #148 + 3 = 151#. Bateu.</P>
+        <P>Repare que os restos foram diferentes, 1 em uma conta e 2 na outra. Não é erro. Na primeira eu dividi **pulos**, 49. Na segunda, dividi **posição**, 50. O que eu não posso é começar com uma e terminar com a outra.</P>
+        <h4>Três cuidados</h4>
+        <Trechos
+          l={[
+            ["resto 0", "Só houve blocos inteiros, e eu não somo mais nada. O 49º termo tem 48 pulos, 16 blocos exatos: #4 + 144 = 148#."],
+            ["um pulo que desce", "Entra na soma com o sinal dele. Em 200, 207, 209, 198, o bloco é #7 + 2 - 11 = -2#. A fila sobe duas vezes e, no balanço, desce 2."],
+            ["onde o bloco acaba", "Em 1, 2, 3, 4, 6, 7, 8, 9, 11, o pulo +1 aparece três vezes seguidas e só depois vem +2. O bloco é +1, +1, +1, +2: são 4 pulos que somam 5. Eu só fecho o bloco quando ele volta **inteiro**."],
+          ]}
+        />
+        <h4>Distância entre dois termos</h4>
+        <P>“Quanto o 57º termo é maior que o 50º?” Aqui eu nem preciso dos dois termos. Conto os pulos entre eles e olho quais são. São 7: dois blocos inteiros, que somam 18, e mais um.</P>
+        <P>E quanto vale esse um? Depende de onde eu saio. O 50º é o segundo da linha dele, então o próximo pulo é o +1. A diferença é #18 + 1 = 19#. O TJSP pediu isso em 2015, com o 353º e o 343º, na [[q:est15-saltos]].</P>
       </Sec>
 
       <Sec id="filas">
@@ -359,6 +406,9 @@ export function P4() {
         <Ex>
           <P>“Cada termo, a partir do terceiro, é a soma dos dois anteriores. O 5º termo é 19 e o 6º é 31. Qual é o 1º?”</P>
           <P>Aqui a fila precisa andar para trás. Se o 4º mais o 5º dá o 6º, então o 4º é o 6º menos o 5º. Para voltar, eu subtraio:</P>
+          <Fig>
+            <VoltaSoma />
+          </Fig>
           <Conta l={["a_4 = 31 - 19 = 12", "a_3 = 19 - 12 = 7", "a_2 = 12 - 7 = 5", "a_1 = 7 - 5 = 2"]} />
           <P>Depois leio de cima para baixo para conferir: 2, 5, 7, 12, 19, 31. Cada um é a soma dos dois anteriores.</P>
         </Ex>
@@ -373,6 +423,9 @@ export function P4() {
             ["o dobro da diferença entre o anterior e 3", "Primeiro tira 3, depois dobra. Saindo de 5: #2*(5 - 3) = 4#."],
           ]}
         />
+        <Fig>
+          <DuasOrdens />
+        </Fig>
         <P>As palavras são quase as mesmas, e os resultados são 7 e 4. O que muda é quem está dentro do “dobro”.</P>
         <Ex>
           <P>“Cada termo, a partir do segundo, é o dobro do anterior, menos 3. O 4º termo é 19. Qual é o 3º?”</P>
@@ -405,6 +458,9 @@ export function P4() {
               "Confiro com os que **não** dividiram: 56, 55 e 2. O 56 é par e não dividiu, então o teste não é “ser par”. Nenhum deles é múltiplo de 3. Sobrou uma regra só.",
             ]}
           />
+          <Fig>
+            <TesteEscondido />
+          </Fig>
           <P>A regra é: se é múltiplo de 3, divide por 3; se não é, tira 1. O terceiro passo é o que decide. Quem para no segundo pode ficar com a pergunta errada.</P>
         </Ex>
         <P>Para não armar divisão a cada termo, eu testo pelo jeito do número:</P>
@@ -448,8 +504,16 @@ export function P4() {
             ["2, 6, 12, 20, 30", "Quadrado mais o próprio número: #1 + 1#, #4 + 2#, #9 + 3#, #16 + 4#. É o mesmo que #n*(n + 1)#."],
           ]}
         />
+        <P>Também dá para ver com pontos. Estes são os três casos na posição 4:</P>
+        <Fig>
+          <QuaseQuadrados />
+        </Fig>
         <h4>Primos</h4>
         <P>Número primo tem **exatamente dois** divisores: o 1 e ele mesmo. Testando os limites: o 1 fica de fora, pois só tem um divisor. O 2 entra, e é o único par, pois todo par maior que ele também se divide por 2. O 9 quase serve por ser ímpar, porém 3 divide 9.</P>
+        <Fig>
+          <Crivo />
+        </Fig>
+        <P>Repare que os vãos entre os primos não seguem regra: 1, 2, 2, 4, 2, 4, 2, 4, 6. Então não adianta procurar PA. Se as diferenças parecem quase regulares e falham, eu testo os primos.</P>
       </Sec>
 
       <Sec id="fracoes">
@@ -476,6 +540,9 @@ export function P4() {
               ["3, 5, 7, 9", "Embaixo: PA de razão 2. O 10º é #3 + 9*2 = 21#."],
             ]}
           />
+          <Fig>
+            <NumeradorDenominador />
+          </Fig>
           <P>O 10º termo é 10/21.</P>
         </Ex>
       </Sec>
@@ -506,7 +573,46 @@ export function P4() {
           <P>O resto 1 pede o 1º algarismo do 55: é 5. E se o resto fosse 0? Nenhum número novo teria começado, e a resposta seria o **último** algarismo do 45º, que é o 54.</P>
           <P>De onde vieram os 90 números de 10 a 99? #99 - 10 + 1 = 90#. As duas pontas contam. Quem faz só #99 - 10# perde um número, e a contagem inteira escorrega duas posições.</P>
         </Ex>
-        <P>{`Eu deixo essas três ideias para o fim da lista de testes. Na dúvida, volto ao mapa da [[procurar]] e recomeço pela diferença.`}</P>
+        <h4>Ler o termo de antes</h4>
+        <Ex r="EX.">
+          <P>Qual é o próximo termo de 1, 11, 21, 1211, 111221, …?</P>
+          <P>Os números disparam, e nenhuma conta explica. Eu leio cada um em voz alta, juntando os algarismos iguais que estão lado a lado. O 1211 é “um 1, um 2, dois 1”. Escrevendo só os números dessa frase, sai o termo seguinte:</P>
+          <Fig>
+            <LeOAnterior />
+          </Fig>
+          <P>Agora leio o 111221: “três 1, dois 2, um 1”. O próximo é 312211.</P>
+        </Ex>
+        <P>{`Eu deixo essas ideias para o fim da lista de testes. Na dúvida, volto ao mapa da [[procurar]] e recomeço pela diferença.`}</P>
+      </Sec>
+
+      <Sec id="tabela">
+        <P>Às vezes a sequência não vem em uma fila só. Os números são distribuídos em linhas, e a banca pergunta quem está em certa linha, em certo lugar dela. Eu procuro duas coisas: quantos números cabem em cada linha e qual é o **último** de cada uma.</P>
+        <h4>Linhas que crescem</h4>
+        <Ex>
+          <P>Os números naturais foram escritos assim: 1 na primeira linha, 2 e 3 na segunda, 4, 5 e 6 na terceira, e assim por diante. Qual é o 4º número da 12ª linha?</P>
+          <P>A linha 1 tem um número, a 2 tem dois, a 3 tem três. Então o último de cada linha é a soma 1 + 2 + 3 + … até ela:</P>
+          <Fig>
+            <TrianguloNumeros />
+          </Fig>
+          <P>Para entrar na 12ª linha eu preciso saber onde a 11ª parou. É a soma de uma PA:</P>
+          <Conta l={["(1 + 11)*11 ÷ 2 = 66 // último da 11ª linha", "66 + 4 = 70 // ando 4 na linha seguinte"]} />
+        </Ex>
+        <P>{`E ao contrário, em que linha está o 100? Eu procuro o último total que não passa de 100. Até a 13ª linha são #(1 + 13)*13 ÷ 2 = 91# números, e até a 14ª são 105. O 100 está na 14ª, e #100 - 91 = 9#: é o 9º número dela.`}</P>
+        <P>No limite: o 91 ainda é da 13ª linha, pois é ele que fecha. O 92 abre a 14ª.</P>
+        <h4>Linhas do mesmo tamanho</h4>
+        <Ex r="EX.">
+          <P>“A 1ª linha é 3, 4, 5. A 2ª é 6, 8, 10. A 3ª é 9, 12, 15. Mantido o padrão, quanto somam os números da 45ª linha?”</P>
+          <Fig>
+            <EmLinhas
+              r="A primeira linha é 3, 4, 5 e soma 12; a segunda soma 24; a terceira soma 36. A 45ª linha é 135, 180, 225 e soma 540"
+              cab={["+3", "+4", "+5"]}
+              nota="soma da linha"
+              l={[{ t: "1ª linha", v: [3, 4, 5], n: "12" }, { t: "2ª linha", v: [6, 8, 10], n: "24" }, { t: "3ª linha", v: [9, 12, 15], n: "36" }, null, { t: "45ª linha", v: [135, 180, 225], n: "45 * 12 = 540", alvo: [0, 1, 2] }]}
+            />
+          </Fig>
+          <P>Lendo cada coluna de cima para baixo, aparecem os múltiplos de 3, de 4 e de 5. Dava para achar os três números da 45ª linha e somar. Porém a pergunta é só sobre a soma, e as somas também têm regra: 12, 24, 36. São os múltiplos de 12, e #45*12 = 540#.</P>
+          <P>Por que aqui eu não tirei 1 da posição? Pois a coluna começa no próprio 12. A 1ª linha é #1*12#, a 2ª é #2*12#, e a 45ª é #45*12#.</P>
+        </Ex>
       </Sec>
     </Parte>
   );

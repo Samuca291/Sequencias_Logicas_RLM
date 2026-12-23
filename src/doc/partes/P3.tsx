@@ -1,6 +1,7 @@
 import { emblemas } from "../emblemas";
 import { Esteira, MaisUm, SomaOuProduto, TermoSeguinte } from "../figuras";
 import { SobeDesce } from "../figurasNovas";
+import { PotenciaPassa, SinalPelaPosicao } from "../figurasPadroes";
 import { MexaProgressao } from "../mexer";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Grade, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Regra, Sec, Tab, Trechos } from "../texto";
@@ -99,15 +100,16 @@ function QuatroTipos() {
     ["alternante", "q = −2", [1, -2, 4, -8]],
   ];
   return (
-    <Folha h={240} r="PG crescente 1, 2, 4, 8; decrescente 8, 4, 2, 1; constante 4, 4, 4, 4; alternante 1, menos 2, 4, menos 8">
-      <Traco d="M10 110H550" e={2} />
+    <Folha h={194} r="PG crescente 1, 2, 4, 8; decrescente 8, 4, 2, 1; constante 4, 4, 4, 4; alternante 1, menos 2, 4, menos 8">
       {p.map(([a, b, v], i) => (
         <g key={a}>
-          <Colunas v={v} x={18 + i * 138} base={110} w={24} g={8} u={9} fs={12.5} />
-          <Tx x={78 + i * 138} y={216} s={13.5} f>
+          {i > 0 && <Traco d={`M${i * 140} 10V186`} c={cor.cinza} e={0.9} tr="3 4" />}
+          <Colunas v={v} x={i * 140 + 14} base={80} w={24} g={5} u={6.5} fs={12.5} />
+          <Traco d={`M${i * 140 + 8} 80h124`} e={2} />
+          <Tx x={i * 140 + 70} y={168} s={13.5} f>
             {a}
           </Tx>
-          <Tx x={78 + i * 138} y={233} s={13} c={cor.verm} f>
+          <Tx x={i * 140 + 70} y={185} s={13} c={cor.verm} f>
             {b}
           </Tx>
         </g>
@@ -200,7 +202,7 @@ function Desvaloriza() {
 
 function RetanguloQuadrado() {
   return (
-    <Folha h={200} r="Um retângulo de 4 por 36 e um quadrado de 12 por 12 têm, os dois, 144 quadradinhos">
+    <Folha h={172} r="Um retângulo de 4 por 36 e um quadrado de 12 por 12 têm, os dois, 144 quadradinhos">
       <rect x={40} y={60} width={360} height={40} fill={cor.papel} />
       <Grade x={40} y={60} w={360} h={40} passo={10} c={cor.cinza} e={0.6} />
       <rect x={40} y={60} width={360} height={40} fill="none" stroke={cor.tinta} strokeWidth={2} />
@@ -406,6 +408,9 @@ export function P3() {
           ]}
         />
         <P>{`Na alternante, a posição já entrega o sinal. Em 1, −2, 4, −8, 16, as posições ímpares são positivas e as pares são negativas. O 10º termo tem 9 pulos, #2^9 = 512#, e a posição é par: −512.`}</P>
+        <Fig>
+          <SinalPelaPosicao />
+        </Fig>
         <P>{`Isso vale porque o primeiro termo é positivo. Em −1, 2, −4, 8, com a mesma razão −2, a troca é ao contrário: as ímpares ficaram negativas. Então eu olho o sinal do 1º termo antes de responder pela posição.`}</P>
         <P>O 1/2 é positivo, e mesmo assim a fila cai. Razão positiva não garante crescimento; o que garante é passar de 1.</P>
         <P>Os dois primeiros casos supõem o primeiro termo positivo, como quase sempre acontece em problema com pessoas ou dinheiro. Com termo negativo, o sentido inverte: em −3, −6, −12, a razão é 2 e a fila desce, pois −6 é menor que −3.</P>
@@ -529,7 +534,13 @@ export function P3() {
         </Ex>
         <P>E o 60, pertence? #60 ÷ 3 = 20#. Dividindo por 2: 20, 10, 5, e parou, pois 5 não é divisível por 2. Não cheguei a 1, então 20 não é potência de 2, e o 60 não está na PG. Se já na primeira divisão sobrar resto, como em 100 ÷ 3, nem preciso continuar.</P>
         <P>{`E o 1,5? #1,5 ÷ 3 = 0,5#, que é metade. Isso é um pulo **para trás** a partir do 3, e antes do primeiro termo não existe caixa. Vale o mesmo cuidado da PA: o número precisa estar do primeiro termo em diante.`}</P>
-        <P>Para “o primeiro termo maior que 1.000”, eu volto à tabela: #1000 ÷ 3 = 333#, com resto. A primeira potência de 2 que passa de 333 é #2^9 = 512#, pois #2^8 = 256# ainda fica abaixo. São 9 pulos: 10ª posição, valendo 1.536.</P>
+        <h4>O primeiro termo que passa</h4>
+        <P>{`“Qual é o primeiro termo maior que 1.000?” Eu tiro o 3 do caminho, #1000 ÷ 3 = 333# e sobra 1, e procuro a primeira potência de 2 que passa de 333:`}</P>
+        <Fig>
+          <PotenciaPassa />
+        </Fig>
+        <P>{`O 256 ainda fica abaixo, e o 512 passa. #512 = 2^9#, então são 9 pulos: 10ª posição, valendo 1.536.`}</P>
+        <P>{`No limite vale o mesmo cuidado da PA. Em “maior que 768”, a conta é exata: #768 ÷ 3 = 256 = 2^8#. O 768 é o 9º termo, e ele não é maior que ele mesmo. A resposta passa para o 10º. Com “pelo menos 768”, o 9º serviria.`}</P>
       </Sec>
 
       <Sec id="pg-meio">
@@ -627,7 +638,10 @@ export function P3() {
         <P>Uma aplicação que aparece em livro: a dízima 0,777… é 0,7 + 0,07 + 0,007 + …, uma PG com #a_1 = 0,7# e #q = 0,1#. A soma é #0,7 ÷ 0,9 = 7/9#.</P>
         <h4>Produto dos termos</h4>
         <P>{`Para multiplicar todos os termos de uma PG positiva, eu uso os pares das pontas, que têm o mesmo produto. Em 1, 2, 4, 8 são dois pares de 8, e #8*8 = 64#. Escrito para qualquer quantidade: #P_n = (a_1*a_n)^{n ÷ 2}#.`}</P>
-        <P>{`Nenhuma das 21 questões da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
+        <Fig>
+          <Pontas t={[1, 2, 4, 8]} soma="8" passo={26} />
+        </Fig>
+        <P>{`Nenhuma das 25 questões de Escrevente da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
       </Sec>
 
       <Sec id="pg-pa">

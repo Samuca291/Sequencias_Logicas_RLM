@@ -1,6 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { partes, secao } from "./indice";
 import { caiu } from "./caiu";
+import { numeroDa, type ChaveQ } from "./questoes";
 import { vez } from "./vez";
 import { FormaTexto, type NomeForma } from "./svg";
 
@@ -94,7 +95,8 @@ export function mat(s: string): ReactNode[] {
 
 /* ------------------------------------------------------------------ */
 /* Texto corrido                                                       */
-/* **negrito**  ==marca-texto==  #matemática#  [[seção]]  :forma:       */
+/* **negrito**  ==marca-texto==  #matemática#  [[seção]]  [[q:chave]]   */
+/* :forma:                                                              */
 /* ------------------------------------------------------------------ */
 
 const PEDACOS = /(\*\*[\s\S]+?\*\*|#[^#]+#|==[\s\S]+?==|\[\[[^\]]+\]\]|:[a-z]+:)/g;
@@ -117,12 +119,14 @@ export function rico(s: string): ReactNode[] {
     }
     if (p.startsWith("[[")) {
       const id = p.slice(2, -2);
-      if (/^q\d+$/.test(id))
+      if (id.startsWith("q:")) {
+        const n = numeroDa(id.slice(2));
         return (
-          <a key={i} href={`#${id}`}>
-            {`questão\u00a0${id.slice(1)}`}
+          <a key={i} href={`#q${n}`}>
+            {`questão\u00a0${n}`}
           </a>
         );
+      }
       return (
         <a key={i} href={`#${id}`}>
           {secao(id).num}
@@ -287,7 +291,8 @@ export function Alternativas({ l, coluna, marcou = null, certa, aoMarcar }: { l:
  * Na tela a resolução fica fechada até a pessoa marcar ou pedir. No papel ela sai inteira.
  */
 export function Questao({
-  n,
+  q,
+  n = q ? numeroDa(q) : 0,
   rotulo = "Questão",
   fonte,
   enun,
@@ -300,7 +305,10 @@ export function Questao({
   pista,
   conta,
 }: {
-  n: number;
+  /** Chave da questão em questoes.ts. O número sai dela. */
+  q?: ChaveQ;
+  /** Só para o treino, que tem numeração própria. */
+  n?: number;
   rotulo?: string;
   fonte?: string;
   enun: string[];
@@ -405,11 +413,12 @@ export function Sec({ id, nova, children }: { id: string; nova?: boolean; childr
 }
 
 /** Em que provas a ideia da seção apareceu, com o caminho para a resolução. */
-function Caiu({ l }: { l: [string, number[]][] }) {
+function Caiu({ l }: { l: [string, ChaveQ[]][] }) {
+  const anos = l.map(([ano, chaves]) => ({ ano, qs: chaves.map(numeroDa).sort((a, b) => a - b) }));
   return (
     <p className="caiu">
       <b>Na prova:</b>{" "}
-      {l.map(([ano, qs], i) => (
+      {anos.map(({ ano, qs }, i) => (
         <Fragment key={ano}>
           {i > 0 && ", "}
           {ano} ({qs.length > 1 ? "questões " : "questão "}
