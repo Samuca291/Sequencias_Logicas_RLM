@@ -2,10 +2,11 @@ import { emblemas } from "../emblemas";
 import { Incidencia, PassoOuDireto, Prova70 } from "../figuras";
 import { Corte, DozeGrupos, Ferramentas, QuocienteResto, Silhuetas } from "../figurasNovas";
 import { TiraPedacos } from "../figurasPadroes";
+import { Legenda } from "../figurasRevisao";
 import { secao } from "../indice";
 import { MexaResto } from "../mexer";
 import { Fila, Folha, Seta, Traco, Tx, cor } from "../svg";
-import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
+import { Conta, Dupla, Ex, Fig, P, Parte, Passos, Sec, Tab, Trechos } from "../texto";
 
 function Desmonta() {
   return (
@@ -136,12 +137,42 @@ function Mapa() {
 export function P1() {
   return (
     <Parte n={1} emblema={emblemas[0]}>
+      <Sec id="como-usar">
+        <P>{`Este caderno foi feito para você chegar à prova resolvendo sozinho. Em cada seção eu resolvo um caso, digo de onde veio cada conta e mostro o que muda quando a pergunta muda.`}</P>
+        <h4>Quatro perguntas no fim de cada seção</h4>
+        <P>{`Toda explicação termina com um quadro chamado “Antes de seguir”. Tampe o quadro, tente responder em voz alta e só depois leia:`}</P>
+        <Passos
+          l={[
+            "**Para que serve?** O que eu consigo resolver agora e não conseguia antes.",
+            "**O que me traz até aqui?** Que pedaço do enunciado me faria escolher esse caminho sem ninguém dizer o nome dele.",
+            "**Por que funciona?** De onde vem a conta e o que significa cada resultado no meio dela.",
+            "**Se mudar, e como eu confiro?** O que eu faço se trocarem os números ou a pergunta, e que teste rápido pega o meu erro.",
+          ]}
+        />
+        <P>{`Se travar em uma delas, volte ao desenho da seção antes de voltar à fórmula. Depois faça o “Sua vez”, que vem logo embaixo. As respostas dele estão no fim de cada parte.`}</P>
+        <h4>O que as cores dizem</h4>
+        <Fig>
+          <Legenda />
+        </Fig>
+        <P>{`Vermelho é o que acontece de um termo para o outro: somar 4, dobrar, tirar 3. Azul é lugar: posição, ou quantidade de pulos dentro de uma conta. Se você misturar os dois na hora de montar, a cor avisa.`}</P>
+        <h4>Por onde passar</h4>
+        <Tab
+          cab={["Se você", "Faça assim"]}
+          lin={[
+            ["está começando", "As partes 1 a 6 na ordem, com cada “Sua vez”. Depois as questões da Parte 7."],
+            ["tem pouco tempo", "A ordem que está no fim da [[caiu]]."],
+            ["já estudou e quer testar", "A [[escolher]] e a [[tr-misto]]. Nelas nenhuma questão diz o assunto. O que você errar mostra a seção para rever."],
+            ["está na véspera", "A [[quase-iguais]] e a [[formulas]]."],
+          ]}
+        />
+      </Sec>
+
       <Sec id="edital">
         <P cola>Dentro de Raciocínio Lógico, o edital do Escrevente traz este trecho sobre sequências:</P>
         <p className="edital">
-          “Visa também avaliar se o(a) candidato(a) identifica as <mark>regularidades</mark> de uma sequência, <mark>numérica ou figural</mark>, de modo a indicar qual é o <mark>elemento de uma dada posição</mark>.”
+          “Identificação das <mark>regularidades</mark> de uma sequência, <mark>numérica ou figural</mark>, de modo a indicar qual é o <mark>elemento de uma dada posição</mark>.”
         </p>
-        <p className="fonte">Edital de Abertura nº 02/2025, Diário Eletrônico da Justiça de 01/08/2025. O mesmo item está nos editais de 2021, 2023, 2024 e 2026.</p>
+        <p className="fonte">Edital de Abertura nº 02/2026, Anexo VIII, Diário Eletrônico da Justiça de 19/10/2026. Os editais de 2021, 2023, 2024 e 2025 pedem o mesmo com outra redação: “Visa também avaliar se o(a) candidato(a) identifica as regularidades de uma sequência…”.</p>
         <P cola>Eu marquei três pedaços, pois cada um vira uma tarefa no papel.</P>
         <Trechos
           l={[
@@ -165,11 +196,11 @@ export function P1() {
       </Sec>
 
       <Sec id="caiu">
-        <P>{`Nas provas de Escrevente que eu consegui abrir, Raciocínio Lógico aparece como matéria a partir de 2014, e desde então sequência nunca ficou de fora. Contei 25 questões. Aqui cada quadrado é uma questão de Raciocínio Lógico, e os escuros são de sequência:`}</P>
+        <P>{`Nas provas de Escrevente que eu consegui abrir, Raciocínio Lógico aparece como matéria a partir de 2014, e desde então sequência nunca ficou de fora. Contei 27 questões: 24 nessa matéria e mais 3 que vieram dentro de Matemática. Aqui cada quadrado é uma questão de Raciocínio Lógico, e os escuros são de sequência:`}</P>
         <Fig>
           <Incidencia />
         </Fig>
-        <p className="fonte">São 24 no desenho. A que falta é a 38 de 2014, que veio dentro de Matemática. Em 2024 a prova da capital foi anulada e aplicada de novo em 24/11/2024. Nos sites de questões ela aparece com o nome “reaplicação”.</p>
+        <p className="fonte">O desenho tem as 24. As de Matemática são a 37 de 2012, a 38 de 2014 e a 70 de 2015. Em 2024 a prova da capital foi anulada e aplicada de novo em 24/11/2024. Nos sites de questões ela aparece com o nome “reaplicação”.</p>
         <P>{`Perceba que o edital não escreve PA nem PG. Porém, quando eu resolvi as provas, as duas estavam lá, dentro de sequências maiores. Veja o que caiu e o que resolveu cada questão:`}</P>
         <Tab
           cab={["Prova", "Começo da sequência", "O que resolveu", "Resolvida na"]}
@@ -195,20 +226,22 @@ export function P1() {
             ["2017", "4 figuras com 5 símbolos", "ciclo de 20 símbolos", "[[q:17-simbolos]]"],
             ["2015", "−3, 1, −5, 3, −7, 5, …", "duas filas, cada uma **PA**", "[[q:15-sinais]]"],
             ["2015", "pentágono com um triângulo pintado", "ciclo de 5 figuras, sobrepostas", "[[q:15-transparencias]]"],
+            ["2015", "6, __, __, __, __, __, __, __, 5, __", "três vizinhos somam 15: ciclo de 3", "[[q:15-soma-fixa]]"],
             ["2014", "malha com quadradinhos pretos", "**PA** de razão 5", "[[q:14-malha]]"],
             ["2014", "10; 11; 20; 21; 22; 30; …", "blocos de 2, 3, 4 números: soma de **PA**", "[[q:14-dezenas]]"],
             ["2014", "cruz com dois pontos que andam", "ciclo de 12 cantos", "[[q:14-cruz]]"],
             ["2014", "10; 11; 12; 13; 100; 110; …", "quatro filas, cada uma **PG** de razão 10", "[[q:14-por-dez]]"],
+            ["2012", "quadrados, cada lado a metade do anterior", "**PG** no lado, e a pergunta é da área", "[[q:12-lado-area]]"],
           ]}
         />
-        <P>{`Das 25, onze dependem de PA e três de PG. É por isso que as duas ocupam boa parte deste caderno.`}</P>
+        <P>{`Das 27, onze dependem de PA e quatro de PG. É por isso que as duas ocupam boa parte deste caderno.`}</P>
         <h4>O primeiro passo de cada uma</h4>
         <P>{`Agora a mesma lista por outro lado. Antes de usar PA ou PG, o que foi preciso fazer **primeiro**?`}</P>
         <Fig>
           <Ferramentas />
         </Fig>
-        <P>{`Oito pediam separar a sequência em filas, e outras oito pediam o resto de uma divisão. São 16 das 25. A PA costuma aparecer depois, já dentro de cada fila. Ou seja, saber a fórmula não basta se eu não enxergar onde a PA está escondida.`}</P>
-        <P>{`Se o tempo estiver curto, eu faria nesta ordem: [[resto]], [[filas]], [[pulos-bloco]], [[ciclo]], e só então [[pa-termo]] e [[pa-posicao]]. Depois eu voltaria para o resto do caderno.`}</P>
+        <P>{`Oito pediam separar a sequência em filas, e outras nove pediam achar um ciclo e usar o resto da divisão. São 17 das 27. A PA costuma aparecer depois, já dentro de cada fila. Ou seja, saber a fórmula não basta se eu não enxergar onde a PA está escondida.`}</P>
+        <P>{`Se o tempo estiver curto, eu faria nesta ordem: [[resto]], [[pa-termo]], [[pa-posicao]], [[filas]], [[ciclo]] e [[pulos-bloco]]. As duas de PA vêm antes das filas porque, depois de separar cada fila, a conta que sobra é quase sempre a delas. Com mais tempo, eu voltaria para o resto do caderno.`}</P>
         <p className="fonte">Essa divisão por primeiro passo é minha, feita questão por questão. A banca não publica o assunto de cada uma.</p>
       </Sec>
 
@@ -252,20 +285,24 @@ export function P1() {
       </Sec>
 
       <Sec id="regra">
-        <P>A regra que liga os termos também se chama **lei de formação**. Ela chega de três jeitos, e cada um pede um começo diferente no papel.</P>
+        <P>A regra que liga os termos também se chama **lei de formação**. Ela chega de quatro jeitos, e cada um pede um começo diferente no papel.</P>
         <h4>Escondida nos números</h4>
         <P>“Considere a sequência 3, 7, 11, 15, … Mantida essa regularidade, …” Aqui ninguém disse a regra. Quem descobre somos nós, comparando os vizinhos. A próxima seção mostra como.</P>
         <h4>Dita em palavras</h4>
         <P>“O primeiro termo é 3 e cada termo, a partir do segundo, é o anterior mais 4.” A regra veio pronta: somar 4.</P>
-        <P>Por que “a partir do segundo”? Pois o primeiro não tem ninguém antes dele. Ele precisa ser dado. O 2º já segue a regra: 3 + 4 = 7. O 1º não segue, ele é o ponto de partida.</P>
+        <P>Por que “a partir do segundo”? Porque o primeiro não tem ninguém antes dele. Ele precisa ser dado. O 2º já segue a regra: 3 + 4 = 7. O 1º não segue, ele é o ponto de partida.</P>
         <Ex r="EX.">
           <P>“Os dois primeiros termos são 2 e 5. Cada termo, a partir do **terceiro**, é a soma dos dois anteriores.”</P>
-          <Conta solta l={["a_3 = 2 + 5 = 7 // o 3º é o primeiro que segue a regra", "a_4 = 5 + 7 = 12", "a_5 = 7 + 12 = 19"]} />
+          <Conta solta l={["a_3 = 2 + 5 = 7 // o 3º é o primeiro que segue a regra", "a_4 = 5 + 7 = 12 // o 2º mais o 3º", "a_5 = 7 + 12 = 19 // o 3º mais o 4º"]} />
           <P>Trocou “segundo” por “terceiro”, e agora são dois termos dados. A palavra avisa quantos números a banca tem de entregar antes de a regra começar.</P>
         </Ex>
+        <h4>Escrita com o termo anterior</h4>
+        <P>{`A mesma frase pode vir em símbolos: #a_1 = 3# e #a_{n+1} = a_n + 4#. O #a_n# é um termo qualquer, e o #a_{n+1}# é o que vem logo depois dele. Eu leio assim: “o próximo é o atual mais 4”.`}</P>
+        <Conta solta l={["a_2 = a_1 + 4 = 3 + 4 = 7 // aqui o #n# vale 1", "a_3 = a_2 + 4 = 7 + 4 = 11 // aqui o #n# vale 2"]} />
+        <P>{`Repare onde o +1 está. Em #a_{n+1}#, ele fica no índice e fala de **posição**: a caixa seguinte. Em #a_n + 1#, ele fica fora e fala de **valor**: o termo mais 1. E #a_n = a_{n-1} + 4# é a mesma regra lida do outro lado: “o atual é o anterior mais 4”.`}</P>
         <h4>Escrita com n</h4>
         <P>“A sequência é dada por #a_n = 2n + 3#, com #n# natural a partir de 1.” Aqui eu troco o #n# pela posição que me interessa:</P>
-        <Conta solta l={["a_{@p{1}} = 2*@p{1} + 3 = 5", "a_{@p{2}} = 2*@p{2} + 3 = 7", "a_{@p{10}} = 2*@p{10} + 3 = 23 // fui direto ao 10º"]} />
+        <Conta solta l={["a_{@p{1}} = 2*@p{1} + 3 = 5 // o 1º termo", "a_{@p{2}} = 2*@p{2} + 3 = 7 // o 2º termo", "a_{@p{10}} = 2*@p{10} + 3 = 23 // fui direto ao 10º"]} />
         <P>Perceba que eu não passei pelo 9º para chegar ao 10º. Com a regra em palavras, um termo depende do anterior. Com a regra em #n#, cada termo depende só da própria posição.</P>
         <Fig>
           <PassoOuDireto />
@@ -312,6 +349,7 @@ export function P1() {
           />
           <P>O próximo ocupa a 7ª posição, que é ímpar, então ele é da fila 3, 5, 7: é o 9. Quem parasse no último número e continuasse a fila das pares escreveria 7.</P>
         </Ex>
+        <P>{`Esse mapa é para quando a banca **esconde** a regra. Se ela dita a regra em palavras, eu não procuro nada, eu aplico. “O dobro do anterior, menos 3” está na [[ida-volta]], “se for par” está na [[teste]], e “a soma de três vizinhos é sempre a mesma” está na [[soma-fixa]].`}</P>
       </Sec>
 
       <Sec id="dois">
@@ -361,7 +399,7 @@ export function P1() {
         <Fig>
           <TiraPedacos />
         </Fig>
-        <P>Por que isso funciona? Pois tirar grupos completos não mexe no que ficou sem grupo. E perceba que eu nem precisei montar a divisão inteira.</P>
+        <P>Por que isso funciona? Porque tirar grupos completos não mexe no que ficou sem grupo. E perceba que eu nem precisei montar a divisão inteira.</P>
       </Sec>
     </Parte>
   );

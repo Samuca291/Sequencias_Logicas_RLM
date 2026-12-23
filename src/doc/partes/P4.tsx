@@ -2,6 +2,7 @@ import { emblemas } from "../emblemas";
 import { SomaAlgarismos, TodasDiferencas } from "../figuras";
 import { Desvio, FaixasAlgarismos, FatoresEmPA, FatoresInteiros, LinhaColuna } from "../figurasNovas";
 import { Crivo, DuasOrdens, EmLinhas, LeOAnterior, NumeradorDenominador, PulosEmBloco, QuaseQuadrados, TesteEscondido, TrianguloNumeros, VoltaSoma, VoltasMaisResto } from "../figurasPadroes";
+import { RevezamFilas } from "../figurasRevisao";
 import { MexaPulos } from "../mexer";
 import { Arco, Caixa, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Ex, Fig, P, Parte, Passos, Sec, Tab, Trechos } from "../texto";
@@ -290,7 +291,7 @@ export function P4() {
         <Ex>
           <P>Qual é o próximo termo de 2, 4, 12, 48, 240, …?</P>
           <P>As diferenças são 2, 8, 36 e 192. Elas não formam PA, e também não formam PG, pois #8 ÷ 2 = 4# e #36 ÷ 8 = 4,5#. Quando a fila cresce depressa assim, eu largo as diferenças e escrevo as **divisões**:</P>
-          <Conta solta l={["4 ÷ 2 = 2", "12 ÷ 4 = 3", "48 ÷ 12 = 4", "240 ÷ 48 = 5"]} />
+          <Conta solta l={["4 ÷ 2 = 2 // do 1º para o 2º termo", "12 ÷ 4 = 3 // do 2º para o 3º", "48 ÷ 12 = 4 // do 3º para o 4º", "240 ÷ 48 = 5 // do 4º para o 5º"]} />
           <Fig>
             <FatoresInteiros />
           </Fig>
@@ -316,6 +317,13 @@ export function P4() {
           <P>Olhando só os pulos de cima: 3 para 6, 5 para 10, 9 para 18. Dobrou nos três. Do 17 sai um pulo de cima, então o próximo é #17*2 = 34#.</P>
         </Ex>
         <P>Antes de responder, eu confiro de quem é a vez. Se o último pulo dado foi “tira 1”, o próximo é “dobra”. Sem esse cuidado, eu poderia escrever 16.</P>
+        <h4>Para uma posição distante</h4>
+        <P>{`E o 20º termo dessa mesma fila? De pulo em pulo daria muito trabalho. Eu separo as posições ímpares das pares e procuro a regra de cada grupo, como na [[filas]]:`}</P>
+        <Fig>
+          <RevezamFilas />
+        </Fig>
+        <P>{`Em cima estão 3, 5, 9 e 17, que são 2, 4, 8 e 16 mais 1: é a PG disfarçada da [[pg-escondida]]. Embaixo, cada número é o dobro do que está em cima dele. O 20º é o 10º de baixo, então eu acho primeiro o 10º de cima:`}</P>
+        <Conta solta l={["2^{10} + 1 = 1025 // o 10º de cima, na posição 19", "1025*2 = 2050 // o 10º de baixo, na posição 20"]} />
       </Sec>
 
       <Sec id="pulos-bloco">
@@ -332,7 +340,7 @@ export function P4() {
           <Fig>
             <VoltasMaisResto />
           </Fig>
-          <P>Por que o pulo que sobrou vale 3, e não 9 nem 1? Pois depois de um bloco inteiro a contagem recomeça, e o primeiro pulo do bloco é o +3. Se o resto fosse 2, eu somaria os dois primeiros: #3 + 1 = 4#.</P>
+          <P>Por que o pulo que sobrou vale 3, e não 9 nem 1? Porque depois de um bloco inteiro a contagem recomeça, e o primeiro pulo do bloco é o +3. Se o resto fosse 2, eu somaria os dois primeiros: #3 + 1 = 4#.</P>
         </Ex>
         <MexaPulos />
         <h4>O mesmo termo, contado em linhas</h4>
@@ -369,9 +377,9 @@ export function P4() {
           </Fig>
           <P>As caixas brancas formam uma PA de razão 3, e as escuras, uma PA de razão −5. Agora vem a parte que decide a questão: em que lugar **da própria fila** cada um está?</P>
           <P>**30º termo.** O 30 é par, então está na fila escura. Os pares são 2, 4, 6, 8, …; dividindo por 2, viram 1º, 2º, 3º, 4º. O 30 é o 15º da fila escura.</P>
-          <Conta l={["30 ÷ 2 = @p{15}", "50 + @p{14}*(@r{-5}) = 50 - 70", "50 - 70 = -20"]} />
+          <Conta l={["30 ÷ 2 = @p{15} // o lugar dele dentro da fila escura", "50 + @p{14}*(@r{-5}) = 50 - 70 // sai do 50 e dá 14 pulos de −5", "50 - 70 = -20"]} />
           <P>**31º termo.** O 31 é ímpar, fila branca. Dividir 31 por 2 não dá inteiro. Eu somo 1 antes: o 1 vira 1º, o 3 vira 2º, o 5 vira 3º.</P>
-          <Conta l={["(31 + 1) ÷ 2 = @p{16}", "2 + @p{15}*@r{3} = 47"]} />
+          <Conta l={["(31 + 1) ÷ 2 = @p{16} // o lugar dele dentro da fila branca", "2 + @p{15}*@r{3} = 47 // sai do 2 e dá 15 pulos de 3"]} />
           <P>Para não decorar qual das duas soma 1, eu testo com o desenho. O 11 está na 7ª posição e é o 4º da fila branca: #(7 + 1) ÷ 2 = 4#. Bateu.</P>
         </Ex>
         <h4>Quando são três filas</h4>
@@ -409,7 +417,7 @@ export function P4() {
           <Fig>
             <VoltaSoma />
           </Fig>
-          <Conta l={["a_4 = 31 - 19 = 12", "a_3 = 19 - 12 = 7", "a_2 = 12 - 7 = 5", "a_1 = 7 - 5 = 2"]} />
+          <Conta l={["a_4 = 31 - 19 = 12 // o 6º menos o 5º", "a_3 = 19 - 12 = 7 // o 5º menos o 4º", "a_2 = 12 - 7 = 5 // o 4º menos o 3º", "a_1 = 7 - 5 = 2 // o 3º menos o 2º"]} />
           <P>Depois leio de cima para baixo para conferir: 2, 5, 7, 12, 19, 31. Cada um é a soma dos dois anteriores.</P>
         </Ex>
         <P>E se forem três? Em 1, 1, 2, 4, 7, 13, 24, cada termo, a partir do **quarto**, é a soma dos três anteriores. A pista está no 4: ele não é #1 + 2#, é #1 + 1 + 2#. Quando a soma de dois quase dá certo e falta um pouco, eu testo com três.</P>
@@ -529,7 +537,7 @@ export function P4() {
         <h4>Como achar o denominador comum</h4>
         <P>{`Em 2024 os denominadores eram 7, 28, 14, 28 e 7. Eu começo pelo maior e pergunto se os outros cabem nele: #28 ÷ 7 = 4# e #28 ÷ 14 = 2#. Cabem, então é o 28. Se não coubessem, eu testaria o dobro, 56, depois o triplo.`}</P>
         <P>Agora multiplico em cima e embaixo pelo mesmo número, para a fração não mudar de valor:</P>
-        <Conta solta l={["@f{4}{7} = @f{4*4}{7*4} = @f{16}{28}", "@f{15}{14} = @f{15*2}{14*2} = @f{30}{28}", "4 = @f{4*28}{28} = @f{112}{28} // número inteiro também entra na conta"]} />
+        <Conta solta l={["@f{4}{7} = @f{4*4}{7*4} = @f{16}{28} // o 7 cabe 4 vezes no 28", "@f{15}{14} = @f{15*2}{14*2} = @f{30}{28} // o 14 cabe 2 vezes no 28", "4 = @f{4*28}{28} = @f{112}{28} // número inteiro também entra na conta"]} />
         <P>Essa última linha resolve o “maior que 4”. Com tudo em 28 avos, comparar com 4 virou comparar o número de cima com 112.</P>
         <P>Se igualar os denominadores não mostrar nada, o segundo teste é ler as duas linhas em separado:</P>
         <Ex r="EX.">
@@ -611,7 +619,22 @@ export function P4() {
             />
           </Fig>
           <P>Lendo cada coluna de cima para baixo, aparecem os múltiplos de 3, de 4 e de 5. Dava para achar os três números da 45ª linha e somar. Porém a pergunta é só sobre a soma, e as somas também têm regra: 12, 24, 36. São os múltiplos de 12, e #45*12 = 540#.</P>
-          <P>Por que aqui eu não tirei 1 da posição? Pois a coluna começa no próprio 12. A 1ª linha é #1*12#, a 2ª é #2*12#, e a 45ª é #45*12#.</P>
+          <P>Por que aqui eu não tirei 1 da posição? Porque a coluna começa no próprio 12. A 1ª linha é #1*12#, a 2ª é #2*12#, e a 45ª é #45*12#.</P>
+        </Ex>
+        <h4>Linhas em que o pulo também muda</h4>
+        <Ex r="EX.">
+          <P>“A 1ª linha é 2, 3, 4. A 2ª é 5, 7, 9. A 3ª é 8, 11, 14. A 4ª é 11, 15, 19. Mantido o padrão, qual é o 3º número da 10ª linha?”</P>
+          <Fig>
+            <EmLinhas
+              r="Quatro linhas de três números. O pulo dentro da linha é 1 na primeira, 2 na segunda, 3 na terceira e 4 na quarta. A 10ª linha é 29, 39, 49"
+              cab={["+3", "+4", "+5"]}
+              nota="pulo da linha"
+              l={[{ t: "1ª linha", v: [2, 3, 4], n: "+1" }, { t: "2ª linha", v: [5, 7, 9], n: "+2" }, { t: "3ª linha", v: [8, 11, 14], n: "+3" }, { t: "4ª linha", v: [11, 15, 19], n: "+4" }, null, { t: "10ª linha", v: [29, 39, 49], n: "+10", alvo: [2] }]}
+            />
+          </Fig>
+          <P>Dentro de cada linha há uma PA curta, e o pulo dela é o número da linha. Então eu preciso de duas informações: quem abre a 10ª linha e de quanto é o pulo nela.</P>
+          <Conta solta l={["2 + 9*3 = 29 // quem abre a 10ª linha: a 1ª coluna soma 3", "29 + 2*10 = 49 // dois pulos de 10 até o 3º número"]} />
+          <P>{`Dá para conferir pela coluna: 4, 9, 14, 19 é uma PA de razão 5, e #4 + 9*5 = 49#. A VUNESP usou linhas assim em 2025, sem avisar que eram linhas, na [[q:unesp25-linhas]].`}</P>
         </Ex>
       </Sec>
     </Parte>

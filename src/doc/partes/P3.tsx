@@ -2,6 +2,7 @@ import { emblemas } from "../emblemas";
 import { Esteira, MaisUm, SomaOuProduto, TermoSeguinte } from "../figuras";
 import { SobeDesce } from "../figurasNovas";
 import { PotenciaPassa, SinalPelaPosicao } from "../figurasPadroes";
+import { LadoArea } from "../figurasRevisao";
 import { MexaProgressao } from "../mexer";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Grade, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Regra, Sec, Tab, Trechos } from "../texto";
@@ -336,7 +337,7 @@ export function P3() {
           <P>Conte os pontos de cada linha: 3, 6, 12, 24. Cada ponto se abre em dois na linha seguinte. Não entrou uma quantia fixa de pessoas; a linha inteira foi multiplicada por 2. O 2 é a razão.</P>
         </Ex>
         <P>No papel, eu acho a razão dividindo um termo pelo que veio **antes**:</P>
-        <Conta l={["q = a_2 ÷ a_1", "q = 6 ÷ 3", "q = @r{2}"]} />
+        <Conta l={["q = a_2 ÷ a_1 // quem chegou, dividido por quem estava antes", "q = 6 ÷ 3", "q = @r{2} // cada linha é o dobro da anterior"]} />
         <P>Se eu inverter e fizer 3 ÷ 6, dá 1/2. Isso diria que cada linha é a metade da anterior, ou seja, eu estaria lendo a fila de trás para a frente. Vale o mesmo cuidado da PA: quem chegou, dividido por quem estava antes.</P>
         <P>Dois casos que quase servem:</P>
         <Trechos
@@ -424,7 +425,7 @@ export function P3() {
         <P>Olhe a coluna da direita. O 5º termo levou quatro fatores 2. De novo a quantidade de pulos é a posição menos 1, e o primeiro termo chegou sem pular. Como o 2 aparece multiplicado por ele mesmo várias vezes, eu escrevo em potência, e a quantidade de pulos vira o **expoente**, o número pequeno de cima.</P>
         <Regra f="a_n = a_1*@r{q}^{@p{n - 1}}" />
         <P>Para o 8º termo são 7 pulos:</P>
-        <Conta l={["a_{@p{8}} = 3*@r{2}^{@p{7}}", "a_8 = 3*128 // a potência vem antes da multiplicação", "a_8 = 384"]} />
+        <Conta l={["a_{@p{8}} = 3*@r{2}^{@p{7}} // sai do 3 e dobra 7 vezes", "a_8 = 3*128 // a potência vem antes da multiplicação", "a_8 = 384 // o valor da 8ª caixa"]} />
         <P>Por que a potência vem antes? Olhe em quem o expoente está encostado:</P>
         <Dupla
           ruim={["(3*2)^7 = 279936", "O 3 foi repetido sete vezes junto com o 2."]}
@@ -458,7 +459,7 @@ export function P3() {
               ["depois de 2 horas", "É o tempo total. Passo para minutos, pois o pulo está em minutos: 120."],
             ]}
           />
-          <Conta l={["120 ÷ 20 = @p{6} pulos", "5*@r{2}^{@p{6}} = 5*64", "5*64 = 320"]} />
+          <Conta l={["120 ÷ 20 = @p{6} pulos // quantas vezes a quantidade dobrou", "5*@r{2}^{@p{6}} = 5*64 // seis dobras seguidas multiplicam por 64", "5*64 = 320 // bactérias depois das 2 horas"]} />
           <Fig>
             <Relogio />
           </Fig>
@@ -490,7 +491,7 @@ export function P3() {
             </Folha>
           </Fig>
           <P>Os três pulos juntos multiplicaram o 6 por 27. Então eu procuro o número que, usado três vezes na multiplicação, dá 27:</P>
-          <Conta l={["@r{q}*@r{q}*@r{q} = 27", "q^{@p{3}} = 27", "q = @r{3} // #3*3*3 = 27#"]} />
+          <Conta l={["@r{q}*@r{q}*@r{q} = 27 // os três pulos juntos", "q^{@p{3}} = 27", "q = @r{3} // #3*3*3 = 27#"]} />
           <P>E por que não dividi 27 por 3 pulos, como na PA? Na PA os pulos se somam, e 5 pulos iguais somando 25 são 5 cada um. Na PG eles se multiplicam. Se cada pulo valesse 9, os três dariam #9*9*9 = 729#, e não 27.</P>
           <Fig>
             <SomaOuProduto />
@@ -520,7 +521,7 @@ export function P3() {
               </Tx>
             </Folha>
           </Fig>
-          <Conta l={["2^{n - 1} = 2^9 // bases iguais, então os expoentes são iguais", "n - 1 = 9", "n = @p{10}"]} />
+          <Conta l={["2^{n - 1} = 2^9 // bases iguais, então os expoentes são iguais", "n - 1 = 9 // a quantidade de pulos", "n = @p{10} // a posição"]} />
           <P>De novo, 9 é a quantidade de pulos, e a posição é 10. É o mesmo caminho de volta da PA, com a divisão no lugar da subtração:</P>
           <Fig>
             <Esteira
@@ -559,7 +560,7 @@ export function P3() {
         </Ex>
         <Ex r="EX.">
           <P>“Os números #x#, #x + 6# e #x + 18# formam, nessa ordem, uma PG. Qual é a razão?”</P>
-          <Conta l={["(x + 6)^2 = x*(x + 18)", "x^2 + 12x + 36 = x^2 + 18x // os dois #x^2# se cancelam", "36 = 6x", "x = 6"]} />
+          <Conta l={["(x + 6)^2 = x*(x + 18) // o do meio ao quadrado é o produto dos vizinhos", "x^2 + 12x + 36 = x^2 + 18x // os dois #x^2# se cancelam", "36 = 6x", "x = 6 // é o 1º termo, e não a razão"]} />
           <P>Os termos são 6, 12 e 24. A pergunta era a razão: #12 ÷ 6 = 2#.</P>
           <P>{`O #(x + 6)^2# é #(x + 6)*(x + 6)#. Abrindo, aparecem #x*x#, depois #6x# duas vezes, e #6*6#. É do “duas vezes” que sai o #12x#.`}</P>
         </Ex>
@@ -580,7 +581,7 @@ export function P3() {
             </Folha>
           </Fig>
           <P>Três vazias mais duas pontas: 5 termos, 4 pulos.</P>
-          <Conta l={["162 ÷ 2 = 81", "q^{@p{4}} = 81", "q = @r{3} // #3*3*3*3 = 81#"]} />
+          <Conta l={["162 ÷ 2 = 81 // quanto os 4 pulos multiplicam juntos", "q^{@p{4}} = 81", "q = @r{3} // #3*3*3*3 = 81#"]} />
           <P>Entram 6, 18 e 54. São 4 pulos, quantidade par, então −3 também funcionaria. A palavra “positivos” eliminou.</P>
         </Ex>
       </Sec>
@@ -593,7 +594,7 @@ export function P3() {
         </Fig>
         <P>Quase tudo aparece nas duas linhas e se cancela na subtração. Sobram duas pontas: o 96, que só existe embaixo, e o 3, que só existe em cima. O 93 saiu de uma subtração, e não de quatro somas.</P>
         <Regra f="S_n = @f{a_1*(@r{q}^{@p{n}} - 1)}{@r{q} - 1}" />
-        <Conta l={["S_5 = @f{3*(2^5 - 1)}{2 - 1}", "S_5 = 3*31", "S_5 = 93"]} />
+        <Conta l={["S_5 = @f{3*(2^5 - 1)}{2 - 1} // cinco termos, expoente 5", "S_5 = 3*31", "S_5 = 93 // o mesmo total da soma direta"]} />
         <P>Calma com o expoente. No termo geral era #n - 1#, e na soma é #n#. Por quê? O 96 da figura é o termo que viria **depois** do último somado. Eu somei 5 termos, e o 96 é o 6º: #3*2^5#. A soma usa esse termo seguinte, por isso o expoente tem um a mais.</P>
         <Fig>
           <TermoSeguinte />
@@ -601,7 +602,7 @@ export function P3() {
         <Ex r="Com outras palavras">
           <Marcado>{`Uma campanha arrecadou {R$ 2 mil|#a_1 = 2#} no primeiro dia e, a cada dia, {o triplo|#q = 3#} do dia anterior. Quanto arrecadou {ao todo|quer soma} {nos 6 primeiros dias|#n = 6#}?`}</Marcado>
           <P>“Ao todo” pede soma, e na soma o expoente é o próprio 6:</P>
-          <Conta l={["S_6 = @f{2*(3^6 - 1)}{3 - 1}", "S_6 = @f{2*728}{2} // #3^6 = 729#", "S_6 = 728"]} />
+          <Conta l={["S_6 = @f{2*(3^6 - 1)}{3 - 1} // seis dias, expoente 6", "S_6 = @f{2*728}{2} // #3^6 = 729#", "S_6 = 728 // em milhares de reais"]} />
           <P>R$ 728 mil. Caso a pergunta fosse “no 6º dia”, seria um termo só: #2*3^5 = 486#, ou seja, R$ 486 mil.</P>
         </Ex>
         <P>Quando a PG desce, eu somo de trás para a frente. Em 48 + 24 + 12 + 6, a razão é 1/2, e a fórmula traz fração. Lendo ao contrário, 6 + 12 + 24 + 48, a razão é 2 e a soma é a mesma: #6*(2^4 - 1) = 90#.</P>
@@ -609,7 +610,7 @@ export function P3() {
       </Sec>
 
       <Sec id="pg-escondida">
-        <P>{`Nas provas do Escrevente, a PG quase nunca vem limpa. Ela aparece com um número somado em cada termo, dividida em colunas ou dentro dos saltos. Aqui estão as duas primeiras formas; a dos saltos está na [[dif-pg]].`}</P>
+        <P>{`Nas provas do Escrevente, a PG quase nunca vem limpa. Ela aparece com um número somado em cada termo, dividida em colunas, na medida de uma figura ou dentro dos saltos. As três primeiras formas estão aqui; a dos saltos está na [[dif-pg]].`}</P>
         <h4>Um número a mais em cada termo</h4>
         <Ex>
           <P>Qual é o 9º termo de 3, 5, 9, 17, 33, …?</P>
@@ -620,10 +621,24 @@ export function P3() {
           <P>{`A fila de baixo é PG, com #a_1 = 2# e #q = 2#. Faço a conta nela e só no fim devolvo o 1:`}</P>
           <Conta l={["2*2^8 = 512 // o 9º da PG, com 8 pulos", "512 + 1 = 513 // o 9º da fila dada"]} />
         </Ex>
-        <P>{`Como saber que número tirar? Eu olho as diferenças: 2, 4, 8, 16. Elas dizem a razão, que é 2. Depois comparo o primeiro termo com a potência mais próxima: 3 é #2 + 1#, 5 é #4 + 1#, 9 é #8 + 1#. O que sobra é igual em todos, e é ele que eu tiro.`}</P>
+        <P>{`Como saber que número tirar? As diferenças respondem: 2, 4, 8, 16. Elas dobram, então a PG escondida tem razão 2. E, quando a razão é 2, a primeira diferença é igual ao primeiro termo da PG, pois sair de 2 e dobrar é somar mais 2. A PG começa em 2 e a fila dada começa em 3. Sobra 1, e sobra 1 em todos: 5 é #4 + 1#, 9 é #8 + 1#.`}</P>
+        <h4>Quando a razão não é 2</h4>
+        <Ex>
+          <P>Qual é o 8º termo de 5, 13, 37, 109, …?</P>
+          <P>{`As diferenças são 8, 24 e 72. Triplicam, então a razão é 3. Só que agora a primeira diferença não é o primeiro termo. Triplicar é ficar com 3 vezes o número, e ele já valia 1 vez: entraram **2 vezes** o primeiro termo. Por isso eu divido a diferença por 2:`}</P>
+          <Conta solta l={["8 ÷ (3 - 1) = 4 // o 1º termo da PG escondida", "5 - 4 = 1 // o número somado em todos", "4*3^7 = 8748 // o 8º da PG, com 7 pulos", "8748 + 1 = 8749 // o 8º da fila dada"]} />
+          <P>{`Confiro no 2º termo antes de confiar no 8º: #4*3 + 1 = 13#. Está na fila.`}</P>
+        </Ex>
         <h4>PG de razão 10</h4>
         <P>{`Multiplicar por 10 acrescenta um zero. Então, em uma PG como 7, 70, 700, 7 000, a quantidade de zeros é a quantidade de pulos, e nem preciso de potência. O 6º termo tem 5 zeros: 700 000.`}</P>
         <P>{`A banca usou isso em 2014 com quatro filas misturadas: 10, 11, 12, 13, 100, 110, 120, 130, 1 000. A pista é a quantidade de **algarismos** subir a cada quatro termos. A questão está resolvida na [[tj-pg]].`}</P>
+        <h4>A razão é do lado, e a pergunta é da área</h4>
+        <P>{`Uma fila de quadrados tem lados 8, 4, 2 e 1. O lado cai pela metade, então é uma PG de razão 1/2. E a área? Eu conto os quadradinhos:`}</P>
+        <Fig>
+          <LadoArea />
+        </Fig>
+        <P>{`64, 16, 4, 1. Também é PG, só que de razão 1/4. A área é lado vezes lado, e cada um dos dois lados caiu pela metade. A metade entra duas vezes: #1/2*1/2 = 1/4#.`}</P>
+        <P>{`Vale para qualquer razão. Se o lado triplica, a área fica #3*3 = 9# vezes maior. Já o perímetro é uma soma de lados, então ele acompanha o lado: se o lado cai pela metade, o perímetro também cai pela metade. A VUNESP cobrou essa troca em 2012, na [[q:12-lado-area]].`}</P>
       </Sec>
 
       <Sec id="pg-infinita">
@@ -633,7 +648,7 @@ export function P3() {
         </Fig>
         <P>No quadrado da esquerda, cada corte pega metade do que sobrou. A soma 1/2 + 1/4 + 1/8 + … enche o quadrado, que vale 1. À direita, 12 + 6 + 3 + 1,5 + … vai encostando em 24.</P>
         <Regra f="S = @f{a_1}{1 - q}" l="só quando #q# está entre −1 e 1." />
-        <Conta l={["S = @f{12}{1 - 0,5}", "S = @f{12}{0,5}", "S = 24 // dividir por 0,5 é multiplicar por 2"]} />
+        <Conta l={["S = @f{12}{1 - 0,5} // começa em 12 e cai pela metade", "S = @f{12}{0,5}", "S = 24 // dividir por 0,5 é multiplicar por 2"]} />
         <P>Testando o limite: com #q = 1#, a soma 5 + 5 + 5 + … cresce sem parar, e com #q = 2# cresce mais ainda. Nos dois casos a fórmula não serve. É por isso que eu olho a razão antes de escrever a conta.</P>
         <P>Uma aplicação que aparece em livro: a dízima 0,777… é 0,7 + 0,07 + 0,007 + …, uma PG com #a_1 = 0,7# e #q = 0,1#. A soma é #0,7 ÷ 0,9 = 7/9#.</P>
         <h4>Produto dos termos</h4>
@@ -641,7 +656,7 @@ export function P3() {
         <Fig>
           <Pontas t={[1, 2, 4, 8]} soma="8" passo={26} />
         </Fig>
-        <P>{`Nenhuma das 25 questões de Escrevente da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
+        <P>{`Nenhuma das 27 questões de Escrevente da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
       </Sec>
 
       <Sec id="pg-pa">

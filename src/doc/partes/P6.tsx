@@ -1,6 +1,8 @@
 import { emblemas } from "../emblemas";
+import { caminhos } from "../escolher";
 import { DoFim, Limites, Quadro } from "../figuras";
 import { QuemPassa } from "../figurasPadroes";
+import { secao } from "../indice";
 import { Conta, Ex, Fig, Marcado, P, Parte, Passos, RespostasDaParte, Sec, Tab, Trechos, mat, rico } from "../texto";
 
 const pares: [string, string][] = [
@@ -9,11 +11,13 @@ const pares: [string, string][] = [
   ["Custa R$ 100 e aumenta ==R$ 20== por mês. Preço depois de 3 meses? // **R$ 160.** #100 + 3*20#", "Custa R$ 100 e aumenta ==20%== por mês. Preço depois de 3 meses? // **R$ 172,80.** #100*1,2^3#"],
   ["PG 2, 6, 18, … por dia. Quanto ==no 5º dia==? // **162.** São 4 pulos: #2*3^4#", "PG 2, 6, 18, … por dia. Quanto ==5 dias depois do primeiro==? // **486.** São 5 pulos: #2*3^5#"],
   ["PA 6, 10, 14, … Primeiro termo ==maior que 50==? // **54, na 13ª.** O 50 é termo e não serve", "PA 6, 10, 14, … Primeiro termo ==maior ou igual a 50==? // **50, na 12ª.** O 50 serve"],
+  ["PA 2, 9, 16, … ==Primeiro termo maior== que 100? // **107, na 16ª.** O 100 é termo e não serve", "PA 2, 9, 16, … ==Último termo menor== que 100? // **93, na 14ª.** Paro um pulo antes do 100"],
   ["Múltiplos de 5 ==maiores que 20 e menores que 60==? // **7.** De 25 a 55", "Múltiplos de 5 ==de 20 a 60, inclusive==? // **9.** O 20 e o 60 entram"],
   ["Placas a cada 10 m em ==uma rua de 100 m, com placa nas duas pontas==? // **11.** 10 vãos e mais uma", "Placas a cada 10 m em ==uma pista circular de 100 m==? // **10.** A última é vizinha da primeira"],
   ["Começa em 4 e cada termo é ==o triplo do== anterior. // 4, **12**, 36: PG", "Começa em 4 e cada termo é ==3 a mais que o== anterior. // 4, **7**, 10: PA"],
   ["Sai de 3; cada termo é o dobro do anterior, ==mais 1==. // 3, **7**, 15", "Sai de 3; cada termo é o dobro ==da soma do anterior com 1==. // 3, **8**, 18"],
   ["Pulos +2, +5, +2, +5, …, saindo de 1. Qual é o ==7º== termo? // **22.** 6 pulos, 3 blocos: #1 + 3*7#", "Pulos +2, +5, +2, +5, …, saindo de 1. Qual é o ==8º== termo? // **24.** 7 pulos: 3 blocos e mais um +2"],
+  ["O lado do quadrado dobra a cada figura. ==O lado== da 4ª é quantas vezes o da 1ª? // **8.** São 3 pulos: #2^3#", "O lado do quadrado dobra a cada figura. ==A área== da 4ª é quantas vezes a da 1ª? // **64.** O lado entra duas vezes: #8*8#"],
   ["Cinco figuras se repetem. ==Que figura== é a 40ª? // **A 5ª, a última.** Divido a posição: resto 0", "Uma peça sai da casa 1 e anda por 5 casas, 1 por figura. ==Onde está== na 41ª? // **Na casa 1.** Divido os 40 pulos: resto 0"],
 ];
 
@@ -48,12 +52,14 @@ const fContagem: Item[] = [
   ["Posição virando pulo", "pulos = chegada - saída", "Do 1º ao 20º: 19 pulos."],
   ["Pulo virando posição", "posição = pulos + 1", "Quando saio do 1º termo."],
   ["Quantos termos, da 99ª à 158ª", "158 - 99 + 1 = 60", "As duas pontas contam."],
+  ["Primeiro que passa", "quociente + 1 pulo", "Exata, e a marca serve: só o quociente."],
   ["Porcentagem", "+20% -> *1,20    -20% -> *0,80", "Multiplico pelo que fica."],
   ["Contar só uma cor", "total - outra cor", "Quando a outra é mais fácil de contar."],
   ["Somas prontas", "1 + 2 + … + n = @f{n*(n + 1)}{2}", "Os #n# primeiros ímpares somam #n*n#."],
 ];
 const fCiclo: Item[] = [
   ["Ciclo", "posição ÷ tamanho do bloco", "O resto diz o lugar no bloco. Resto 0 é o último."],
+  ["Soma fixa de #k# vizinhos", "ciclo de k", "O que falta no bloco sai por subtração."],
   ["Pulos em bloco", "a_1 + blocos*soma + sobra", "Reparto os #n - 1# pulos em blocos."],
   ["Peça que anda", "casas = (n - 1)*passo", "Divido pelo número de casas. Resto 0 é a casa de saída."],
   ["Duas filas", "par: n ÷ 2    ímpar: (n + 1) ÷ 2", "É o lugar dentro da própria fila."],
@@ -100,17 +106,18 @@ export function P6() {
             ["após 8 dias; 8 dias depois; daqui a 8 dias", "deu os pulos", "uso o 8 direto"],
             ["ao todo; no total; nos 8 primeiros; até o 8º", "quer tudo acumulado", "soma"],
             ["antes do 8º", "o 8º fica fora", "soma até o 7º"],
-            ["mais de 100; maior que 100", "o 100 fica fora", "se cair no 100, ando mais um"],
-            ["menos de 100; menor que 100", "o 100 fica fora", "se cair no 100, fico no anterior"],
+            ["o primeiro maior que 100; mais de 100", "o 100 fica fora", "se cair no 100, ando mais um"],
+            ["o maior termo menor que 100; ainda menos de 100", "o 100 fica fora", "se cair no 100, fico no anterior"],
+            ["em fila que desce: menor que 100", "o 100 fica fora, e passar é ficar abaixo", "se cair no 100, ando mais um"],
             ["pelo menos 100; no mínimo 100", "o 100 entra", "se cair no 100, parei"],
-            ["no máximo 100; não passa de 100", "o 100 entra, e nada acima dele", "o último que não ultrapassa"],
+            ["no máximo 100; não passa de 100", "o 100 entra, e nada acima dele", "em fila que sobe, o último que não ultrapassa"],
             ["a partir do terceiro", "os dois primeiros são dados", "a regra começa no 3º"],
             ["formam, nessa ordem, uma PA (ou PG)", "o segundo é o do meio", "termo do meio"],
             ["se repetem, sempre na mesma ordem", "é ciclo", "divido e olho o resto"],
             ["da 99ª à 158ª", "as duas pontas contam", "#158 - 99 + 1#"],
           ]}
         />
-        <P>{`Quatro dessas expressões falam de limite, e o que decide é se o próprio 100 entra. Eu desenho a bolinha: cheia quando ele entra, vazia quando não entra.`}</P>
+        <P>{`Várias dessas expressões falam de limite, e o que decide é se o próprio 100 entra. Eu desenho a bolinha: cheia quando ele entra, vazia quando não entra.`}</P>
         <Fig>
           <Limites />
         </Fig>
@@ -126,7 +133,7 @@ export function P6() {
             ]}
           />
           <P>Só agora a conta. Para somar eu preciso do último termo:</P>
-          <Conta l={["a_6 = 120 + 5*15 = 195", "S_6 = (120 + 195)*3 = 945 // 6 termos, 3 pares"]} />
+          <Conta l={["a_6 = 120 + 5*15 = 195 // os pedidos de junho", "S_6 = (120 + 195)*3 = 945 // 6 termos, 3 pares"]} />
           <P>Voltando ao enunciado: ele queria o total, e 945 é o total. Se eu parasse no 195, teria respondido “quantos em junho”.</P>
         </Ex>
         <Ex>
@@ -169,7 +176,7 @@ export function P6() {
           l={[
             ["razão", "Dentro de PA e PG é o tamanho do pulo. Em “a razão entre #x# e #y#”, fora de progressão, é a divisão #x ÷ y#."],
             ["diferença entre", "Sem outra indicação, é o maior menos o menor. Se vier “o 19º **menos** o 24º”, vale a ordem escrita, e o resultado pode ser negativo."],
-            ["em valor absoluto", "Sem o sinal. A diferença −1 conta como 1, então ela ganha de 3."],
+            ["em valor absoluto", "Sem o sinal. A diferença −1 conta como 1. Se a pergunta for pela **menor** diferença, −1 vence 3, pois 1 é menor que 3."],
             ["o menor termo maior que 1 000", "Leio de trás para a frente. Primeiro separo os maiores que 1 000, depois pego o menor deles: é o primeiro que passa."],
             ["o maior termo menor que 1 000", "O último antes de passar. Os dois são vizinhos na fila, se a sequência for crescente."],
             ["respectivamente, nessa ordem", "A primeira resposta é da primeira pergunta. A alternativa com os mesmos números trocados está errada."],
@@ -194,6 +201,22 @@ export function P6() {
         />
       </Sec>
 
+      <Sec id="escolher">
+        <P>{`Até aqui, o título da seção já dizia o assunto. Na prova ele não existe. Leia cada linha e diga em voz alta só o caminho: o que ele quer, o que acontece em cada pulo e que pedaço da frase contou isso a você. Não precisa fazer a conta.`}</P>
+        <ol className="caminhos">
+          {caminhos.map(([e, c], i) => (
+            <li key={i}>
+              <p>{rico(e)}</p>
+              <details className="so-tela">
+                <summary>Ver o caminho</summary>
+                <p>{rico(c)}</p>
+              </details>
+            </li>
+          ))}
+        </ol>
+        <P>{`Se você errou o caminho de alguma, o problema não está na conta. Volte ao quadro da [[palavras]] e procure qual das quatro respostas faltou no rascunho.`}</P>
+      </Sec>
+
       <Sec id="conferir">
         <P>Refazer a conta inteira gasta tempo, e a tendência é repetir o mesmo engano. Estas conferências vão por outro caminho, e cada uma pega um tipo de erro.</P>
         <Trechos
@@ -214,9 +237,19 @@ export function P6() {
         </Ex>
       </Sec>
 
-      <RespostasDaParte n={6} />
+      <RespostasDaParte n={6}>
+        <h4>Respostas da {secao("escolher").num}</h4>
+        <ol>
+          {caminhos.map(([, c], i) => (
+            <li key={i}>
+              <b>{i + 1}</b>
+              {rico(c)}
+            </li>
+          ))}
+        </ol>
+      </RespostasDaParte>
 
-      <Sec id="quase-iguais" nova>
+      <Sec id="quase-iguais">
         <P>Leia cada linha da esquerda para a direita. Os números são os mesmos, só o pedaço marcado mudou, e a resposta também. Para treinar, eu tampo as respostas com a mão, leio só o pedaço marcado e digo em voz alta que conta ele pede.</P>
         <div className="pares">
           {pares.map(([a, b], i) => (

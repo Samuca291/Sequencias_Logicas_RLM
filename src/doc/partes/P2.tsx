@@ -2,6 +2,7 @@ import { emblemas } from "../emblemas";
 import { Acumula, Esteira, NivelaImpar, TermoZero, TermosComuns, XisTermos } from "../figuras";
 import { AntesDoComeco, Encontro, MesesVirada, PassaDecide, SemMeio } from "../figurasNovas";
 import { Total500 } from "../figurasPadroes";
+import { AntesEDepois } from "../figurasRevisao";
 import { MexaProgressao, MexaSoma } from "../mexer";
 import { Arco, Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Passos, Regra, Sec, Tab, Trechos } from "../texto";
@@ -382,7 +383,7 @@ export function P2() {
           <P>De 3 para 7 somou 4. De 7 para 11, 4 de novo. É esse 4 repetido nos arcos que faz a fila ser uma PA, e ele é a razão.</P>
         </Ex>
         <P>No papel, eu acho a razão escolhendo um termo e tirando dele o que veio **antes**:</P>
-        <Conta l={["r = a_2 - a_1", "r = 7 - 3", "r = @r{4}"]} />
+        <Conta l={["r = a_2 - a_1 // quem chegou, menos quem estava antes", "r = 7 - 3", "r = @r{4} // cada senha é 4 a mais que a anterior"]} />
         <Dupla
           ruim={["3 - 7 = -4", "Comecei por quem estava antes. O sinal de menos diz que a fila desce, e ela está subindo."]}
           bom={["7 - 3 = 4", "Comecei por quem chegou. O termo da direita vem primeiro na conta."]}
@@ -390,7 +391,7 @@ export function P2() {
         <P>Agora um caso que quase serve: 3, 7, 11, 16. As diferenças são 4, 4 e 5. As duas primeiras concordam e a última não. Faltou o “sempre o mesmo número”, então não é PA. Uma diferença só que fuja já derruba a sequência inteira.</P>
         <h4>Quando os números são negativos</h4>
         <P>Na PA −9, −6, −3, 0, 3, a conta fica assim:</P>
-        <Conta l={["r = a_2 - a_1", "r = -6 - (-9) // tirar um número negativo é somar", "r = -6 + 9", "r = @r{3}"]} />
+        <Conta l={["r = a_2 - a_1", "r = -6 - (-9) // tirar um número negativo é somar", "r = -6 + 9", "r = @r{3} // positiva: a fila sobe"]} />
         <P>Calma com esses dois sinais juntos. Na reta dá para enxergar sem a regra: para sair do −9 e chegar ao −6, eu ando 3 casas para a direita. Andar para a direita é somar.</P>
         <Fig>
           <RetaNegativos />
@@ -426,7 +427,7 @@ export function P2() {
             <Chave x1={120} x2={440} y={122} c={cor.verm} t="do 1º ao 20º: 19 pulos" />
           </Folha>
         </Fig>
-        <Conta l={["a_{@p{20}} = 3 + @p{19}*@r{4}", "a_{20} = 3 + 76 // a multiplicação vem antes da soma", "a_{20} = 79"]} />
+        <Conta l={["a_{@p{20}} = 3 + @p{19}*@r{4} // sai do 3 e dá 19 pulos de 4", "a_{20} = 3 + 76 // a multiplicação vem antes da soma", "a_{20} = 79 // o valor da 20ª caixa"]} />
         <P>Por que multiplicar antes de somar? Compare:</P>
         <Dupla
           ruim={["(3 + 19)*4 = 88", "O 3 entrou na multiplicação e foi contado quatro vezes."]}
@@ -490,9 +491,9 @@ export function P2() {
             <OutroTermo />
           </Fig>
           <P>Para a frente, de 7 até 15:</P>
-          <Conta l={["15 - 7 = @p{8} pulos", "a_{15} = 30 + @p{8}*@r{4}", "a_{15} = 62"]} />
+          <Conta l={["15 - 7 = @p{8} pulos // chegada menos saída", "a_{15} = 30 + @p{8}*@r{4} // sai do 30, que é o 7º", "a_{15} = 62"]} />
           <P>Para trás, de 7 até 2:</P>
-          <Conta l={["2 - 7 = @p{-5} pulos // o sinal de menos avisa que estou voltando", "a_2 = 30 - @p{5}*@r{4}", "a_2 = 10"]} />
+          <Conta l={["2 - 7 = @p{-5} pulos // o sinal de menos avisa que estou voltando", "a_2 = 30 - @p{5}*@r{4} // cada pulo para trás tira 4", "a_2 = 10"]} />
         </Ex>
         <Regra f="a_n = a_k + (@p{n - k})*@r{r}" l="#a_k# é o termo que eu já conheço, e #k# é o lugar dele. Quando #k = 1#, voltamos à fórmula anterior." />
       </Sec>
@@ -532,7 +533,7 @@ export function P2() {
         </Fig>
         <Ex r="EX.">
           <P>E o número 100, pertence a essa PA?</P>
-          <Conta l={["100 - 5 = 95", "95 ÷ 3 = 31, e sobram 2"]} />
+          <Conta l={["100 - 5 = 95 // distância até o 100", "95 ÷ 3 = 31, e sobram 2 // 31 pulos inteiros não alcançam o 100"]} />
           <P>Não existe pedaço de pulo. Com 31 pulos eu estou em 98; com 32, em 101. O 100 fica no vão entre os dois, e por isso não é termo da PA.</P>
           <Fig>
             <CemNaoPertence />
@@ -563,7 +564,7 @@ export function P2() {
           <P>Primeiro eu procuro quem abre e quem fecha a fila. A divisão mostra os dois:</P>
           <Conta solta l={["100 ÷ 7 = 14, resto 2 // #14*7 = 98# ficou antes do 100", "15*7 = 105 // o primeiro que entra", "300 ÷ 7 = 42, resto 6 // ainda cabe o 42", "42*7 = 294 // o último que entra"]} />
           <P>Agora é a conta de posição da seção anterior:</P>
-          <Conta l={["294 - 105 = 189", "189 ÷ 7 = 27 pulos", "27 + 1 = 28 múltiplos"]} />
+          <Conta l={["294 - 105 = 189 // distância do primeiro ao último", "189 ÷ 7 = 27 pulos // quantas vezes andei 7", "27 + 1 = 28 múltiplos"]} />
           <P>O +1 é o próprio 105, que já estava na fila antes do primeiro pulo.</P>
         </Ex>
         <P>Nesse exemplo os limites, 100 e 300, não são múltiplos de 7, então não importa se eles entram. Caso fossem, a palavra do enunciado decidiria. Veja com 105 e 294:</P>
@@ -584,7 +585,7 @@ export function P2() {
           <P>Negativo quer dizer **menor que zero**. Então eu conto quantos pulos de 3 cabem em 50 antes de atravessar o zero:</P>
           <Conta l={["50 ÷ 3 = 16, resto 2"]} />
           <P>Com 16 pulos eu paro no 2, que ainda é positivo. O próximo pulo atravessa. São 17 pulos, 18ª posição:</P>
-          <Conta l={["a_{@p{18}} = 50 - 17*3", "a_{18} = 50 - 51", "a_{18} = -1"]} />
+          <Conta l={["a_{@p{18}} = 50 - 17*3 // sai do 50 e desce 17 vezes", "a_{18} = 50 - 51", "a_{18} = -1 // o primeiro abaixo de zero"]} />
           <Fig>
             <PassaZero />
           </Fig>
@@ -605,13 +606,26 @@ export function P2() {
         <Fig>
           <PassaDecide />
         </Fig>
-        <Tab
-          cab={["A divisão", "maior que, menor que, negativo", "pelo menos, no máximo, não positivo"]}
-          lin={[
-            ["sobrou resto", "quociente + 1 pulo", "quociente + 1 pulo"],
-            ["deu exata", "quociente + 1 pulo", "**só o quociente**"],
+        <h4>O último antes de passar</h4>
+        <P>A banca também pergunta pelo outro lado da marca: “qual é o maior termo **menor** que 100?”, “qual é o **último** mês em que ainda…?”. Na mesma PA 2, 9, 16, …, eu escrevo os vizinhos do 100:</P>
+        <Fig>
+          <AntesEDepois />
+        </Fig>
+        <Trechos
+          l={[
+            ["maior termo menor que 100", "O 100 não é menor que ele mesmo. Fico um pulo antes: 93, na 14ª posição."],
+            ["maior termo que não passa de 100", "O 100 não passa dele mesmo. Ele serve: 15ª posição."],
           ]}
         />
+        <P>São duas decisões, e eu tomo uma de cada vez. Ele quer o primeiro que passa ou o último que ainda não passou? E, se a conta parar em cima da marca, a marca serve?</P>
+        <Tab
+          cab={["A pergunta", "Sobrou resto", "Exata, e a marca não serve", "Exata, e a marca serve"]}
+          lin={[
+            ["o **primeiro** que passa", "quociente + 1", "quociente + 1", "o quociente"],
+            ["o **último** antes de passar", "o quociente", "quociente − 1", "o quociente"],
+          ]}
+        />
+        <P>A marca serve com “pelo menos”, “no mínimo”, “no máximo”, “até” e “não passa de”. Ela não serve com “maior que”, “menor que”, “mais de”, “abaixo de” e “negativo”. Em fila que desce a tabela é a mesma, só que ali passar é ficar abaixo.</P>
         <P>{`Cuidado com uma coisa: essa tabela dá **pulos**. Para virar posição, ainda somo 1. São dois “mais 1” com motivos diferentes, e às vezes eu preciso dos dois. No 50, 47, 44, … foi assim: a divisão deu 16, precisei de 17 pulos para atravessar, e 17 pulos param na 18ª posição.`}</P>
       </Sec>
 
@@ -629,7 +643,7 @@ export function P2() {
         <Ex r="EX.">
           <P>“Os números #x + 1#, #3x# e #4x + 2# formam, nessa ordem, uma PA. Qual é a razão?”</P>
           <P>“Nessa ordem” diz que #3x# é o do meio. Então o dobro dele é a soma dos vizinhos:</P>
-          <Conta l={["2*3x = (x + 1) + (4x + 2)", "6x = 5x + 3 // juntei os x e juntei os números", "x = 3"]} />
+          <Conta l={["2*3x = (x + 1) + (4x + 2) // o dobro do meio é a soma dos vizinhos", "6x = 5x + 3 // juntei os x e juntei os números", "x = 3 // é o #x#, e ainda não a razão"]} />
           <Fig>
             <XisTermos />
           </Fig>
@@ -668,7 +682,7 @@ export function P2() {
             </Folha>
           </Fig>
           <P>Eu desenho as caixas antes da conta. São 4 vazias mais as 2 pontas: 6 termos. Entre 6 termos cabem 5 pulos.</P>
-          <Conta l={["35 - 10 = 25", "r = 25 ÷ 5 = @r{5}"]} />
+          <Conta l={["35 - 10 = 25 // quanto a fila anda ao todo", "r = 25 ÷ 5 = @r{5} // repartido em 5 pulos iguais"]} />
           <P>A fila completa ficará dessa forma: 10, 15, 20, 25, 30, 35. O número que a banca deu, 4, era o de caixas vazias. Os pulos são sempre um a mais que ele.</P>
         </Ex>
         <P>Na prova isso aparece com postes, árvores e placas. A dúvida que resta é se as pontas contam.</P>
@@ -703,9 +717,9 @@ export function P2() {
         <Ex>
           <P>Qual é a soma dos 20 primeiros termos de 4, 7, 10, …?</P>
           <P>A fórmula pede o último termo, #a_n#, e ele não foi dado. Então a primeira conta não é a soma. É o 20º termo:</P>
-          <Conta l={["a_{@p{20}} = 4 + 19*@r{3}", "a_{20} = 4 + 57 = 61"]} />
+          <Conta l={["a_{@p{20}} = 4 + 19*@r{3} // 19 pulos até o último que eu somo", "a_{20} = 4 + 57 = 61"]} />
           <P>Agora sim, a soma:</P>
-          <Conta l={["S_{20} = @f{(4 + 61)*20}{2}", "S_{20} = 65*10 // para facilitar, dividi o 20 por 2 antes de multiplicar", "S_{20} = 650"]} />
+          <Conta l={["S_{20} = @f{(4 + 61)*20}{2} // cada par vale 65", "S_{20} = 65*10 // para facilitar, dividi o 20 por 2 antes de multiplicar: são 10 pares", "S_{20} = 650 // os 20 termos juntos"]} />
         </Ex>
         <P>E quando a quantidade é ímpar, quem fica sem par? Em 4, 7, 10, 13, 16, os pares são 4 com 16 e 7 com 13, e o 10 sobra no centro. Cada par vale 20, ou seja, dois 10. No fim, é como se fossem cinco 10:</P>
         <Fig>
@@ -739,8 +753,8 @@ export function P2() {
           <Fig>
             <PedacoDaSoma />
           </Fig>
-          <P>Eu somo os 15 primeiros e retiro os que não foram pedidos. Por que retiro #S_5#, e não #S_6#? Pois o 6º tem de ficar. Se eu tirasse os seis primeiros, ele iria embora junto.</P>
-          <Conta l={["a_{15} = 4 + 14*3 = 46", "S_{15} = (4 + 46)*15 ÷ 2 = 375", "S_5 = 50 // já calculado na seção anterior", "375 - 50 = 325"]} />
+          <P>Eu somo os 15 primeiros e retiro os que não foram pedidos. Por que retiro #S_5#, e não #S_6#? Porque o 6º tem de ficar. Se eu tirasse os seis primeiros, ele iria embora junto.</P>
+          <Conta l={["a_{15} = 4 + 14*3 = 46 // o último que entra na soma", "S_{15} = (4 + 46)*15 ÷ 2 = 375 // os 15 primeiros juntos", "S_5 = 50 // os 5 primeiros, já calculados na seção anterior", "375 - 50 = 325 // ficam os do 6º ao 15º"]} />
           <P>{`Outro caminho: tratar o 6º como se fosse o primeiro. #a_6 = 19#, #a_{15} = 46#, e são 10 termos, pois #15 - 6 + 1 = 10#. A soma é #(19 + 46)*5 = 325#.`}</P>
         </Ex>
       </Sec>
@@ -750,7 +764,7 @@ export function P2() {
         <Ex>
           <P>“Rafael guardou R$ 10 na primeira semana e, a cada semana, R$ 5 a mais que na anterior. Em quantas semanas juntou R$ 325?” (A) 8 (B) 9 (C) 10 (D) 11 (E) 12</P>
           <P>Começo pela alternativa do meio. Se der menos que 325, subo; se der mais, desço.</P>
-          <Conta l={["a_{10} = 10 + 9*5 = 55", "S_{10} = (10 + 55)*5 = 325"]} />
+          <Conta l={["a_{10} = 10 + 9*5 = 55 // o depósito da 10ª semana", "S_{10} = (10 + 55)*5 = 325 // tudo o que juntou até ela"]} />
           <P>Bateu de primeira: 10 semanas. Se eu tivesse testado 9, daria #(10 + 50)*9 ÷ 2 = 270#. Faltariam 55, que é justamente o depósito da 10ª semana.</P>
           <P>Sem alternativas, a equação é #(10 + 5n + 5)*n ÷ 2 = 325#, que arruma em #n^2 + 3n = 130#. Escrevendo como #n*(n + 3) = 130#, eu procuro dois números com distância 3 e produto 130: 10 e 13.</P>
         </Ex>
@@ -803,8 +817,8 @@ export function P2() {
           <Fig>
             <Encontro />
           </Fig>
-          <P>{`A terceira linha é uma PA de razão −10. Por que 10? Pois em um dia X sobe 4 e Y desce 6, e a distância encolhe pelos dois lados. Agora é uma fila só:`}</P>
-          <Conta l={["90 ÷ 10 = 9 pulos", "9 + 1 = 10º dia"]} />
+          <P>{`A terceira linha é uma PA de razão −10. Por que 10? Porque em um dia X sobe 4 e Y desce 6, e a distância encolhe pelos dois lados. Agora é uma fila só:`}</P>
+          <Conta l={["90 ÷ 10 = 9 pulos // a distância encolhe 10 por dia", "9 + 1 = 10º dia // o 1º dia não pulou"]} />
           <P>{`E se as duas subissem? Com X subindo 4 e Y subindo 1, a distância encolheria só 3 por dia. Sentidos contrários somam, mesmo sentido subtrai.`}</P>
         </Ex>
         <h4>Quando a diferença é a menor?</h4>

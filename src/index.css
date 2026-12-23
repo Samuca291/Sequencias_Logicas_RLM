@@ -46,7 +46,8 @@ body {
 /* Caderno                                                             */
 /* ------------------------------------------------------------------ */
 
-.doc { max-width: calc(var(--margem) + 41rem); }
+/* “1A2E3I4O5U6A7E…” não tem espaço: sem isto ela empurra a página para o lado no celular */
+.doc { max-width: calc(var(--margem) + 41rem); overflow-wrap: break-word; }
 .doc p { margin: 0 0 0.72rem; text-wrap: pretty; }
 .doc strong { font-weight: 600; }
 .doc a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
@@ -110,14 +111,28 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 /* pergunta curta no fim da seção */
 .vez { position: relative; margin: 1.25rem 0 0.4rem; padding: 0.8rem 1.1rem 0.85rem; border: 2px solid var(--color-tinta); }
 .vez p { margin: 0; }
-.vez summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.vez summary:hover { color: var(--color-azul); }
+:is(.vez, .caminhos) summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:is(.vez, .caminhos) summary:hover { color: var(--color-azul); }
 .vez details { margin-bottom: -0.35rem; }
 .vez details[open] { margin-bottom: 0; }
 .respostas h4 { margin: 0 0 0.4rem; font: 700 1.1rem/1.25 var(--font-titulo); }
 .respostas ol { margin: 0; padding: 0; list-style: none; }
 .respostas li { position: relative; padding: 0.3rem 0 0.3rem 3rem; border-bottom: 1px solid var(--color-grade); font-size: 0.93rem; line-height: 1.42; }
 .respostas li > b { position: absolute; left: 0; font: 700 0.93rem/1.42 var(--font-titulo); color: var(--color-azul); }
+
+.respostas ol + h4 { margin-top: 1.3rem; }
+
+/* as quatro perguntas no fim da seção */
+.fecho { position: relative; margin: 1.4rem 0 0.5rem; padding-top: 0.65rem; border-top: 2px solid var(--color-tinta); }
+.fecho dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1.6rem; margin: 0; }
+.fecho dt { font: 700 0.95rem/1.25 var(--font-titulo); }
+.fecho dd { margin: 0.12rem 0 0; font-size: 0.93rem; line-height: 1.42; text-wrap: pretty; }
+
+/* enunciados para escolher só o caminho */
+.caminhos { margin: 0.4rem 0 1rem; padding: 0; list-style: none; counter-reset: passo; }
+.caminhos li { position: relative; padding: 0.55rem 0 0.5rem 2.4rem; counter-increment: passo; border-bottom: 1px solid var(--color-grade); line-height: 1.48; }
+.caminhos li::before { content: counter(passo); position: absolute; left: 0; top: 0.5rem; font: 700 1.05rem/1.45 var(--font-titulo); color: var(--color-azul); }
+.doc .caminhos p { margin: 0; }
 
 /* enunciado com anotação embaixo */
 .doc .marcado { margin: 0.3rem 0 1rem; padding: 0.85rem 1.1rem 0.75rem; background: var(--color-claro); line-height: 1.75; }
@@ -157,7 +172,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 .pares p + p { margin-top: 0.3rem; }
 
 /* folha de fórmulas */
-.fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.9rem; margin: 0.6rem 0 0; }
+.fichas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem 1.9rem; margin: 0.6rem 0 0; }
 .ficha h4 { margin: 0 0 0.3rem; padding: 0.4rem 0.7rem 0.45rem; background: var(--color-marca); font: 700 1.08rem/1.25 var(--font-titulo); }
 .ficha dl { margin: 0; }
 .ficha dl > div { padding: 0.36rem 0.7rem 0.4rem; border-bottom: 1px solid var(--color-grade); }
@@ -188,9 +203,19 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 .gab li > b:first-child { position: absolute; left: 0; font: 700 1rem/1.5 var(--font-titulo); }
 .gab li > b:first-child i { font-style: normal; color: var(--color-azul); margin-right: 0.5rem; }
 
+.gab .linha { display: block; }
+.gab .linha + .linha { margin-top: 0.2rem; }
+.gab .menor { font-size: 0.93rem; line-height: 1.42; color: var(--color-cinza); }
+.gab .menor strong { color: var(--color-tinta); }
+
 .rolagem { overflow-x: auto; }
+@media screen and (max-width: 58rem) {
+  .fichas { grid-template-columns: minmax(0, 1fr); }
+  .ficha .mat { white-space: normal; }
+}
 @media screen and (max-width: 40rem) {
   html { font-size: 100%; }
+  .mat-media { white-space: normal; }
   .rolagem {
     background:
       linear-gradient(to right, #fff 35%, transparent) 0 0 / 2.4rem 100% local,
@@ -212,16 +237,15 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .dupla { grid-template-columns: 1fr; gap: 0.8rem; }
   .abertura .emblema { display: none; }
   .doc table { min-width: 31rem; }
-  .pares > div, .fichas { grid-template-columns: 1fr; }
+  .pares > div, .fecho dl { grid-template-columns: minmax(0, 1fr); }
   .pares > div { gap: 0.6rem; }
-  .fichas > * { min-width: 0; }
-  .ficha .mat { white-space: normal; }
 }
 
 @media (min-width: 75rem) {
   :root { --margem: 8rem; }
   .rot { position: absolute; top: 0.18rem; left: calc(-1 * var(--margem)); width: calc(var(--margem) - 1.1rem); margin: 0; }
   .questao .rot { top: 0.8rem; }
+  .mudou .rot, .fecho .rot, .questao .mudou .rot { top: 0.6rem; }
   .so-enunciado .rot { top: 0.12rem; }
   .sec h3 .num { position: absolute; left: calc(-1 * var(--margem)); margin: 0; }
 }
@@ -360,9 +384,15 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .vez details { display: none; }
   .resposta { break-before: avoid; }
   .vez { break-before: avoid; margin-top: 1rem; }
+  /* o quadro já amarra o fim da explicação; o “Sua vez” pode abrir a página seguinte */
+  .fecho + .vez { break-before: auto; }
+  .fecho { break-before: avoid; }
   .vez, .marcado, .dupla, .mudou p, .respostas li { break-inside: avoid; }
   .vez .rot { top: 0.8rem; left: calc(-1 * var(--margem) - 2px); }
-  .mudou .rot { top: 0.6rem; }
+  .fecho { break-inside: avoid; margin-top: 1.1rem; }
+  .fecho dd { font-size: 0.9rem; line-height: 1.36; }
+  .caminhos li, .gab .linha { break-inside: avoid; }
+  .caminhos li { padding-block: 0.36rem 0.4rem; }
   .respostas { margin: 1.8rem 0 0; }
   .respostas ol { columns: 2; column-gap: 9mm; }
   .respostas li { padding-left: 2.4rem; font-size: 0.88rem; }
@@ -370,6 +400,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 
   .rot { position: absolute; top: 0.12rem; left: calc(-1 * var(--margem)); width: calc(var(--margem) - 5mm); margin: 0; }
   .questao .rot { top: 0.8rem; }
+  .mudou .rot, .fecho .rot, .questao .mudou .rot { top: 0.6rem; }
   .so-enunciado .rot { top: 0.1rem; }
   .sec h3 .num { position: absolute; left: calc(-1 * var(--margem)); margin: 0; }
 }

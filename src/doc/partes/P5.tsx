@@ -3,6 +3,7 @@ import { BlocosMaisResto, CicloQuadros, SobrepoeQuadros, VoltaAlfabeto } from ".
 import { Alfabeto, CasasDecimais, CemDiasAtras, ContornoConta, IniciaisMeses, PalavrasEmEscada, PecasAndando, TotalMenos, Triangulos, UltimoAlgarismo } from "../figurasFigurais";
 import { BlocoCresce, GiraOuEspelha, VaiVolta } from "../figurasNovas";
 import { EmLinhas } from "../figurasPadroes";
+import { LetraNumero, SomaFixa } from "../figurasRevisao";
 import { MexaPecas } from "../mexer";
 import { Caixa, Chave, Fila, Folha, Forma, Pos, Seta, Tx, cor, type NomeForma } from "../svg";
 import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
@@ -344,6 +345,29 @@ export function P5() {
         <P>E “da 11ª à 30ª figura”, quantas são? A conta 30 − 11 dá 19, porém a 11ª também conta. São #30 - 11 + 1 = 20#. É o mesmo +1 dos múltiplos de 7: pulos de um lado, termos do outro.</P>
       </Sec>
 
+      <Sec id="soma-fixa">
+        <P>Às vezes a banca não mostra a sequência. Ela dá dois ou três números, deixa os outros lugares vazios e conta uma regra sobre os vizinhos: a soma de três seguidos é sempre a mesma. Parece faltar informação. Não falta, porque essa regra obriga a fila a se repetir.</P>
+        <Ex>
+          <P>Em uma fila de números, a soma de três vizinhos é sempre 20. O 1º é 8 e o 5º é 5. Qual é o 3º? E o 100º?</P>
+          <P>Eu comparo dois trios que se encostam, o que começa na 1ª posição e o que começa na 2ª:</P>
+          <Fig>
+            <SomaFixa />
+          </Fig>
+          <P>O 2º e o 3º números estão nos dois trios. De um trio para o outro, só saiu o 1º e só entrou o 4º. O total continuou 20, então quem entrou vale o mesmo que quem saiu: o 4º é 8.</P>
+          <P>Isso se repete a cada passo. Cada número é igual ao de três casas antes, e a fila inteira é um **ciclo de 3**. Agora o 5º serve para alguma coisa:</P>
+          <Conta solta l={["5 ÷ 3 = 1, resto @r{2} // o 5º é igual ao 2º, então o 2º é 5", "20 - 8 - 5 = 7 // o 3º é o que falta para 20", "100 ÷ 3 = 33, resto @r{1} // o 100º é igual ao 1º: 8"]} />
+        </Ex>
+        <h4>A quantidade de vizinhos é o tamanho do bloco</h4>
+        <Trechos
+          l={[
+            ["três vizinhos somam 20", "Ciclo de 3. Com dois lugares do bloco conhecidos, a soma entrega o terceiro."],
+            ["quatro vizinhos somam 26", "Ciclo de 4. O 5º é igual ao 1º, o 6º é igual ao 2º, e assim por diante."],
+            ["o produto de três vizinhos é 60", "Também é ciclo de 3. Para completar o bloco eu divido, no lugar de subtrair."],
+          ]}
+        />
+        <P>{`Um cuidado: dois números dados podem cair no **mesmo** lugar do bloco. O 1º e o 4º, por exemplo, são iguais, e valem por uma informação só. Nesse caso dá para responder sobre a 7ª ou a 10ª posição, e não sobre a 2ª. E pode sobrar informação: na [[q:15-soma-fixa]], um dos dois números dados não entra na conta.`}</P>
+      </Sec>
+
       <Sec id="blocos-crescem">
         <P>No ciclo, todos os blocos têm o mesmo tamanho. Se cada bloco é maior que o anterior, dividir não funciona. Eu somo os tamanhos até chegar perto da posição.</P>
         <Ex>
@@ -366,7 +390,7 @@ export function P5() {
         </Fig>
         <Ex>
           <P>A seta aponta para cima na 1ª figura e gira 90° no sentido horário a cada figura. Para onde aponta na 23ª?</P>
-          <Conta l={["360 ÷ 90 = 4 figuras no bloco", "23 ÷ 4 = 5, resto @r{3}"]} />
+          <Conta l={["360 ÷ 90 = 4 figuras no bloco // giros até fechar a volta", "23 ÷ 4 = 5, resto @r{3} // 5 voltas completas e mais 3 figuras"]} />
           <P>Resto 3: é igual à 3ª figura, que aponta para baixo.</P>
         </Ex>
         <Trechos
@@ -434,6 +458,17 @@ export function P5() {
           <P>A 20ª é :cirv:, um círculo vazio.</P>
         </Ex>
         <P>Se eu quiser um bloco único, ele tem 6 figuras: é o primeiro número que está ao mesmo tempo na lista do 3 (3, 6, 9) e na do 2 (2, 4, 6). Esse número é o MMC. Conferindo: #20 ÷ 6 = 3#, resto 2, e a 2ª figura é mesmo :cirv:.</P>
+        <h4>Quando as duas mudanças se revezam</h4>
+        <Ex>
+          <P>Em A, 1, B, 2, C, 1, A, 2, B, 1, C, 2, …, qual é o 50º termo? E o 51º?</P>
+          <P>Agora cada casa traz uma coisa só, ora letra, ora número. As letras ocupam as posições ímpares e voltam de 3 em 3. Os números ocupam as pares e voltam de 2 em 2:</P>
+          <Fig>
+            <LetraNumero t={["A", 1, "B", 2, "C", 1, "A", 2, "B", 1, "C", 2]} a="letras: ciclo de 3" b="números: ciclo de 2" r="A, 1, B, 2, C, 1, A, 2, B, 1, C, 2. As letras estão nas posições ímpares e os números nas pares" />
+          </Fig>
+          <Conta solta l={["50 ÷ 2 = 25 // par: o 50º termo é o 25º número", "25 ÷ 2 = 12, resto @r{1} // o 1º do ciclo 1, 2: é o 1", "(51 + 1) ÷ 2 = 26 // ímpar: o 51º termo é a 26ª letra", "26 ÷ 3 = 8, resto @r{2} // a 2ª do ciclo A, B, C: é o B"]} />
+          <P>São duas divisões para cada termo, e elas fazem trabalhos diferentes. A primeira acha o lugar dentro da fila das letras ou dos números. A segunda acha o lugar dentro do ciclo dessa fila.</P>
+        </Ex>
+        <P>{`O bloco único também existe. Letra e número juntos voltam ao começo depois de 6 letras e 6 números, que são 12 termos: #50 ÷ 12# deixa resto 2, e o 2º termo é 1. Bateu. A [[q:tjm23-letras]] pede quatro termos seguidos de uma fila desse tipo.`}</P>
       </Sec>
 
       <Sec id="sobrepor">
@@ -466,11 +501,11 @@ export function P5() {
           <Fig>
             <Palitos />
           </Fig>
-          <P>4, 7, 10, 13: PA de razão 3. Por que 3, se um quadrado tem 4 lados? Pois o quadrado novo aproveita o palito do vizinho. Os vermelhos são os que entraram.</P>
+          <P>4, 7, 10, 13: PA de razão 3. Por que 3, se um quadrado tem 4 lados? Porque o quadrado novo aproveita o palito do vizinho. Os vermelhos são os que entraram.</P>
           <P>“Quantos palitos são necessários para 30 quadrados?” A posição é 30 e falta o termo:</P>
           <Conta l={["4 + 29*3 = 4 + 87 = 91"]} />
           <P>“Com 100 palitos, quantos quadrados dá para formar?” Agora falta a posição:</P>
-          <Conta l={["100 - 4 = 96", "96 ÷ 3 = 32 pulos", "32 + 1 = 33 quadrados"]} />
+          <Conta l={["100 - 4 = 96 // palitos que sobram depois do 1º quadrado", "96 ÷ 3 = 32 pulos // cada quadrado novo gasta 3", "32 + 1 = 33 quadrados // com o primeiro"]} />
         </Ex>
         <Ex r="EX.">
           <P>Uma moldura de peças escuras em volta de um quadrado branco:</P>
@@ -535,6 +570,19 @@ export function P5() {
           <VoltaAlfabeto />
         </Fig>
         <P>Para trás é o contrário. Cinco letras antes do C: #3 - 5 = -2#. Não existe letra −2, então somo 26: #-2 + 26 = 24#, que é o X.</P>
+        <h4>Quando as letras vêm em grupos</h4>
+        <Ex r="EX.">
+          <P>Qual é o próximo grupo de AZ, BY, CX, DW, …? E o 10º?</P>
+          <Fig>
+            <Folha h={120} r="Grupos AZ, BY, CX e DW. A primeira letra anda uma casa para a frente e a segunda, uma casa para trás">
+              <Fila t={["AZ", "BY", "CX", "DW", "?"]} s={["+1 e -1", "+1 e -1", "+1 e -1", "+1 e -1"]} w={48} g={44} alvo={[4]} sfs={12} />
+            </Folha>
+          </Fig>
+          <P>Cada lugar do grupo é uma fila. A primeira letra anda para a frente: A, B, C, D. A segunda anda para trás: Z, Y, X, W. O próximo grupo é EV.</P>
+          <Conta solta l={["1 + 9*1 = 10 // a primeira letra do 10º grupo: J", "26 - 9*1 = 17 // a segunda letra do 10º grupo: Q"]} />
+          <P>O 10º é JQ. Para conferir, eu somo os números das duas letras, que dão sempre 27: #1 + 26 = 27#, #4 + 23 = 27#, #10 + 17 = 27#.</P>
+        </Ex>
+        <h4>Palavra repetida e letra misturada com número</h4>
         <Ex r="EX.">
           <P>“A palavra TRIBUNAL foi escrita várias vezes, sem espaço: TRIBUNALTRIBUNALTRI… Qual é a 100ª letra?”</P>
           <P>É um ciclo de 8 letras. #100 ÷ 8 = 12#, resto 4. A 4ª letra de TRIBUNAL é o B.</P>
@@ -620,7 +668,7 @@ export function P5() {
           <Conta l={["50 ÷ 4 = 12, resto @r{2}"]} />
           <P>Resto 2, segundo do bloco: o algarismo é 9.</P>
         </Ex>
-        <P>Por que o último algarismo se repete? Pois para achar o próximo eu só preciso multiplicar o último por 3. O 27 termina em 7, e #7*3 = 21# termina em 1. O resto do número não mexe na unidade. Quando o 3 reaparece, tudo o que vem depois dele reaparece também.</P>
+        <P>Por que o último algarismo se repete? Porque para achar o próximo eu só preciso multiplicar o último por 3. O 27 termina em 7, e #7*3 = 21# termina em 1. O resto do número não mexe na unidade. Quando o 3 reaparece, tudo o que vem depois dele reaparece também.</P>
         <h4>Casa decimal de uma dízima</h4>
         <Ex r="EX.">
           <P>Qual é a 100ª casa decimal de 1/7 = 0,142857142857…?</P>

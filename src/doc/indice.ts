@@ -9,6 +9,7 @@ export const partes: ParteInfo[] = [
     t: "Sequência, termo e posição",
     r: "O que o edital pede e as três palavras que aparecem em toda questão.",
     s: [
+      { id: "como-usar", t: "Como usar este caderno" },
       { id: "edital", t: "O que o edital pede" },
       { id: "caiu", t: "O que caiu de verdade" },
       { id: "termo", t: "Termo é o valor, posição é o lugar" },
@@ -94,6 +95,7 @@ export const partes: ParteInfo[] = [
       { id: "vai-volta", t: "Ciclo que vai e volta" },
       { id: "comeco", t: "Quando o começo não se repete" },
       { id: "contar", t: "Contar quantos aparecem" },
+      { id: "soma-fixa", t: "Vizinhos que somam sempre o mesmo" },
       { id: "blocos-crescem", t: "Quando o bloco cresce" },
       { id: "giro", t: "Figuras que giram e figuras espelhadas" },
       { id: "andam", t: "Peças que andam pelo contorno" },
@@ -115,6 +117,7 @@ export const partes: ParteInfo[] = [
     s: [
       { id: "palavras", t: "A palavra e a conta que ela pede" },
       { id: "traduzir", t: "Palavras que escondem a pergunta" },
+      { id: "escolher", t: "Só o caminho, sem a conta" },
       { id: "conferir", t: "Como eu confiro antes de marcar" },
       { id: "quase-iguais", t: "Enunciados quase iguais" },
       { id: "formulas", t: "Folha de fórmulas" },
@@ -124,13 +127,13 @@ export const partes: ParteInfo[] = [
     n: 7,
     id: "tjsp",
     t: "Questões do TJSP no papel",
-    r: "Vinte e cinco questões de Escrevente, de 2014 a 2025, e sete da mesma banca para outros cargos.",
+    r: "Vinte e sete questões de Escrevente, de 2012 a 2025, e nove da mesma banca em outras provas.",
     s: [
       { id: "tj-pa", t: "PA escondida" },
       { id: "tj-pg", t: "PG escondida" },
       { id: "tj-quadrados", t: "Quadrados e regra própria" },
       { id: "tj-ciclos", t: "Ciclos" },
-      { id: "tj-outros", t: "Mesma banca, outros cargos" },
+      { id: "tj-outros", t: "Mesma banca, outras provas" },
     ],
   },
   {
@@ -142,6 +145,7 @@ export const partes: ParteInfo[] = [
       { id: "tr-pa", t: "PA" },
       { id: "tr-pg", t: "PG" },
       { id: "tr-outras", t: "Outras sequências e ciclos" },
+      { id: "tr-misto", t: "Misturadas, sem aviso" },
       { id: "tr-gabarito", t: "Gabarito com a conta" },
     ],
   },

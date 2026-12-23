@@ -19,6 +19,18 @@ function useLargura() {
   }, []);
   return estreita ? 340 : 560;
 }
+/** Com razão 1/2 o termo vira fração. Vai o valor exato, e não uma casa decimal arredondada depois do igual. */
+function fracao(a: number, pulos: number) {
+  let cima = a;
+  let baixo = 2 ** pulos;
+  while (cima % 2 === 0 && baixo > 1) {
+    cima /= 2;
+    baixo /= 2;
+  }
+  return baixo === 1 ? String(cima) : `${cima}/${baixo}`;
+}
+const casas = (k: number) => (k === 1 ? "1 casa" : `${k} casas`);
+const sobra = (k: number) => (k === 0 ? "não sobra nenhuma" : k === 1 ? "sobra 1" : `sobram ${k}`);
 const sinal = (n: number) => (n < 0 ? `(${br(n)})` : br(n));
 
 function Controle({ t, v, min, max, passo = 1, aoMudar, mostra }: { t: string; v: number; min: number; max: number; passo?: number; aoMudar: (n: number) => void; mostra?: string }) {
@@ -41,9 +53,10 @@ export function MexaProgressao({ tipo }: { tipo: "pa" | "pg" }) {
   const [n, setN] = useState(5);
   const W = useLargura();
   const termo = (k: number) => (pg ? a * r ** (k - 1) : a + (k - 1) * r);
+  const valor = (k: number) => (r === 0.5 ? fracao(a, k - 1) : br(termo(k)));
   const curta = n <= (W < 560 ? 4 : 6);
   const pos: (number | null)[] = curta ? Array.from({ length: n }, (_, i) => i + 1) : W < 560 ? [1, 2, null, n] : [1, 2, 3, null, n - 1, n];
-  const t = pos.map((p) => (p == null ? "…" : br(termo(p))));
+  const t = pos.map((p) => (p == null ? "…" : valor(p)));
   const maior = Math.max(...t.map((x) => x.length));
   const pulo = pg ? `*${r === 0.5 ? "1/2" : sinal(r)}` : r >= 0 ? `+${r}` : br(r);
   const s = pos.slice(1).map((p, i) => (p == null || pos[i] == null ? null : pulo));
@@ -52,7 +65,7 @@ export function MexaProgressao({ tipo }: { tipo: "pa" | "pg" }) {
   const tot = pos.length * w + (pos.length - 1) * g;
   const x = (W - tot) / 2;
   const pulos = n - 1;
-  const conta = pg ? `a_{@p{${n}}} = ${a}*@r{${r === 0.5 ? "(1/2)" : sinal(r)}}^{@p{${pulos}}} = ${br(termo(n))}` : `a_{@p{${n}}} = ${a} + @p{${pulos}}*@r{${sinal(r)}} = ${br(termo(n))}`;
+  const conta = pg ? `a_{@p{${n}}} = ${a}*@r{${r === 0.5 ? "(1/2)" : sinal(r)}}^{@p{${pulos}}} = ${valor(n)}` : `a_{@p{${n}}} = ${a} + @p{${pulos}}*@r{${sinal(r)}} = ${br(termo(n))}`;
   return (
     <div className="mexa so-tela">
       <span className="rot">Mexa nos números</span>
@@ -220,10 +233,10 @@ export function MexaPecas() {
             [e, c].map((q, i) => (
               <g key={q.nome}>
                 <Tx x={226} y={38 + i * 70} a="start" s={15} f>
-                  {`${q.nome}: ${pulos} * ${q.passo} = ${q.casas} casas`}
+                  {`${q.nome}: ${pulos} * ${q.passo} = ${casas(q.casas)}`}
                 </Tx>
                 <Tx x={226} y={60 + i * 70} a="start" s={13.5} c={cor.verm} f>
-                  {q.resto ? `sobram ${q.resto} na divisão por 8, saindo da casa ${q.sai}` : `voltas completas: está na casa ${q.sai}, de onde saiu`}
+                  {q.casas === 0 ? `ainda não andou: está na casa ${q.sai}` : q.resto ? `${sobra(q.resto)} na divisão por 8, saindo da casa ${q.sai}` : `voltas completas: está na casa ${q.sai}, de onde saiu`}
                 </Tx>
               </g>
             ))}
@@ -231,7 +244,7 @@ export function MexaPecas() {
       </div>
       <div className="mexa-leitura" aria-live="polite">
         <p className="grande">{e.casa === c.casa ? `Na ${n}ª figura as duas estão na casa ${e.casa}.` : `${n}ª figura: escura na casa ${e.casa}, clara na casa ${c.casa}.`}</p>
-        <p>{larga ? `Da 1ª à ${n}ª figura são ${pulos} ${pulos === 1 ? "pulo" : "pulos"}.` : `São ${pulos} pulos. A escura anda ${e.casas} casas e sobram ${e.resto}. A clara anda ${c.casas} e sobram ${c.resto}.`}</p>
+        <p>{pulos === 0 ? "Na 1ª figura nenhuma peça andou ainda." : `Da 1ª à ${n}ª figura ${pulos === 1 ? "é 1 pulo" : `são ${pulos} pulos`}.${larga ? "" : ` A escura anda ${casas(e.casas)}, e ${sobra(e.resto)}. A clara anda ${casas(c.casas)}, e ${sobra(c.resto)}.`}`}</p>
       </div>
     </div>
   );

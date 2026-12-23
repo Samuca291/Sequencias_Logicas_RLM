@@ -43,15 +43,16 @@ export function Corte() {
 export function Ferramentas() {
   const l: [string, number][] = [
     ["separar em filas ou em linhas", 8],
-    ["ciclo e resto da divisão", 8],
+    ["ciclo e resto da divisão", 9],
     ["contar por partes", 5],
     ["diferença entre vizinhos", 1],
     ["duas PAs lado a lado", 1],
     ["mesmo denominador", 1],
     ["regra com teste", 1],
+    ["do lado para a área", 1],
   ];
   return (
-    <Folha h={204} lisa r="O primeiro passo de cada uma das 25 questões: 8 pediam separar em filas, 8 ciclo e resto, 5 contar por partes, e 1 cada para diferença, duas PAs, mesmo denominador e regra com teste">
+    <Folha h={l.length * 29 + 1} lisa r="O primeiro passo de cada uma das 27 questões: 8 pediam separar em filas, 9 ciclo e resto, 5 contar por partes, e 1 cada para diferença, duas PAs, mesmo denominador, regra com teste e passar do lado para a área">
       {l.map(([t, n], i) => {
         const y = 4 + i * 29;
         return (

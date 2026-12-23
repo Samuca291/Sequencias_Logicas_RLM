@@ -1,5 +1,5 @@
 import { emblemas } from "../emblemas";
-import { QCadeias, QCruz, QDezenas, QDoisDoze, QFatores, QMalha, QMarcas, QMenosTres, QOnzeMil, QPaComPg, QParaTras, QPaus, QPorDez, QSaltosVinte, QTransparencias, QVinte } from "../questoesNovas";
+import { QCadeias, QCruz, QDezenas, QDoisDoze, QFatores, QLadoArea, QLetraNumero, QMalha, QMarcas, QMenosTres, QOnzeMil, QPaComPg, QParaTras, QPaus, QPorDez, QPuloDaLinha, QSaltosVinte, QSomaFixa, QTransparencias, QVinte } from "../questoesNovas";
 import { Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Fig, Mudou, P, Parte, Questao, Resposta, Sec, Trechos } from "../texto";
 import { DoisNiveis } from "./P4";
@@ -480,8 +480,8 @@ export function P7() {
   return (
     <Parte n={7} emblema={emblemas[6]}>
       <Sec id="tj-pa">
-        <P>{`Em nenhuma destas a banca escreveu “progressão aritmética”. Em todas, a conta que resolve é a da Parte 2. Tente cada uma antes de ler a resolução. Se travar, a linha “Por onde eu entro” diz o que olhar primeiro, sem entregar a conta.`}</P>
-        <p className="fonte">As contas de todas as questões foram refeitas por um segundo caminho, e os resultados batem com as alternativas indicadas. Os enunciados de 2014, 2015, 2017 e de 2021 a 2025 foram conferidos nos cadernos da VUNESP. Os de 2018 e os de outros cargos vieram de sites que reproduzem as provas. As figuras foram redesenhadas a partir dos originais. A ordem das alternativas muda conforme a versão do caderno.</p>
+        <P>{`Em nenhuma destas a banca escreveu “progressão aritmética”. Em todas, a conta que resolve é a da Parte 2. Tente cada uma antes de ler a resolução. Se travar, a linha “Por onde eu entro” diz o que olhar primeiro, sem entregar a conta. No fim de cada uma, “Como eu confiro” mostra um segundo caminho para a mesma resposta.`}</P>
+        <p className="fonte">As contas de todas as questões foram refeitas por um segundo caminho, e os resultados batem com as alternativas indicadas. Os enunciados de 2014, 2015, 2017 e de 2021 a 2025 foram conferidos nos cadernos da VUNESP, e as respostas de 2024 e 2025, também nos gabaritos oficiais. A 70 de 2015, as de 2012 e 2018 e as de outras provas vieram de sites que reproduzem os cadernos. As figuras foram redesenhadas a partir dos originais. A ordem das alternativas muda conforme a versão do caderno.</p>
 
         <Questao
           q="25-zero"
@@ -541,7 +541,7 @@ export function P7() {
             <VinteOito />
           </Fig>
           <P>Apareceu a PA: os numeradores sobem de 7 em 7. O 4 também precisa virar 28 avos: #4*28 = 112#, ou seja, 112/28. Agora a pergunta é qual o primeiro numerador **maior que 112**.</P>
-          <Conta l={["112 - 16 = 96", "96 ÷ 7 = 13, resto 5"]} />
+          <Conta l={["112 - 16 = 96 // distância do 4/7 até o 4, em 28 avos", "96 ÷ 7 = 13, resto 5 // 13 pulos inteiros ainda não chegam"]} />
           <P>Com 13 pulos paro em 107, antes do 112. Com 14 pulos, em 114, que já passou. São 14 pulos: 15ª posição.</P>
           <P>A alternativa C é o 14, a quantidade de pulos. Voltando ao enunciado, ele pediu a posição.</P>
           <Resposta>Alternativa B.</Resposta>
@@ -588,7 +588,7 @@ export function P7() {
           <P>O bloco cinza dá a volta nas letras: começa à direita, passa por cima da última letra até a primeira, vai para a esquerda e passa por baixo da primeira até a última. Quando a volta acaba, entra uma letra nova.</P>
           <P>Quantas figuras tem cada volta? Com A são 4. Com AB, 6. Com ABC, 8. É uma PA de razão 2, e a pergunta “em que posição está” pede a **soma** das voltas anteriores.</P>
           <P>A figura pedida tem 9 letras. Antes dela passaram as voltas de 1 a 8 letras, que são 8 voltas:</P>
-          <Conta l={["a_8 = 4 + 7*2 = 18 // figuras na volta de 8 letras", "S_8 = (4 + 18)*8 ÷ 2 = 88"]} />
+          <Conta l={["a_8 = 4 + 7*2 = 18 // figuras na volta de 8 letras", "S_8 = (4 + 18)*8 ÷ 2 = 88 // figuras nas 8 voltas juntas"]} />
           <P>Falta o lugar dentro da volta de 9 letras. Eu numero o caminho do bloco:</P>
           <Fig>
             <CaminhoCinza />
@@ -611,7 +611,7 @@ export function P7() {
             <VinteCincoQuatro />
           </Fig>
           <P>Em que linha está o 180? A primeira coluna é 20, 40, 60, …, os múltiplos de 20: #180 ÷ 20 = 9#, 9ª linha. A segunda coluna é múltipla de 5 e a terceira, de 4:</P>
-          <Conta solta l={["K = 9*5 = 45 // 9ª linha", "L = 9*4 = 36", "M = 13*5 = 65 // #260 ÷ 20 = 13#, 13ª linha", "N = 13*4 = 52"]} />
+          <Conta solta l={["K = 9*5 = 45 // 9ª linha", "L = 9*4 = 36 // a mesma linha, 3ª coluna", "M = 13*5 = 65 // #260 ÷ 20 = 13#, 13ª linha", "N = 13*4 = 52 // a mesma linha, 3ª coluna"]} />
           <P>Somando: #45 + 36 + 65 + 52 = 198#. Aqui não precisei tirar 1 da linha, pois a coluna começa no próprio 20, e múltiplo já conta a partir do primeiro.</P>
           <Resposta>Alternativa D.</Resposta>
           <Mudou l={[["“Qual é o 50º termo?”", "#50 ÷ 3 = 16#, resto 2: 17ª linha, 2ª coluna. #17*5 = 85#."]]} />
@@ -644,7 +644,7 @@ export function P7() {
       </Sec>
 
       <Sec id="tj-pg">
-        <P>{`Nas duas primeiras, a PG não está nos termos. Está nos saltos entre eles. Na terceira, ela está nas colunas.`}</P>
+        <P>{`Nas duas primeiras, a PG não está nos termos. Está nos saltos entre eles. Na terceira, ela está nas colunas. Na quarta, está no lado de um quadrado, e a pergunta é sobre a área.`}</P>
         <Questao
           q="17-dobram"
           g={1}
@@ -683,6 +683,7 @@ export function P7() {
         </Questao>
 
         <QPorDez />
+        <QLadoArea />
       </Sec>
 
       <Sec id="tj-quadrados">
@@ -795,7 +796,7 @@ export function P7() {
             <Quinze />
           </Fig>
           <P>O bloco tem 3 letras M. Agora, quantas letras há da 99ª até a 158ª? As duas pontas contam:</P>
-          <Conta l={["158 - 99 + 1 = 60", "60 ÷ 15 = 4 // resto 0, quatro blocos exatos", "4*3 = 12"]} />
+          <Conta l={["158 - 99 + 1 = 60 // letras no trecho, com as duas pontas", "60 ÷ 15 = 4 // resto 0, quatro blocos exatos", "4*3 = 12 // três letras M em cada bloco"]} />
           <P>A 99ª não abre um bloco. Isso atrapalha? Não, pois 60 letras seguidas dão exatamente quatro voltas no ciclo, e cada volta passa pelas 3 letras M, não importa de onde eu saia.</P>
           <Resposta>Alternativa E.</Resposta>
           <Mudou l={[["“Quantas letras M há nas 100 primeiras?”", "#100 ÷ 15 = 6#, resto 10. São #6*3 = 18# nos blocos, e as 10 primeiras letras do bloco, J K L N J K M N J L, têm mais uma. Total 19."]]} />
@@ -847,11 +848,12 @@ export function P7() {
         <QPaus />
         <QVinte />
         <QTransparencias />
+        <QSomaFixa />
         <QCruz />
       </Sec>
 
       <Sec id="tj-outros">
-        <P>{`Estas sete são da VUNESP, porém não são de Escrevente. Três são do próprio TJSP, duas para Oficial de Justiça e uma para Estatístico. As outras são de prefeituras e do Ministério Público. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
+        <P>{`Estas nove são da VUNESP, porém não são da prova de Escrevente do TJSP. Três são do próprio tribunal, duas para Oficial de Justiça e uma para Estatístico. As outras são de prefeituras, do Ministério Público, da UNESP e do TJM-SP, o Tribunal de Justiça Militar. Eu as deixei aqui porque são um degrau mais difíceis e usam só o que já vimos.`}</P>
         <QOnzeMil />
         <QSaltosVinte />
         <QDoisDoze />
@@ -859,6 +861,8 @@ export function P7() {
         <QParaTras />
         <QPaComPg />
         <QFatores />
+        <QLetraNumero />
+        <QPuloDaLinha />
       </Sec>
     </Parte>
   );

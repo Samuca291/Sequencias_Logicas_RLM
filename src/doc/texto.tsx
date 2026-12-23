@@ -1,6 +1,8 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, useState, type ReactNode } from "react";
 import { partes, secao } from "./indice";
 import { caiu } from "./caiu";
+import { conferencias, variacoes } from "./conferencias";
+import { fecho } from "./fecho";
 import { numeroDa, type ChaveQ } from "./questoes";
 import { vez } from "./vez";
 import { FormaTexto, type NomeForma } from "./svg";
@@ -77,7 +79,9 @@ export function mat(s: string): ReactNode[] {
     }
     const letras = LETRAS.exec(s.slice(i));
     if (letras) {
-      add(letras[0].length === 1 ? <i>{letras[0]}</i> : letras[0]);
+      /* letra sozinha é variável, menos o “e” que liga duas partes da conta: “31, e sobram 2” */
+      const liga = letras[0] === "e" && s[i - 1] === " " && s[i + 1] === " ";
+      add(letras[0].length === 1 && !liga ? <i>{letras[0]}</i> : letras[0]);
       i += letras[0].length;
       continue;
     }
@@ -112,7 +116,7 @@ export function rico(s: string): ReactNode[] {
     if (p.startsWith("#") && p.endsWith("#") && p.length > 2) {
       const m = p.slice(1, -1);
       return (
-        <span key={i} className={m.length > 34 ? "mat mat-longa" : "mat"}>
+        <span key={i} className={m.length > 34 ? "mat mat-longa" : m.length > 18 ? "mat mat-media" : "mat"}>
           {mat(m)}
         </span>
       );
@@ -303,6 +307,7 @@ export function Questao({
   id,
   g,
   pista,
+  pistaSoTela,
   conta,
 }: {
   /** Chave da questão em questoes.ts. O número sai dela. */
@@ -321,6 +326,8 @@ export function Questao({
   g?: number;
   /** O que olhar primeiro, sem entregar a resposta. */
   pista?: string;
+  /** No treino a pista não sai no papel, para não entregar o caminho embaixo do enunciado. */
+  pistaSoTela?: boolean;
   /** Resolução curta, só na tela. No papel ela está no gabarito. */
   conta?: string;
 }) {
@@ -329,6 +336,13 @@ export function Questao({
   const [aberta, setAberta] = useState(false);
   const responde = g != null;
   const acertou = marcou === g;
+  const visivel = comPista || aberta;
+  /* a conferência entra antes do “Se a banca mudar”, que é sempre o último bloco da resolução */
+  const blocos = Children.toArray(children);
+  const corte = blocos.findIndex((c) => isValidElement(c) && c.type === Mudou);
+  const antes = corte < 0 ? blocos : blocos.slice(0, corte);
+  const depois = corte < 0 ? [] : blocos.slice(corte);
+  const extra = q && variacoes[q];
   const marcar = (i: number) => {
     setMarcou(i);
     if (i === g) setAberta(true);
@@ -358,7 +372,7 @@ export function Questao({
       {responde && (
         <div className="retorno so-tela">
           <p role="status" className="veredito">
-            {marcou == null ? "" : acertou ? `(${LETRA[marcou]}) está certa. Confira se o seu caminho foi o mesmo.` : `Não é a (${LETRA[marcou]}). Dá para tentar outra antes de ver a conta.`}
+            {marcou == null ? "" : acertou ? `(${LETRA[marcou]}) está certa. Confira se o seu caminho foi o mesmo.` : `Não é a (${LETRA[marcou]}). ${aberta ? "Compare com a resolução logo abaixo." : "Dá para tentar outra antes de ver a conta."}`}
           </p>
           {!aberta && (
             <div className="acoes">
@@ -374,8 +388,8 @@ export function Questao({
           )}
         </div>
       )}
-      {pista && (
-        <p className={comPista || aberta ? "pista" : "pista so-papel"}>
+      {pista && (!pistaSoTela || visivel) && (
+        <p className={`pista${pistaSoTela ? " so-tela" : visivel ? "" : " so-papel"}`}>
           <strong>Por onde eu entro.</strong> {rico(pista)}
         </p>
       )}
@@ -384,7 +398,14 @@ export function Questao({
           <strong>({LETRA[g ?? 0]})</strong> {rico(conta)}
         </p>
       )}
-      {children && <div className={responde && !aberta ? "resolucao so-papel" : "resolucao"}>{children}</div>}
+      {children && (
+        <div className={responde && !aberta ? "resolucao so-papel" : "resolucao"}>
+          {antes}
+          {q && <Confere t={conferencias[q]} />}
+          {depois}
+          {extra && <Mudou l={extra} />}
+        </div>
+      )}
     </article>
   );
 }
@@ -394,6 +415,16 @@ export function Resposta({ children }: { children: string }) {
     <p className="resposta">
       <mark>{rico(children)}</mark>
     </p>
+  );
+}
+
+/** Um segundo caminho para a resposta, que pega o erro mais comum da questão. */
+function Confere({ t }: { t: string }) {
+  return (
+    <div className="mudou confere">
+      <span className="rot">Como eu confiro</span>
+      <p>{rico(t)}</p>
+    </div>
   );
 }
 
@@ -407,6 +438,7 @@ export function Sec({ id, nova, children }: { id: string; nova?: boolean; childr
       </h3>
       {caiu[id] && <Caiu l={caiu[id]} />}
       {children}
+      {fecho[id] && <Fecho id={id} />}
       {vez[id] && <Vez id={id} />}
     </section>
   );
@@ -435,6 +467,25 @@ function Caiu({ l }: { l: [string, ChaveQ[]][] }) {
   );
 }
 
+const PERGUNTAS = ["Para que serve", "O que me traz até aqui", "Por que funciona", "Se mudar, e como eu confiro"];
+
+/** As quatro perguntas que o leitor precisa responder sozinho antes de seguir. */
+function Fecho({ id }: { id: string }) {
+  return (
+    <aside className="fecho" aria-label="O que fica desta seção">
+      <span className="rot">Antes de seguir</span>
+      <dl>
+        {fecho[id].map((t, i) => (
+          <div key={i}>
+            <dt>{PERGUNTAS[i]}</dt>
+            <dd>{rico(t)}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  );
+}
+
 /** Pergunta curta no fim da seção. Na tela a resposta abre; no papel ela vai para o fim da parte. */
 function Vez({ id }: { id: string }) {
   const [q, r] = vez[id];
@@ -450,7 +501,7 @@ function Vez({ id }: { id: string }) {
   );
 }
 
-export function RespostasDaParte({ n }: { n: number }) {
+export function RespostasDaParte({ n, children }: { n: number; /** Respostas de outros exercícios da mesma parte. */ children?: ReactNode }) {
   const l = partes[n - 1].s.filter((s) => vez[s.id]);
   if (!l.length) return null;
   return (
@@ -464,6 +515,7 @@ export function RespostasDaParte({ n }: { n: number }) {
           </li>
         ))}
       </ol>
+      {children}
     </section>
   );
 }

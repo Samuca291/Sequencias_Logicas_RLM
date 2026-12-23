@@ -62,6 +62,7 @@ export const vez: Record<string, [string, string]> = {
   "vai-volta": ["Em 1, 2, 3, 2, 1, 2, 3, 2, 1, …, qual é o 50º termo?", "O bloco é 1, 2, 3, 2, com 4 termos: o 1 e o 3 são as pontas. #50 ÷ 4 = 12#, resto 2: o 50º é 2."],
   comeco: ["Na sequência P, Q, R, 1, 2, 3, 4, 1, 2, 3, 4, …, qual é o 45º elemento?", "Tiro os 3 do começo: 42. #42 ÷ 4 = 10#, resto 2. É o 2."],
   contar: ["Em A, B, A, C, D repetido, quantos A existem nos 48 primeiros?", "#48 ÷ 5 = 9#, resto 3. São #9*2 = 18# nos blocos, e o resto A, B, A traz mais 2. Total 20."],
+  "soma-fixa": ["Em uma fila, a soma de quatro números vizinhos é sempre 30. O 1º é 5, o 2º é 9 e o 7º é 4. Quanto vale o 8º?", "Ciclo de 4. #7 ÷ 4# deixa resto 3, então o 3º é igual ao 7º: 4. O 4º é #30 - 5 - 9 - 4 = 12#, e o 8º é igual a ele: 12."],
   "blocos-crescem": ["Em A, B, B, C, C, C, D, D, D, D, …, qual é a 30ª letra?", "#1 + 2 + 3 + 4 + 5 + 6 + 7 = 28#. Depois da 28ª começa o bloco da 8ª letra, então a 30ª é H."],
   giro: ["Uma figura gira 60° por vez, no sentido horário. A 40ª é igual a qual das primeiras?", "#360 ÷ 60 = 6# no bloco. #40 ÷ 6 = 6#, resto 4: igual à 4ª."],
   "duas-mudancas": ["As formas seguem o ciclo :tri: :cir: :qua: :los: e as cores se alternam, escura e clara. Como é a 23ª figura?", "Forma: #23 ÷ 4 = 5#, resto 3, :qua:. Cor: 23 é ímpar, escura. É um :qua: escuro."],

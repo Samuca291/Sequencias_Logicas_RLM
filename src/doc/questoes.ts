@@ -21,6 +21,7 @@ const ordem = [
   "17-dobram",
   "18-saltos",
   "14-por-dez",
+  "12-lado-area",
   /* quadrados e regra própria */
   "23-impares",
   "24-quadrados",
@@ -33,8 +34,9 @@ const ordem = [
   "18-paus",
   "17-simbolos",
   "15-transparencias",
+  "15-soma-fixa",
   "14-cruz",
-  /* mesma banca, outros cargos */
+  /* mesma banca, outras provas */
   "of23-onze-mil",
   "est15-saltos",
   "of24-nonagesimo",
@@ -42,6 +44,8 @@ const ordem = [
   "pinda23-tras",
   "campinas23-pa-pg",
   "mp16-fatores",
+  "tjm23-letras",
+  "unesp25-linhas",
 ] as const;
 
 export type ChaveQ = (typeof ordem)[number];

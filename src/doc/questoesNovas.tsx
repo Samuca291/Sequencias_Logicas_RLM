@@ -1,6 +1,8 @@
 import { DuasFilasPara, GrupoDeTres, LinhasDeSeis, OitoCadeias, OitoPaus, PorDez, SobrepoePaus, VinteSimbolos } from "./figuras";
 import { DezQuinzeDois, FatoresEmPA } from "./figurasNovas";
+import { EmLinhas } from "./figurasPadroes";
 import { CincoTransparencias, CruzCinco, CruzNumerada, EscadaDezenas, EscadaMarcas, MalhaConta, MalhaTres, SaltosVinte, SobrepoeTransparencias } from "./figurasProvas";
+import { EspacosLetras, LadoArea, LetraNumero, QuadradosMetade } from "./figurasRevisao";
 import { Fila, Folha } from "./svg";
 import { Conta, Fig, Mudou, P, Questao, Resposta, Tab, Trechos } from "./texto";
 import { Pares } from "./partes/P7";
@@ -68,7 +70,7 @@ export function QMalha() {
       alt={["113.", "103.", "108.", "93.", "98."]}
     >
       <P>{`Conto os brancos: 8, 13, 18. De uma figura para a outra entram sempre 5. É uma PA de razão 5, e a figura 18 é o 18º termo:`}</P>
-      <Conta l={["a_{@p{18}} = 8 + @p{17}*@r{5}", "a_{18} = 8 + 85 = 93"]} />
+      <Conta l={["a_{@p{18}} = 8 + @p{17}*@r{5} // sai de 8 e dá 17 pulos de 5", "a_{18} = 8 + 85 = 93"]} />
       <P>{`De onde sai esse 5? Cada figura nova ganha duas colunas de 3, ou seja, 6 quadradinhos. Um deles é preto, e os outros 5 são brancos.`}</P>
       <Fig>
         <MalhaConta />
@@ -126,7 +128,62 @@ export function QPorDez() {
   );
 }
 
+export function QLadoArea() {
+  return (
+    <Questao
+      q="12-lado-area" g={0} pista="A regra que o enunciado dá é sobre o lado. A pergunta é sobre outra medida."
+      fonte="TJSP 2012, questão 37, em Matemática"
+      enun={["Observe a sequência de quadrados, em que a medida do lado de cada quadrado, a partir do segundo, é igual à metade da medida do lado do quadrado imediatamente anterior.", "Nessas condições, é correto afirmar que a razão entre a área do 3º quadrado e a área do 2º quadrado, nessa ordem, é"]}
+      fig={<QuadradosMetade />}
+      alt={["1/4.", "1/12.", "1/10.", "1/8.", "1/2."]}
+    >
+      <P>{`“Razão entre” aqui é divisão, e “nessa ordem” diz quem vai em cima: a área do 3º dividida pela área do 2º. Do 2º para o 3º é um pulo só, então a pergunta é por quanto a área foi multiplicada nesse pulo.`}</P>
+      <P>{`O lado foi multiplicado por 1/2. A área é lado vezes lado, e a metade entra duas vezes:`}</P>
+      <Conta l={["1/2*1/2 = 1/4"]} />
+      <Fig>
+        <LadoArea />
+      </Fig>
+      <P>{`Olhe o quadrado amarelo, que é o 2º. Cabem nele quatro quadrados iguais ao 3º. O enunciado não deu nenhuma medida, e nem precisava: a razão é a mesma com qualquer lado.`}</P>
+      <Resposta>Alternativa A.</Resposta>
+      <P>{`A alternativa E, 1/2, é a razão entre os lados. É a resposta de quem parou antes de ler “área”.`}</P>
+      <Mudou
+        l={[
+          ["“A razão entre a área do 5º e a do 2º”", "São 3 pulos de 1/4: #1/4*1/4*1/4 = 1/64#."],
+          ["“A razão entre os perímetros do 3º e do 2º”", "Perímetro é soma de lados, então ele cai como o lado: 1/2."],
+        ]}
+      />
+    </Questao>
+  );
+}
+
 /* ------------------------------ ciclos ------------------------------ */
+
+export function QSomaFixa() {
+  return (
+    <Questao
+      q="15-soma-fixa" g={1} pista="Compare a soma de a, b, c com a soma de b, c, d. O que saiu e o que entrou?"
+      fonte="TJSP 2015, questão 70, em Matemática"
+      enun={["Observe a sequência de espaços identificados por letras.", "Cada espaço vazio deverá ser preenchido por um número inteiro e positivo, de modo que a soma dos números de três espaços consecutivos seja sempre igual a 15. Nessas condições, no espaço identificado pela letra g deverá ser escrito o número"]}
+      fig={<EspacosLetras />}
+      alt={["5.", "6.", "4.", "7.", "3."]}
+    >
+      <P>{`A soma de a, b, c é 15. A soma de b, c, d também é 15. O b e o c estão nas duas contas, então, para o total não mudar, o d tem de ser igual ao a: 6.`}</P>
+      <P>{`O mesmo vale para todos os trios seguintes. Cada espaço repete o número de três casas antes, ou seja, a fila é um ciclo de 3. O g é a 7ª letra:`}</P>
+      <Conta l={["7 ÷ 3 = 2, resto @r{1} // igual ao 1º espaço, o a"]} />
+      <Fig>
+        <EspacosLetras cheia />
+      </Fig>
+      <Resposta>É o 6, alternativa B.</Resposta>
+      <P>{`E o 5, que o enunciado deu no i? Ele não entrou nessa conta. O i é a 9ª letra, com resto 0, então o 5 é o terceiro número do bloco. Com ele, o b também sai: #15 - 6 - 5 = 4#. Nem todo dado do enunciado serve para a pergunta que foi feita.`}</P>
+      <Mudou
+        l={[
+          ["“E no espaço h?”", "#8 ÷ 3# deixa resto 2, igual ao b: 4."],
+          ["“Se a soma de três espaços fosse 20”", "O g continua sendo 6, pois ele só depende do ciclo. Quem muda é o b: #20 - 6 - 5 = 9#."],
+        ]}
+      />
+    </Questao>
+  );
+}
 
 export function QPaus() {
   return (
@@ -278,7 +335,7 @@ export function QMarcas() {
         <EscadaMarcas />
       </Fig>
       <P>{`O 3 fecha o 1º bloco, o 6 fecha o 2º, o 9 fecha o 3º. O 27 é #9*3#, então ele fecha o 9º. Os tamanhos são 2, 3, 4, …, e o 9º bloco tem 10 números: nove 1 e o próprio 27.`}</P>
-      <Conta l={["(2 + 10)*9 ÷ 2 = 54"]} />
+      <Conta l={["(2 + 10)*9 ÷ 2 = 54 // soma dos tamanhos dos 9 blocos"]} />
       <P>{`Como o 27 é o **último** do bloco dele, o total já é a posição. Se a pergunta fosse sobre o primeiro 1 do 9º bloco, eu somaria só 8 blocos e andaria 1: #(2 + 9)*8 ÷ 2 + 1 = 45#.`}</P>
       <Resposta>Alternativa D.</Resposta>
     </Questao>
@@ -376,10 +433,62 @@ export function QFatores() {
         <FatoresEmPA />
       </Fig>
       <P>{`Os multiplicadores são uma PA de razão 0,5. Não há atalho para pular direto ao 10º, então eu continuo um por um. São só quatro contas:`}</P>
-      <Conta solta l={["a_7 = 90*3,5 = 315", "a_8 = 315*4 = 1260", "a_9 = 1260*4,5 = 5670 // #1260*4 = 5040#, mais a metade de 1260", "a_{10} = 5670*5 = 28350"]} />
+      <Conta solta l={["a_7 = 90*3,5 = 315 // o 6º pulo", "a_8 = 315*4 = 1260 // o 7º pulo", "a_9 = 1260*4,5 = 5670 // #1260*4 = 5040#, mais a metade de 1260", "a_{10} = 5670*5 = 28350 // o 9º pulo"]} />
       <Conta l={["315 + 28350 = 28665"]} />
       <Resposta>28 665, alternativa D.</Resposta>
       <P>{`Confira o último multiplicador antes de fechar. Do 9º para o 10º é o 9º pulo, e a PA 1; 1,5; 2; … no 9º lugar vale #1 + 8*0,5 = 5#. Bateu.`}</P>
+    </Questao>
+  );
+}
+
+export function QLetraNumero() {
+  return (
+    <Questao
+      q="tjm23-letras"
+      g={3}
+      pista="São duas filas, e cada uma tem o próprio ciclo. A primeira posição pedida é par."
+      fonte="VUNESP 2023, TJM-SP, Escrevente"
+      enun={["A sequência a seguir foi criada com um padrão lógico e sempre alterna letra e número:", "A 4 B 3 C 2 A 1 B 4 C 3 A 2 B 1 C 4 A 3 B 2 C 1 A 4 B 3 C 2 …", "Os termos que formam essa sequência nas posições 158, 159, 160 e 161 são, nesta ordem:"]}
+      alt={["3 C 2 A.", "1 B 4 C.", "3 A 2 B.", "2 B 1 C.", "4 C 3 A."]}
+    >
+      <P>{`As letras estão nas posições ímpares e voltam de 3 em 3: A, B, C. Os números estão nas pares e voltam de 4 em 4: 4, 3, 2, 1. É o caso da [[duas-mudancas]], com ciclos de tamanhos diferentes:`}</P>
+      <Fig>
+        <LetraNumero t={["A", 4, "B", 3, "C", 2, "A", 1, "B", 4, "C", 3]} a="letras: ciclo de 3" b="números: ciclo de 4" r="A, 4, B, 3, C, 2, A, 1, B, 4, C, 3. As letras voltam de 3 em 3 e os números de 4 em 4" />
+      </Fig>
+      <P>{`Começo pela posição 158, que é par, e depois pela 159, que é ímpar:`}</P>
+      <Conta solta l={["158 ÷ 2 = 79 // o 158º termo é o 79º número", "79 ÷ 4 = 19, resto @r{3} // o 3º do ciclo 4, 3, 2, 1: é o 2", "(159 + 1) ÷ 2 = 80 // o 159º termo é a 80ª letra", "80 ÷ 3 = 26, resto @r{2} // a 2ª do ciclo A, B, C: é o B"]} />
+      <P>{`Os outros dois saem sem divisão. Depois do 2 vem o 1, e depois do B vem o C. O trecho é 2, B, 1, C.`}</P>
+      <Resposta>Alternativa D.</Resposta>
+      <Mudou l={[["“Qual é o 200º termo?”", "Par: é o 100º número. #100 ÷ 4 = 25#, resto 0, então é o último do ciclo: 1."]]} />
+    </Questao>
+  );
+}
+
+export function QPuloDaLinha() {
+  return (
+    <Questao
+      q="unesp25-linhas"
+      g={4}
+      pista="Escreva em linhas de 3 e olhe de quanto é o pulo dentro de cada linha."
+      fonte="VUNESP 2025, UNESP, Psicólogo"
+      enun={["A sequência numérica a seguir foi criada com um padrão lógico aritmético.", "7, 8, 9, 8, 10, 12, 10, 13, 16, 13, 17, 21, 17, 22, 27, 22, 28, 34, …", "Seja F o 24º elemento, G o 28º elemento e H o 35º elemento. O resultado da expressão numérica F + G − H é igual a"]}
+      alt={["30.", "29.", "25.", "21.", "18."]}
+    >
+      <P>{`7, 8, 9 sobe de 1 em 1. 8, 10, 12 sobe de 2 em 2. 10, 13, 16 sobe de 3 em 3. São linhas de 3 em que o pulo é o número da linha, como na [[tabela]]:`}</P>
+      <Fig>
+        <EmLinhas
+          r="Linhas de três números. A 8ª linha é 35, 43, 51, a 10ª é 52, 62, 72 e a 12ª é 73, 85, 97"
+          nota="pulo da linha"
+          l={[{ t: "1ª linha", v: [7, 8, 9], n: "+1" }, { t: "2ª linha", v: [8, 10, 12], n: "+2" }, { t: "3ª linha", v: [10, 13, 16], n: "+3" }, null, { t: "8ª linha", v: [35, 43, 51], n: "+8", alvo: [2] }, { t: "10ª linha", v: [52, 62, 72], n: "+10", alvo: [0] }, { t: "12ª linha", v: [73, 85, 97], n: "+12", alvo: [1] }]}
+        />
+      </Fig>
+      <P>{`Falta saber quem abre cada linha: 7, 8, 10, 13, 17, 22. As diferenças são 1, 2, 3, 4, 5, então é o caso da [[dif-pa]]. Quem abre uma linha é o 7 mais todas as diferenças até ela.`}</P>
+      <Conta solta l={["24 ÷ 3 = 8, resto @r{0} // F fecha a 8ª linha", "7 + (1 + 7)*7 ÷ 2 = 35 // quem abre a 8ª: 7 diferenças, de 1 a 7", "35 + 2*8 = 51 // F: mais dois pulos de 8"]} />
+      <Conta solta l={["28 ÷ 3 = 9, resto @r{1} // G abre a 10ª linha", "7 + (1 + 9)*9 ÷ 2 = 52 // G: 9 diferenças, de 1 a 9"]} />
+      <Conta solta l={["35 ÷ 3 = 11, resto @r{2} // H é o 2º da 12ª linha", "7 + (1 + 11)*11 ÷ 2 = 73 // quem abre a 12ª", "73 + 12 = 85 // H: mais um pulo de 12"]} />
+      <Conta l={["51 + 52 - 85 = 18"]} />
+      <Resposta>Alternativa E.</Resposta>
+      <Mudou l={[["“Qual é o 50º elemento?”", "#50 ÷ 3 = 16#, resto 2: 2º da 17ª linha. Ela abre em #7 + (1 + 16)*16 ÷ 2 = 143#, e o segundo é #143 + 17 = 160#."]]} />
     </Questao>
   );
 }
