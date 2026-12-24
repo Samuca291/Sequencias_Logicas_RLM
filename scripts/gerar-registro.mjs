@@ -151,6 +151,7 @@ npm ci
 npm i --no-save playwright pdfjs-dist pdf-lib && npx playwright install chromium
 node scripts/conferir.mjs
 npm run build && node scripts/gerar-pdf.mjs && npm run build
+node scripts/conferir-figuras.mjs
 node scripts/testar-site.mjs
 node scripts/gerar-registro.mjs
 \`\`\`
@@ -212,6 +213,29 @@ ${tabela(
 - A conferência por simulação cobre as respostas e as contas. Clareza de texto e figura foi avaliada por leitura, sem teste com estudantes.
 - As figuras de 2014, 2015 (transparências), 2017, 2018 e 2023 (capital) não foram comparadas com o original nesta revisão.
 - Os textos de provas vindos de sites podem ter pequenas diferenças de pontuação em relação ao caderno impresso.
+
+## 9. Redesenho dos SVGs
+
+Etapa feita depois da revisão acima, a partir do commit \`e364624\`. Os 55 arquivos do repositório foram copiados e conferidos pelo hash do Git antes da primeira alteração.
+
+**O que mudou em cada figura de explicação.**
+
+- Título que diz o que olhar, e não só o nome do assunto.
+- Notas a, b, c dentro do próprio desenho, na ordem em que a conta é feita no papel: o que marcar, por que aquele número, onde parar e qual resposta aparece quando se erra o passo.
+- Montagem em etapas na tela (“Montar passo a passo”). O valor pedido fica com “?” até a etapa dele. No PDF a figura sai completa.
+- Cores com um papel só: vermelho é pulo, azul é posição, amarelo é o que a pergunta quer, verde é o que serve.
+- No celular as notas viram texto comum embaixo do desenho.
+
+**Figuras de enunciado.** As de prova e as do treino ganharam só acabamento e tamanho. Nenhuma recebeu título, nota ou marca que entregue a resposta.
+
+**O texto do caderno.** Comparado por programa com a versão anterior, sem os SVGs: dos 4.728 blocos, mudou só a linha que informa o tamanho do PDF, e entrou um parágrafo na seção 1.1 sobre as letras a, b, c.
+
+| Verificação | Resultado |
+|---|---|
+| \`node scripts/conferir-figuras.mjs\` (novo) | 196 figuras: nenhum texto fora do desenho ou em cima de outro, contas escritas dentro dos SVGs refeitas, 172 figuras montadas da primeira à última etapa |
+| Leitura das 196 figuras em imagem | feita, com correções de sobreposição, sombra adiantada e rótulo apertado |
+
+**Limite.** A clareza foi avaliada por leitura, sem teste com estudantes. As figuras de prova foram redesenhadas a partir das que já estavam no caderno, e não do caderno impresso.
 `;
 
 fs.mkdirSync("docs", { recursive: true });

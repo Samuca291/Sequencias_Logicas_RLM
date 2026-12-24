@@ -14,8 +14,13 @@ function Hexagonos() {
   const w = L * Math.sqrt(3);
   const X = [60, 170, 330];
   const seg = (x1: number, y1: number, x2: number, y2: number, c: string, k: string) => {
-    const f = 0.1;
-    return <path key={k} d={`M${x1 + (x2 - x1) * f} ${y1 + (y2 - y1) * f}L${x2 - (x2 - x1) * f} ${y2 - (y2 - y1) * f}`} stroke={c} strokeWidth={4} strokeLinecap="round" />;
+    const f = 0.13;
+    return (
+      <g key={k}>
+        <path d={`M${x1 + (x2 - x1) * f} ${y1 + (y2 - y1) * f}L${x2 - (x2 - x1) * f} ${y2 - (y2 - y1) * f}`} stroke={c} strokeWidth={4.6} strokeLinecap="round" />
+        <circle cx={x1 + (x2 - x1) * f} cy={y1 + (y2 - y1) * f} r={3.4} fill={c} />
+      </g>
+    );
   };
   return (
     <Folha h={120} r="1, 2 e 3 hexágonos em fila com 6, 11 e 16 palitos">

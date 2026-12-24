@@ -88,9 +88,9 @@ export function MexaProgressao({ tipo }: { tipo: "pa" | "pg" }) {
         <Controle t="Posição pedida" v={n} min={1} max={pg ? 9 : 20} aoMudar={setN} mostra={`${n}ª`} />
       </div>
       <div className="rolagem">
-        <Folha w={W} cheia h={150} r={`As caixas da ${pg ? "PG" : "PA"} de primeiro termo ${a} e razão ${br(r)}, até a ${n}ª posição`}>
-          <Fila t={t} s={s} pos={pos} x={x} y={44} w={w} g={g} fs={maior > 6 ? 13 : maior > 4 ? 15 : 17} alvo={[pos.length - 1]} ha={18} />
-          {n > 1 && <Chave x1={x + w / 2} x2={x + tot - w / 2} y={122} c={cor.verm} t={`${pulos} ${pulos > 1 ? "pulos" : "pulo"}`} />}
+        <Folha w={W} cheia h={158} r={`As caixas da ${pg ? "PG" : "PA"} de primeiro termo ${a} e razão ${br(r)}, até a ${n}ª posição`}>
+          <Fila t={t} s={s} pos={pos} x={x} y={46} w={w} g={g} fs={maior > 6 ? 13 : maior > 4 ? 15 : 17} alvo={[pos.length - 1]} ha={18} />
+          {n > 1 && <Chave x1={x + w / 2} x2={x + tot - w / 2} y={126} c={cor.verm} t={`${n} - 1 = ${pulos} ${pulos > 1 ? "pulos" : "pulo"}`} />}
         </Folha>
       </div>
       <div className="mexa-leitura" aria-live="polite">
@@ -114,7 +114,7 @@ export function MexaResto() {
   const W = useLargura();
   const conta = `${p} ÷ ${b} = ${Math.floor(p / b)}, resto ${p % b}`;
   const c = 34;
-  const h = 19;
+  const h = 20;
   const q = Math.floor(p / b);
   const resto = p % b;
   const linhas = Math.ceil(p / b);
@@ -126,7 +126,7 @@ export function MexaResto() {
         <Controle t="Tamanho do bloco" v={b} min={3} max={8} aoMudar={setB} />
       </div>
       <div className="rolagem">
-        <Folha w={W} cheia h={Math.max(150, 38 + Math.ceil(42 / b) * h)} r={`Posições em linhas de ${b}. A ${p}ª está na ${linhas}ª linha, coluna ${resto || b}`}>
+        <Folha w={W} cheia h={Math.max(156, 40 + Math.ceil(42 / b) * h)} r={`Posições em linhas de ${b}. A ${p}ª está na ${linhas}ª linha, coluna ${resto || b}`}>
           <Tx x={32} y={15} a="end" s={12} c={cor.verm} f>
             resto
           </Tx>
@@ -137,19 +137,20 @@ export function MexaResto() {
           ))}
           {Array.from({ length: linhas * b }, (_, i) => {
             const k = i + 1;
-            return <Caixa key={k} x={36 + (i % b) * c} y={24 + Math.floor(i / b) * h} w={c} h={h} t={k > p ? "" : k} s={11.5} e={k === p ? "alvo" : k > p ? "vazia" : Math.floor(i / b) < q ? "clara" : "normal"} />;
+            return <Caixa key={k} x={36 + (i % b) * c} y={24 + Math.floor(i / b) * h} w={c} h={h} t={k > p ? "" : k} s={11.5} chata e={k === p ? "alvo" : k > p ? "vazia" : Math.floor(i / b) < q ? "clara" : "normal"} />;
           })}
           {W === 560 && (
             <>
-          <Tx x={330} y={70} a="start" s={19} f>
-            {conta}
-          </Tx>
-          <Tx x={330} y={98} a="start" s={13.5} b={400} f>
-            {q === 0 ? "nenhum bloco completo" : q === 1 ? "1 bloco completo" : `${q} blocos completos`}
-          </Tx>
-          <Tx x={330} y={120} a="start" s={13.5} c={cor.verm} f>
-            {resto === 0 ? "não sobrou: é a última do bloco" : `ando ${resto} no bloco seguinte`}
-          </Tx>
+              <rect x={326} y={34} width={228} height={106} rx={8} fill={cor.papel} stroke={cor.borda} strokeWidth={1.2} />
+              <Tx x={440} y={62} s={18}>
+                {conta}
+              </Tx>
+              <Tx x={440} y={90} s={13.5} b={400}>
+                {q === 0 ? "nenhum bloco completo" : q === 1 ? "1 bloco completo, em azul-claro" : `${q} blocos completos, em azul-claro`}
+              </Tx>
+              <Tx x={440} y={116} s={13.5} c={cor.verm}>
+                {resto === 0 ? "não sobrou: é a última do bloco" : `ando ${resto} no bloco seguinte`}
+              </Tx>
             </>
           )}
         </Folha>
@@ -191,9 +192,9 @@ export function MexaPulos() {
         <Controle t="Posição pedida" v={n} min={1} max={60} aoMudar={setN} mostra={`${n}ª`} />
       </div>
       <div className="rolagem">
-        <Folha w={W} cheia h={150} r={`Pulos ${p.map(mais).join(", ")}, que se repetem e somam ${br(soma)}. O ${n}º termo é ${br(termo(n))}`}>
-          <Fila t={pos.map((k) => (k == null ? "…" : br(termo(k))))} s={pos.slice(1).map((k, i) => (k == null || pos[i] == null ? null : mais(p[(k - 2) % 3])))} pos={pos} x={x} y={40} w={w} g={g} fs={15} alvo={[n <= 5 ? n - 1 : 5]} ha={18} />
-          <Chave x1={x + w / 2} x2={x + 3 * (w + g) + w / 2} y={120} c={cor.verm} t={`um bloco: ${mais(soma)}`} />
+        <Folha w={W} cheia h={162} r={`Pulos ${p.map(mais).join(", ")}, que se repetem e somam ${br(soma)}. O ${n}º termo é ${br(termo(n))}`}>
+          <Fila t={pos.map((k) => (k == null ? "…" : br(termo(k))))} s={pos.slice(1).map((k, i) => (k == null || pos[i] == null ? null : mais(p[(k - 2) % 3])))} pos={pos} x={x} y={46} w={w} g={g} fs={15} alvo={[n <= 5 ? n - 1 : 5]} ha={18} />
+          <Chave x1={x + w / 2} x2={x + 3 * (w + g) + w / 2} y={126} c={cor.verm} t={W < 560 ? `um bloco: ${mais(soma)}` : `um bloco: ${p.map((v, i) => (i ? (v < 0 ? ` − ${-v}` : ` + ${v}`) : br(v))).join("")} = ${br(soma)}`} />
         </Folha>
       </div>
       <div className="mexa-leitura" aria-live="polite">
@@ -227,15 +228,17 @@ export function MexaPecas() {
         <Controle t="Passo da clara" v={pc} min={1} max={7} aoMudar={setPc} />
       </div>
       <div className="rolagem">
-        <Folha w={W} cheia h={164} r={`Na ${n}ª figura, a peça escura está na casa ${e.casa} e a clara, na casa ${c.casa}`}>
-          <Tabuleiro x={larga ? 40 : 101} y={12} c={46} nums escura={e.casa} clara={c.casa} />
+        <Folha w={W} cheia h={168} r={`Na ${n}ª figura, a peça escura está na casa ${e.casa} e a clara, na casa ${c.casa}`}>
+          <Tabuleiro x={larga ? 40 : 101} y={14} c={46} nums escura={e.casa} clara={c.casa} />
           {larga &&
             [e, c].map((q, i) => (
               <g key={q.nome}>
-                <Tx x={226} y={38 + i * 70} a="start" s={15} f>
+                <rect x={206} y={16 + i * 70} width={348} height={60} rx={8} fill={cor.papel} stroke={cor.borda} strokeWidth={1.2} />
+                <circle cx={226} cy={33 + i * 70} r={7} fill={i ? cor.papel : cor.tinta} stroke={cor.tinta} strokeWidth={1.8} />
+                <Tx x={242} y={38 + i * 70} a="start" s={15} f>
                   {`${q.nome}: ${pulos} * ${q.passo} = ${casas(q.casas)}`}
                 </Tx>
-                <Tx x={226} y={60 + i * 70} a="start" s={13.5} c={cor.verm} f>
+                <Tx x={242} y={62 + i * 70} a="start" s={13} c={cor.verm} f>
                   {q.casas === 0 ? `ainda não andou: está na casa ${q.sai}` : q.resto ? `${sobra(q.resto)} na divisão por 8, saindo da casa ${q.sai}` : `voltas completas: está na casa ${q.sai}, de onde saiu`}
                 </Tx>
               </g>
@@ -279,6 +282,7 @@ export function MexaSoma() {
             const fs = Math.min(14, w * 0.42);
             return (
               <g key={i}>
+                <rect x={X + 2.6} y={base - par * u + 2.6} width={w} height={par * u} fill={cor.sombra} />
                 <rect x={X} y={base - par * u} width={w} height={(par - t) * u} fill={cor.tinta} stroke={cor.papel} strokeWidth={1.2} />
                 <rect x={X} y={base - alt} width={w} height={alt} fill={cor.marca} stroke={cor.tinta} strokeWidth={1.4} />
                 {alt > 15 && (
@@ -295,9 +299,15 @@ export function MexaSoma() {
             );
           })}
           {W === 560 && (
-            <Tx x={x + n * w + 14} y={96} a="start" s={14} f>
-            {`altura ${a} + ${ult} = ${par}`}
-          </Tx>
+            <g>
+              <path d={`M${x + n * w + 9} ${base - par * u}h7V${base}h-7`} fill="none" stroke={cor.tinta} strokeWidth={1.6} />
+              <Tx x={x + n * w + 24} y={104} a="start" s={14} f>
+                {`altura ${a} + ${ult} = ${par}`}
+              </Tx>
+              <Tx x={x + n * w + 24} y={126} a="start" s={13} b={400} f>
+                escura: a cópia
+              </Tx>
+            </g>
           )}
           <Tx x={x + (n * w) / 2} y={215} s={13.5} f>
             {W < 560 ? `${n} colunas de altura ${par}` : `${n} colunas`}

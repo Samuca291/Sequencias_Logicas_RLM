@@ -3,7 +3,7 @@ import { DezQuinzeDois, FatoresEmPA } from "./figurasNovas";
 import { EmLinhas } from "./figurasPadroes";
 import { CincoTransparencias, CruzCinco, CruzNumerada, EscadaDezenas, EscadaMarcas, MalhaConta, MalhaTres, SaltosVinte, SobrepoeTransparencias } from "./figurasProvas";
 import { EspacosLetras, LadoArea, LetraNumero, QuadradosMetade } from "./figurasRevisao";
-import { Fila, Folha } from "./svg";
+import { Arco, Et, Fila, Folha } from "./svg";
 import { Conta, Fig, Mudou, P, Questao, Resposta, Tab, Trechos } from "./texto";
 import { Pares } from "./partes/P7";
 
@@ -38,8 +38,18 @@ export function QMenosTres() {
     <Questao q="15-sinais" g={1} pista="O sinal troca a cada termo. Leia só os negativos, depois só os positivos." fonte="TJSP 2015, questão 93" enun={["Mantendo-se a regularidade da sequência numérica −3, 1, −5, 3, −7, 5, …, os dois próximos elementos dessa sequência serão, respectivamente,"]} alt={["−10 e 6.", "−9 e 7.", "−11 e 5.", "−12 e 4.", "−13 e 3."]}>
       <P>{`Negativo, positivo, negativo, positivo. O sinal que vai e volta é a pista de duas filas.`}</P>
       <Fig>
-        <Folha h={120} r="−3, 1, −5, 3, −7, 5 com as posições ímpares claras e as pares escuras; os próximos são −9 e 7">
-          <Fila t={[-3, 1, -5, 3, -7, 5, "?", "?"]} x={18} y={20} w={42} g={26} escuras={[1, 3, 5]} alvo={[6, 7]} />
+        <Folha h={158} t="O sinal separa as filas" n={["Pinto os positivos. Os negativos ficam nas @p{ímpares} e os positivos nas @p{pares}.", "Claras: −3, −5, −7. Descem 2, porque −5 está à esquerda do −3 na reta. A próxima é **−9**.", "Escuras: 1, 3, 5. Sobem 2. A próxima é **7**. “Respectivamente” manda responder nessa ordem."]} r="−3, 1, −5, 3, −7, 5 com as posições ímpares claras e as pares escuras; os próximos são −9 e 7">
+          <Fila t={[-3, 1, -5, 3, -7, 5, -9, 7]} x={18} y={40} w={44} g={24} escuras={[1, 3, 5]} alvo={[6, 7]} rev={{ 6: 2, 7: 3 }} />
+          <Et n={2}>
+            {[0, 2, 4].map((i) => (
+              <Arco key={i} x1={44 + i * 68} x2={36 + (i + 2) * 68} y={36} h={15} t="-2" />
+            ))}
+          </Et>
+          <Et n={3}>
+            {[1, 3, 5].map((i) => (
+              <Arco key={i} x1={44 + i * 68} x2={36 + (i + 2) * 68} y={115} h={18} t="+2" baixo />
+            ))}
+          </Et>
         </Folha>
       </Fig>
       <Trechos
@@ -352,7 +362,7 @@ export function QDoisDoze() {
     >
       <P>{`Nonagésimo nono é o 99º. As diferenças são 10, 18, 26, 34, 42, uma PA de razão 8. Dá para somar 98 delas, porém há um caminho mais curto: esses números são produtos de vizinhos.`}</P>
       <Fig>
-        <Pares r="1 vezes 2 é 2, 3 vezes 4 é 12, 5 vezes 6 é 30, 7 vezes 8 é 56; na posição 99, 197 vezes 198" h={[["1ª", "1 * 2", "=", 2], ["2ª", "3 * 4", "=", 12], ["3ª", "5 * 6", "=", 30], ["4ª", "7 * 8", "=", 56], null, ["99ª", "?", "=", "?", true, true]]} />
+        <Pares t="Todo termo é um produto de vizinhos" n={["2 = 1 * 2, 12 = 3 * 4, 30 = 5 * 6. O primeiro fator é ímpar, e o segundo é ele mais 1.", "Acho só o primeiro fator da 99ª: 1 + @p{98} * @r{2} = 197. O outro é 198, e o termo é 197 * 198 = **39.006**."]} r="1 vezes 2 é 2, 3 vezes 4 é 12, 5 vezes 6 é 30, 7 vezes 8 é 56; na posição 99, 197 vezes 198" h={[["1ª", "1 * 2", "=", 2], ["2ª", "3 * 4", "=", 12], ["3ª", "5 * 6", "=", 30], ["4ª", "7 * 8", "=", 56], null, ["99ª", "197*198", "=", "39.006", true, true]]} />
       </Fig>
       <P>{`O primeiro fator é 1, 3, 5, 7, uma PA de razão 2. O 99º é #1 + 98*2 = 197#, e o vizinho dele é 198.`}</P>
       <Conta l={["197*198 = 197*200 - 197*2 // para facilitar, multiplico por 200 e tiro dois 197", "39400 - 394 = 39006"]} />
@@ -477,9 +487,11 @@ export function QPuloDaLinha() {
       <P>{`7, 8, 9 sobe de 1 em 1. 8, 10, 12 sobe de 2 em 2. 10, 13, 16 sobe de 3 em 3. São linhas de 3 em que o pulo é o número da linha, como na [[tabela]]:`}</P>
       <Fig>
         <EmLinhas
+          t="O pulo dentro da linha é o número dela"
+          n={["Leio na horizontal: a 1ª linha sobe 1, a 2ª sobe 2, a 3ª sobe 3.", "Cada pedido vira linha e coluna: 24 ÷ 3 = 8, resto 0, fecha a 8ª; 28 ÷ 3 = 9, resto 1, abre a 10ª; 35 ÷ 3 = 11, resto 2, é a 2ª da 12ª."]}
           r="Linhas de três números. A 8ª linha é 35, 43, 51, a 10ª é 52, 62, 72 e a 12ª é 73, 85, 97"
           nota="pulo da linha"
-          l={[{ t: "1ª linha", v: [7, 8, 9], n: "+1" }, { t: "2ª linha", v: [8, 10, 12], n: "+2" }, { t: "3ª linha", v: [10, 13, 16], n: "+3" }, null, { t: "8ª linha", v: [35, 43, 51], n: "+8", alvo: [2] }, { t: "10ª linha", v: [52, 62, 72], n: "+10", alvo: [0] }, { t: "12ª linha", v: [73, 85, 97], n: "+12", alvo: [1] }]}
+          l={[{ t: "1ª linha", v: [7, 8, 9], n: "+1" }, { t: "2ª linha", v: [8, 10, 12], n: "+2" }, { t: "3ª linha", v: [10, 13, 16], n: "+3" }, null, { t: "8ª linha", v: [35, 43, 51], n: "+8", alvo: [2], e: 2 }, { t: "10ª linha", v: [52, 62, 72], n: "+10", alvo: [0], e: 2 }, { t: "12ª linha", v: [73, 85, 97], n: "+12", alvo: [1], e: 2 }]}
         />
       </Fig>
       <P>{`Falta saber quem abre cada linha: 7, 8, 10, 13, 17, 22. As diferenças são 1, 2, 3, 4, 5, então é o caso da [[dif-pa]]. Quem abre uma linha é o 7 mais todas as diferenças até ela.`}</P>

@@ -4,7 +4,7 @@ import { SobeDesce } from "../figurasNovas";
 import { PotenciaPassa, SinalPelaPosicao } from "../figurasPadroes";
 import { LadoArea } from "../figurasRevisao";
 import { MexaProgressao } from "../mexer";
-import { Arco, Caixa, Chave, Colunas, Fila, Folha, Grade, Seta, Traco, Tx, cor } from "../svg";
+import { Arco, Ate, Caixa, Chave, Colunas, Et, Fila, Folha, Grade, Pilula, Pos, Rico, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, Marcado, P, Parte, Regra, Sec, Tab, Trechos } from "../texto";
 import { Pontas } from "./P2";
 
@@ -12,108 +12,136 @@ import { Pontas } from "./P2";
 
 function Arvore() {
   const niveis = [3, 6, 12, 24];
-  const x = (n: number, i: number) => 100 + ((i + 0.5) * 440) / n;
-  const y = (k: number) => 26 + k * 50;
+  const x = (n: number, i: number) => 112 + ((i + 0.5) * 440) / n;
+  const y = (k: number) => 26 + k * 52;
   return (
-    <Folha h={200} r="Três pessoas no começo; cada uma avisa duas; as linhas têm 3, 6, 12 e 24 pontos">
+    <Folha h={208} t="Cada ponto se abre em dois" n={["Conto os pontos da linha: 3. Cada um avisa 2, e a linha de baixo tem 3 * 2 = 6.", "Todos os 6 avisam mais 2, e não só os que entraram por último em um dos lados: 6 * 2 = 12, depois 24.", "De uma linha para a outra entraram 3, 6 e 12 pessoas. A **diferença** muda, e a **multiplicação** não: é PG, com @r{q = 2}."]} r="Três pessoas no começo; cada uma avisa duas; as linhas têm 3, 6, 12 e 24 pontos">
       {niveis.map((n, k) =>
-        k === 3
-          ? null
-          : Array.from({ length: n * 2 }, (_, i) => <Traco key={`${k}-${i}`} d={`M${x(n, Math.floor(i / 2))} ${y(k)}L${x(n * 2, i)} ${y(k + 1)}`} e={1.1} c={cor.verm} />),
+        k === 3 ? null : (
+          <Et key={k} n={k ? 2 : 1}>
+            {Array.from({ length: n * 2 }, (_, i) => (
+              <Traco key={i} d={`M${x(n, Math.floor(i / 2))} ${y(k)}L${x(n * 2, i)} ${y(k + 1)}`} e={1.4} c={cor.verm} />
+            ))}
+          </Et>
+        ),
       )}
       {niveis.map((n, k) => (
-        <g key={k}>
+        <Et key={k} n={k > 1 ? 2 : k}>
           {Array.from({ length: n }, (_, i) => (
-            <circle key={i} cx={x(n, i)} cy={y(k)} r={k === 3 ? 5.5 : 7.5} fill={cor.tinta} />
+            <circle key={i} cx={x(n, i)} cy={y(k)} r={k === 3 ? 6.5 : 9} fill={k ? cor.papel : cor.tinta} stroke={cor.tinta} strokeWidth={2} />
           ))}
-          <Caixa x={20} y={y(k) - 15} w={40} h={30} t={n} s={16} />
-        </g>
+          <Caixa x={16} y={y(k) - 17} w={48} h={34} t={n} s={17} />
+        </Et>
       ))}
       {[0, 1, 2].map((k) => (
-        <Tx key={k} x={40} y={y(k) + 30} s={12.5} c={cor.verm} f>
-          *2
-        </Tx>
+        <Et key={k} n={k ? 2 : 1}>
+          <Pilula x={40} y={y(k) + 26} t="*2" s={12} />
+        </Et>
       ))}
     </Folha>
   );
 }
 
 function Porcento() {
-  const linha = (y: number, titulo: string, extra: number, total: string, fator: string) => {
-    const L = 200;
-    const e = Math.abs(extra) * L;
+  const L = 210;
+  const x0 = 118;
+  const linha = (y: number, titulo: string, sobe: boolean, conta: string, total: string, fator: string) => {
+    const e = L / 5;
+    const fim = sobe ? L : L - e;
     return (
       <g>
-        <Tx x={14} y={y + 26} a="start" f>
+        <Tx x={4} y={y + 27} a="start" f>
           {titulo}
         </Tx>
-        <rect x={140} y={y} width={extra > 0 ? L : L - e} height={40} fill={extra > 0 ? cor.papel : cor.marca} stroke={cor.tinta} strokeWidth={1.6} />
-        <Tx x={140 + (extra > 0 ? L : L - e) / 2} y={y + 26}>
-          {extra > 0 ? "100%" : "fica 80%"}
+        <rect x={x0 + 2.6} y={y + 3} width={sobe ? L + e : fim} height={42} fill={cor.sombra} />
+        <rect x={x0} y={y} width={fim} height={42} fill={sobe ? cor.papel : cor.marca} stroke={cor.tinta} strokeWidth={1.8} />
+        {Array.from({ length: sobe ? 4 : 3 }, (_, i) => (
+          <Traco key={i} d={`M${x0 + (i + 1) * e} ${y}v42`} e={0.7} tr="3 3" />
+        ))}
+        <Tx x={x0 + fim / 2} y={y + 27} s={15} f={sobe ? true : cor.marca}>
+          {sobe ? "100%" : "fica 80%"}
         </Tx>
-        <rect x={140 + (extra > 0 ? L : L - e)} y={y} width={e} height={40} fill={cor.papel} stroke={cor.verm} strokeWidth={1.8} strokeDasharray={extra > 0 ? undefined : "5 4"} />
-        <Tx x={140 + (extra > 0 ? L : L - e) + e / 2} y={y + 25} s={12} c={cor.verm}>
-          {extra > 0 ? "+20%" : "−20%"}
+        <rect x={x0 + fim} y={y} width={e} height={42} fill={sobe ? cor.vermF : cor.papel} stroke={cor.verm} strokeWidth={1.9} strokeDasharray={sobe ? undefined : "5 4"} />
+        <Tx x={x0 + fim + e / 2} y={y + 26} s={13} c={cor.verm}>
+          {sobe ? "+20%" : "−20%"}
         </Tx>
-        <Seta x1={392} y1={y + 20} x2={418} y2={y + 20} />
-        <Tx x={426} y={y + 17} a="start" f>
+        <Tx x={x0 + (sobe ? L + e : L) / 2} y={y + 62} s={12.5} b={400} c={cor.cinza} f>
+          {conta}
+        </Tx>
+        <Seta x1={382} y1={y + 21} x2={412} y2={y + 21} />
+        <Tx x={420} y={y + 17} a="start" f>
           {total}
         </Tx>
-        <Tx x={426} y={y + 36} a="start" c={cor.verm} s={15} f>
+        <Tx x={420} y={y + 38} a="start" c={cor.verm} s={16} f>
           {fator}
         </Tx>
       </g>
     );
   };
   return (
-    <Folha h={140} r="Aumentar 20% deixa 120%, fator 1,20. Diminuir 20% deixa 80%, fator 0,80">
-      {linha(20, "aumenta 20%", 0.2, "120 ÷ 100", "q = 1,20")}
-      {linha(80, "diminui 20%", -0.2, "80 ÷ 100", "q = 0,80")}
+    <Folha h={184} t="A razão é o que fica, e não o que entrou ou saiu" n={["No aumento, o valor antigo continua lá inteiro. Multiplico por 120%, que é 120 ÷ 100 = @r{1,20}.", "Na perda, um pedaço vai embora. Multiplico pelo que **ficou**: 80%, ou @r{0,80}. Quem multiplica por 0,20 acha só o pedaço."]} r="Aumentar 20% deixa 120%, fator 1,20. Diminuir 20% deixa 80%, fator 0,80">
+      <Et n={1}>{linha(16, "aumenta 20%", true, "100% + 20% = 120%", "120 ÷ 100", "q = 1,20")}</Et>
+      <Et n={2}>{linha(106, "diminui 20%", false, "100% − 20% = 80%", "80 ÷ 100", "q = 0,80")}</Et>
     </Folha>
   );
 }
 
 function RealOuPorcento() {
-  const painel = (x: number, v: number[], t: string, sub: string) => (
+  const u = 0.42;
+  const base = 172;
+  const painel = (x: number, v: number[], pulos: string[], t: string, sub: string) => (
     <g>
-      <Colunas v={v} x={x} base={170} w={40} g={16} u={0.42} risco={false} topo={v.map((n) => String(n).replace(".", ","))} cores={(i) => (i === 1 ? cor.marca : cor.papel)} />
-      <Tx x={x + 104} y={190} f>
+      <Colunas v={v} x={x} base={base} w={42} g={16} u={u} risco={false} topo={v.map((n) => String(n).replace(".", ","))} cores={(i) => (i === 1 ? cor.marca : cor.papel)} fs={14} />
+      {v.slice(1).map((n, i) => (
+        <g key={i}>
+          <rect x={x + (i + 1) * 58} y={base - n * u} width={42} height={(n - v[i]) * u} fill={cor.vermF} stroke={cor.verm} strokeWidth={1.6} />
+          <Tx x={x + (i + 1) * 58 + 21} y={base - ((n + v[i]) / 2) * u + 4.5} s={12} c={cor.verm}>
+            {pulos[i]}
+          </Tx>
+        </g>
+      ))}
+      <Traco d={`M${x - 8} ${base}h232`} e={2.2} />
+      <Tx x={x + 108} y={194} s={13.5} f>
         {t}
       </Tx>
-      <Tx x={x + 104} y={207} s={13} c={cor.verm} f>
+      <Tx x={x + 108} y={214} s={14} c={cor.verm} f>
         {sub}
       </Tx>
     </g>
   );
   return (
-    <Folha h={220} r="Somando 50 reais por mês: 100, 150, 200, 250. Aumentando 50% por mês: 100, 150, 225, 337,5">
-      {painel(40, [100, 150, 200, 250], "aumenta R$ 50 por mês", "PA: +50")}
-      {painel(312, [100, 150, 225, 337.5], "aumenta 50% por mês", "PG: *1,50")}
+    <Folha h={224} t="No 2º mês empatam, no 3º se separam" n={["O pedaço vermelho é o que entrou no mês. Com **R$ 50**, ele tem sempre o mesmo tamanho: PA.", "Com **50%**, ele é metade da coluna anterior, que já cresceu: 50, 75, 112,5. É PG, e a razão é @r{1,50}.", "Os dois valem 150 no 2º mês. Quem testa só até aí não percebe a diferença entre R$ 50 e 50%."]} r="Somando 50 reais por mês: 100, 150, 200, 250. Aumentando 50% por mês: 100, 150, 225, 337,5">
+      <Traco d="M280 10V216" c={cor.borda} e={1.2} />
+      <Et n={1}>{painel(26, [100, 150, 200, 250], ["+50", "+50", "+50"], "aumenta R$ 50 por mês", "PA: +50")}</Et>
+      <Et n={2}>{painel(312, [100, 150, 225, 337.5], ["+50", "+75", "+112,5"], "aumenta 50% por mês", "PG: *1,50")}</Et>
     </Folha>
   );
 }
 
 function QuatroTipos() {
-  const p: [string, string, number[]][] = [
-    ["crescente", "q = 2", [1, 2, 4, 8]],
-    ["decrescente", "q = 1/2", [8, 4, 2, 1]],
-    ["constante", "q = 1", [4, 4, 4, 4]],
-    ["alternante", "q = −2", [1, -2, 4, -8]],
+  const p: [string, string, string, number[]][] = [
+    ["crescente", "q = 2", "maior que 1", [1, 2, 4, 8]],
+    ["decrescente", "q = 1/2", "entre 0 e 1", [8, 4, 2, 1]],
+    ["constante", "q = 1", "vezes 1 não muda", [4, 4, 4, 4]],
+    ["alternante", "q = −2", "menor que 0", [1, -2, 4, -8]],
   ];
   return (
-    <Folha h={194} r="PG crescente 1, 2, 4, 8; decrescente 8, 4, 2, 1; constante 4, 4, 4, 4; alternante 1, menos 2, 4, menos 8">
-      {p.map(([a, b, v], i) => (
-        <g key={a}>
-          {i > 0 && <Traco d={`M${i * 140} 10V186`} c={cor.cinza} e={0.9} tr="3 4" />}
-          <Colunas v={v} x={i * 140 + 14} base={80} w={24} g={5} u={6.5} fs={12.5} />
-          <Traco d={`M${i * 140 + 8} 80h124`} e={2} />
-          <Tx x={i * 140 + 70} y={168} s={13.5} f>
+    <Folha h={222} t="Comparo a razão com 1, e olho o sinal" n={["Multiplicar por mais que 1 aumenta. Por um número entre 0 e 1, diminui, e nunca chega a zero nem fica negativo.", "Razão negativa troca o sinal a cada pulo: a coluna pula de um lado para o outro da linha do zero. (Aqui o 1º termo é positivo.)"]} r="PG crescente 1, 2, 4, 8; decrescente 8, 4, 2, 1; constante 4, 4, 4, 4; alternante 1, menos 2, 4, menos 8">
+      {p.map(([a, b, c, v], i) => (
+        <Et key={a} n={i === 3 ? 2 : 1}>
+          {i > 0 && <Traco d={`M${i * 140} 10V214`} c={cor.borda} e={1.2} />}
+          <Colunas v={v} x={i * 140 + 13} base={86} w={25} g={5} u={7} fs={13} cores={(k) => (v[k] < 0 ? cor.vermF : cor.papel)} />
+          <Traco d={`M${i * 140 + 7} 86h126`} e={2.2} />
+          <Tx x={i * 140 + 70} y={176} s={14.5} f>
             {a}
           </Tx>
-          <Tx x={i * 140 + 70} y={185} s={13} c={cor.verm} f>
+          <Tx x={i * 140 + 70} y={195} s={13.5} c={cor.verm} f>
             {b}
           </Tx>
-        </g>
+          <Tx x={i * 140 + 70} y={213} s={12} b={400} c={cor.cinza} f>
+            {c}
+          </Tx>
+        </Et>
       ))}
     </Folha>
   );
@@ -121,32 +149,45 @@ function QuatroTipos() {
 
 function Corrente() {
   return (
-    <Folha h={200} r="Cada termo da PG 3, 6, 12, 24, 48 escrito como 3 vezes uma quantidade de fatores 2">
+    <Folha h={236} t="O expoente conta os pulos" n={["O 3 aparece uma vez em **todas** as linhas. Ele não é pulo, e por isso não entra na potência.", "Conto os quadros vermelhos: 0, 1, 2, 3, 4. É a posição menos 1, e é esse número que vira @p{expoente}.", "No 5º termo: 3 * 2^4 = 3 * 16 = 48. Primeiro a potência, depois o 3. Fazer 3 * 2 = 6 e elevar 6 à quarta daria 1.296."]} r="Cada termo da PG 3, 6, 12, 24, 48 escrito como 3 vezes uma quantidade de fatores 2. A quantidade de fatores é a posição menos 1">
+      <Tx x={24} y={18} s={12} c={cor.azul} f>
+        posição
+      </Tx>
+      <Tx x={494} y={18} a="start" s={12} c={cor.verm} f>
+        pulos
+      </Tx>
+      <Tx x={392} y={18} a="start" s={12} f>
+        em potência
+      </Tx>
       {[0, 1, 2, 3, 4].map((i) => {
-        const y = 8 + i * 38;
+        const y = 28 + i * 41;
         return (
           <g key={i}>
-            <Tx x={34} y={y + 21} s={16} f m>
-              {`a_${i + 1}`}
-            </Tx>
-            <Tx x={58} y={y + 21} s={15} f>
-              =
-            </Tx>
-            <Caixa x={76} y={y} w={36} h={30} t={3} s={15} />
+            {i % 2 === 0 && <rect x={-4} y={y - 4} width={568} height={41} rx={5} fill={cor.claro} />}
+            <Pos x={24} y={y + 16} n={i + 1} />
+            <Caixa x={56} y={y} w={40} h={32} t={3} s={16} />
             {Array.from({ length: i }, (_, k) => (
               <g key={k}>
-                <rect x={118 + k * 42} y={y} width={36} height={30} fill={cor.papel} stroke={cor.verm} strokeWidth={1.6} />
-                <Tx x={136 + k * 42} y={y + 20} s={15} c={cor.verm}>
+                <rect x={104 + k * 48} y={y} width={40} height={32} rx={5} fill={cor.vermF} stroke={cor.verm} strokeWidth={1.7} />
+                <Tx x={124 + k * 48} y={y + 21.5} s={16} c={cor.verm}>
                   *2
                 </Tx>
               </g>
             ))}
-            <Tx x={306} y={y + 21} a="start" s={14.5} f>
-              {i === 0 ? "= 3" : i === 1 ? "= 3 * 2 = 6" : `= 3 * 2^${i} = ${3 * 2 ** i}`}
+            <Tx x={318} y={y + 21.5} s={16}>
+              =
             </Tx>
-            <Tx x={442} y={y + 21} a="start" s={13} c={cor.verm} f>
-              {i === 0 ? "nenhum pulo" : i === 1 ? "1 pulo" : `${i} pulos`}
+            <Tx x={334} y={y + 21.5} a="start" s={16.5}>
+              {3 * 2 ** i}
             </Tx>
+            <Et n={2}>
+              <Tx x={510} y={y + 21.5} s={16} c={cor.verm}>
+                {i}
+              </Tx>
+              <Rico x={400} y={y + 21.5} s={15.5}>
+                {`3 * 2^{${i}}`}
+              </Rico>
+            </Et>
           </g>
         );
       })}
@@ -155,120 +196,212 @@ function Corrente() {
 }
 
 function Relogio() {
-  const cx = (i: number) => 40 + i * 80;
+  const cx = (i: number) => 38 + i * 80.5;
   return (
-    <Folha h={180} r="De 0 a 120 minutos, de 20 em 20: 5, 10, 20, 40, 80, 160 e 320 bactérias, em 6 pulos">
-      <Fila t={[5, 10, 20, 40, 80, 160, 320]} s={Array(6).fill("*2")} w={44} g={36} x={18} fs={15} alvo={[6]} />
+    <Folha h={194} t="Divido o tempo, e o que sai já são os pulos" n={["A cultura dobra a cada 20 minutos, então cada arco vale 20 minutos: 120 ÷ 20 = @p{6} pulos.", "Ando 6 arcos a partir do 5: 10, 20, 40, 80, 160, **320**. Ou direto: 5 * 2^6 = 5 * 64 = 320.", "O 320 está na 7ª caixa, porque o minuto 0 também tem uma. Tempo dá pulos; posição eu ainda teria de tirar 1."]} r="De 0 a 120 minutos, de 20 em 20: 5, 10, 20, 40, 80, 160 e 320 bactérias, em 6 pulos">
+      <Fila t={[5, 10, 20, 40, 80, 160, 320]} s={Array(6).fill("*2")} w={46} g={34.5} x={15} y={42} fs={16} alvo={[6]} rev={{ 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2 }} ep={3} />
+      <Traco d={`M${cx(0)} 126H${cx(6)}`} e={1.6} />
       {[0, 20, 40, 60, 80, 100, 120].map((t, i) => (
-        <Tx key={t} x={cx(i)} y={124} s={13} b={400} f>
-          {`${t} min`}
-        </Tx>
+        <g key={t}>
+          <Traco d={`M${cx(i)} 121v10`} e={1.6} />
+          <Tx x={cx(i)} y={147} s={13} b={400} f>
+            {`${t} min`}
+          </Tx>
+        </g>
       ))}
-      <Chave x1={cx(0)} x2={cx(6)} y={142} c={cor.verm} t="120 ÷ 20 = 6 pulos" />
+      <Chave x1={cx(0)} x2={cx(6)} y={158} c={cor.verm} t="120 ÷ 20 = 6 pulos" />
     </Folha>
   );
 }
 
 function Desvaloriza() {
   const v = [10000, 8000, 6400, 5120];
-  const u = 0.012;
+  const u = 0.0136;
+  const base = 158;
   return (
-    <Folha h={180} r="Equipamento de 10.000 reais que perde 20% ao ano: 8.000, 6.400 e 5.120 depois de 3 anos">
+    <Folha h={204} t="A perda também encolhe" n={["Perde 20%, então fica com 80%. Cada seta multiplica por @r{0,8}.", "O tracejado é o que saiu no ano: 2.000, depois 1.600, depois 1.280. A porcentagem é a mesma, porém de um valor cada vez menor.", "“Depois de 3 anos” são 3 pulos: 10.000 * 0,8^3 = **5.120**. Tirar 60% de uma vez daria 4.000."]} r="Equipamento de 10.000 reais que perde 20% ao ano: 8.000, 6.400 e 5.120 depois de 3 anos">
       {v.map((n, i) => {
-        const x = 60 + i * 124;
+        const x = 26 + i * 144;
         return (
-          <g key={n}>
-            {i > 0 && <rect x={x} y={144 - v[i - 1] * u} width={64} height={(v[i - 1] - n) * u} fill={cor.papel} stroke={cor.verm} strokeWidth={1.4} strokeDasharray="4 3" />}
-            <rect x={x} y={144 - n * u} width={64} height={n * u} fill={i === 3 ? cor.marca : cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
-            <Tx x={x + 32} y={138} s={14}>
+          <Et key={n} n={i > 1 ? 2 : i}>
+            {i > 0 && (
+              <>
+                <rect x={x} y={base - v[i - 1] * u} width={74} height={(v[i - 1] - n) * u} fill={cor.vermF} stroke={cor.verm} strokeWidth={1.6} strokeDasharray="5 4" />
+                <Tx x={x + 37} y={base - ((v[i - 1] + n) / 2) * u + 4.5} s={12} c={cor.verm}>
+                  {`-${(v[i - 1] - n).toLocaleString("pt-BR")}`}
+                </Tx>
+              </>
+            )}
+            <rect x={x + 2.6} y={base - n * u} width={74} height={n * u} fill={cor.sombra} />
+            <rect x={x} y={base - n * u} width={74} height={n * u} fill={i === 3 ? cor.marca : cor.papel} stroke={cor.tinta} strokeWidth={1.8} />
+            <Tx x={x + 37} y={base - 12} s={15.5}>
               {n.toLocaleString("pt-BR")}
             </Tx>
             {i > 0 && (
               <>
-                <Seta x1={x - 54} y1={110} x2={x - 6} y2={110} c={cor.verm} />
-                <Tx x={x - 31} y={103} s={13} c={cor.verm} f>
-                  *0,8
-                </Tx>
+                <Seta x1={x - 65} y1={124} x2={x - 6} y2={124} c={cor.verm} />
+                <Pilula x={x - 37} y={106} t="*0,8" />
               </>
             )}
-            <Tx x={x + 32} y={163} s={13} b={400} f>
+            <Tx x={x + 37} y={base + 20} s={13} f>
               {i === 0 ? "novo" : i === 1 ? "depois de 1 ano" : `depois de ${i}`}
             </Tx>
-          </g>
+            <Tx x={x + 37} y={base + 38} s={12} b={400} c={cor.verm} f>
+              {i === 0 ? "0 pulo" : i === 1 ? "1 pulo" : `${i} pulos`}
+            </Tx>
+          </Et>
         );
       })}
+      <Traco d={`M14 ${base}H546`} e={2.2} />
+    </Folha>
+  );
+}
+
+/** Do 2º ao 5º termo: três pulos que se multiplicam. */
+function DistantesPG() {
+  return (
+    <Folha h={166} t="Divido as pontas e procuro quem, três vezes, dá aquilo" n={["Do 2º ao 5º são 5 − 2 = @p{3} pulos. Duas caixas vazias, três vãos.", "Os 3 pulos juntos multiplicaram por 162 ÷ 6 = 27. Subtrair as pontas aqui não serve: PG não soma.", "Procuro o número: 2 * 2 * 2 = 8, pouco. 3 * 3 * 3 = 27, achei. Preencho 18 e 54 e confiro: 54 * 3 = 162."]} r="Do 2º termo, 6, ao 5º termo, 162, são 3 pulos que juntos multiplicam por 27, então a razão é 3. As caixas do meio são 18 e 54">
+      <Fila t={[6, "", "", 162]} s={["*q", "*q", "*q"]} pos={[2, 3, 4, 5]} vazias={[1, 2]} x={76} y={44} w={50} g={69} />
+      <Et n={3}>
+        <Fila t={["", 18, 54, ""]} pos={false} vazias={[1, 2]} x={76} y={44} w={50} g={69} />
+        <Caixa x={76} y={44} w={50} t={6} />
+        <Caixa x={433} y={44} w={50} t={162} />
+      </Et>
+      <Et n={2}>
+        <Chave x1={101} x2={458} y={128} c={cor.verm} t="os 3 pulos juntos: 162 ÷ 6 = 27" />
+      </Et>
+    </Folha>
+  );
+}
+
+/** 512 dividido por 2 até chegar a 1. */
+function ContoDivisoes() {
+  const v = [512, 256, 128, 64, 32, 16, 8, 4, 2, 1];
+  const cx = (i: number) => 28 + i * 56;
+  return (
+    <Folha h={138} t="Divido até chegar a 1 e conto as divisões" n={["Conto os **arcos**, e não os números. São 10 números na fila e 9 divisões.", "Chegou exatamente em 1: o 512 é feito só de fatores 2, nove deles. 512 = 2^9.", "Se aparecesse resto em alguma divisão, o número não seria potência de 2, e aquele termo não estaria na PG."]} r="512 dividido por 2 nove vezes até chegar a 1">
+      <Fila t={v} s={["1ª", "2ª", "3ª", "4ª", "5ª", "6ª", "7ª", "8ª", "9ª"]} w={40} g={16} x={8} y={44} fs={15} pos={false} sfs={12.5} ha={18} />
+      {v.slice(1).map((_, i) => (
+        <Tx key={i} x={cx(i) + 28} y={102} s={12} b={400} c={cor.verm} f>
+          ÷2
+        </Tx>
+      ))}
+      <Et n={2}>
+        <Tx x={280} y={129} s={14} c={cor.verm} f>
+          9 divisões por 2, então 512 = 2^9
+        </Tx>
+      </Et>
     </Folha>
   );
 }
 
 function RetanguloQuadrado() {
+  const u = 10;
   return (
-    <Folha h={172} r="Um retângulo de 4 por 36 e um quadrado de 12 por 12 têm, os dois, 144 quadradinhos">
-      <rect x={40} y={60} width={360} height={40} fill={cor.papel} />
-      <Grade x={40} y={60} w={360} h={40} passo={10} c={cor.cinza} e={0.6} />
-      <rect x={40} y={60} width={360} height={40} fill="none" stroke={cor.tinta} strokeWidth={2} />
-      <Tx x={220} y={52} s={15} f>
+    <Folha h={194} t="A mesma quantidade de quadradinhos em duas formas" n={["Os vizinhos do 12 são 4 e 36. O 4 é 12 **÷ 3**, e o 36 é 12 **× 3**: um encolheu o que o outro esticou.", "Por isso o retângulo de 4 por 36 tem os mesmos quadradinhos do quadrado de 12 por 12: 144.", "Então o do meio, vezes ele mesmo, é o produto dos vizinhos. Se eu só tenho 4 e 36: 4 * 36 = 144, e quem multiplicado por si dá 144 é o **12**."]} r="Um retângulo de 4 por 36 e um quadrado de 12 por 12 têm, os dois, 144 quadradinhos">
+      <rect x={34 + 2.6} y={70 + 2.6} width={360} height={40} fill={cor.sombra} />
+      <rect x={34} y={70} width={360} height={40} fill={cor.papel} />
+      {[0, 1, 2].map((k) => (
+        <rect key={k} x={34 + k * 120} y={70} width={120} height={40} fill={[cor.vermF, cor.papel, cor.azulF][k]} />
+      ))}
+      <Grade x={34} y={70} w={360} h={40} passo={u} c={cor.cinza} e={0.6} />
+      <rect x={34} y={70} width={360} height={40} fill="none" stroke={cor.tinta} strokeWidth={2.2} />
+      <Tx x={214} y={60} s={16} f>
         36
       </Tx>
-      <Tx x={28} y={85} s={15} f>
+      <Tx x={20} y={95} s={16} f>
         4
       </Tx>
-      <Tx x={220} y={124} f>
-        4 * 36 = 144 quadradinhos
-      </Tx>
-      <rect x={424} y={20} width={120} height={120} fill={cor.marca} />
-      <Grade x={424} y={20} w={120} h={120} passo={10} c={cor.cinza} e={0.6} />
-      <rect x={424} y={20} width={120} height={120} fill="none" stroke={cor.tinta} strokeWidth={2} />
-      <Tx x={484} y={14} s={15} f>
-        12
-      </Tx>
-      <Tx x={412} y={34} s={15} f>
-        12
-      </Tx>
-      <Tx x={484} y={160} f>
-        12 * 12 = 144
-      </Tx>
+      <Et n={2}>
+        <Tx x={214} y={136} s={14.5} f>
+          4 * 36 = 144 quadradinhos
+        </Tx>
+        <Tx x={214} y={158} s={12.5} b={400} c={cor.cinza} f>
+          corto em 3 pedaços de 12 e empilho: vira o quadrado
+        </Tx>
+        <rect x={430 + 2.6} y={36 + 2.6} width={120} height={120} fill={cor.sombra} />
+        {[0, 1, 2].map((k) => (
+          <rect key={k} x={430} y={36 + k * 40} width={120} height={40} fill={[cor.vermF, cor.papel, cor.azulF][k]} />
+        ))}
+        <Grade x={430} y={36} w={120} h={120} passo={u} c={cor.cinza} e={0.6} />
+        <rect x={430} y={36} width={120} height={120} fill="none" stroke={cor.tinta} strokeWidth={2.2} />
+        <Tx x={490} y={26} s={16} f>
+          12
+        </Tx>
+        <Tx x={416} y={101} s={16} f>
+          12
+        </Tx>
+        <Tx x={490} y={180} s={14.5} f>
+          12 * 12 = 144
+        </Tx>
+      </Et>
+    </Folha>
+  );
+}
+
+/** Três vazias entre 2 e 162. */
+function InserirPG() {
+  return (
+    <Folha h={164} t="Três vazias, quatro vãos, quatro vezes a mesma razão" n={["2 pontas e 3 vazias são 5 caixas, com 4 vãos entre elas.", "Os 4 vãos juntos multiplicam por 162 ÷ 2 = 81. Procuro quem, quatro vezes, dá 81: 3 * 3 * 3 * 3. A razão é @r{3}.", "Preencho 6, 18, 54, e o próximo pulo cai no 162. O “positivos” do enunciado descarta o −3, que também daria 81."]} r="2, três caixas vazias e 162: cinco termos e quatro pulos de vezes 3. As caixas do meio são 6, 18 e 54">
+      <Fila t={[2, "", "", "", 162]} s={Array(4).fill("*q")} vazias={[1, 2, 3]} x={64} y={44} w={48} g={48} />
+      <Et n={3}>
+        <Fila t={["", 6, 18, 54, ""]} pos={false} vazias={[1, 2, 3]} x={64} y={44} w={48} g={48} />
+        <Caixa x={64} y={44} w={48} t={2} />
+        <Caixa x={448} y={44} w={48} t={162} />
+      </Et>
+      <Et n={2}>
+        <Chave x1={88} x2={472} y={128} c={cor.verm} t="4 vãos: 162 ÷ 2 = 81 = 3^4" />
+      </Et>
     </Folha>
   );
 }
 
 function Desloca() {
   const a = [3, 6, 12, 24, 48];
-  const cx = (i: number) => 110 + i * 72;
+  const cx = (i: number) => 108 + i * 76;
   return (
-    <Folha h={200} r="A linha S tem 3, 6, 12, 24, 48. A linha 2S tem 6, 12, 24, 48, 96. Os iguais se cancelam e sobram 96 e 3">
-      <Tx x={52} y={66} s={18} f>
+    <Folha h={218} t="Multiplico tudo por 2 e quase tudo se cancela" n={["Embaixo está a mesma soma com cada termo dobrado. Escrevo o 6 debaixo do 6, o 12 debaixo do 12: a linha inteira anda uma casa.", "Subtraio uma da outra. Tudo que tem par some, e sobram as duas pontas: @r{96}, só embaixo, e **3**, só em cima.", "2S − S é um S só: 96 − 3 = **93**. O 96 é 3 * 2^5, o termo que viria depois do último."]} r="A linha S tem 3, 6, 12, 24, 48. A linha 2S tem 6, 12, 24, 48, 96. Os iguais se cancelam e sobram 96 e 3">
+      <Tx x={46} y={70} s={19} f>
         S =
       </Tx>
-      <Tx x={48} y={136} s={18} f>
+      <Tx x={42} y={144} s={19} f>
         2S =
       </Tx>
       {a.map((n, i) => (
         <g key={n}>
-          <Caixa x={cx(i) - 22} y={42} w={44} h={36} t={n} s={16} e={i === 0 ? "alvo" : "clara"} />
-          <Caixa x={cx(i + 1) - 22} y={112} w={44} h={36} t={n * 2} s={16} e={i === 4 ? "alvo" : "clara"} />
-          {i > 0 && <Traco d={`M${cx(i) - 26} 82L${cx(i) + 26} 38M${cx(i) - 26} 152L${cx(i) + 26} 108`} c={cor.verm} e={1.6} />}
-          {i > 0 && <Traco d={`M${cx(i)} 80V110`} c={cor.verm} e={1.2} tr="3 3" />}
+          <Caixa x={cx(i) - 24} y={44} w={48} h={38} t={n} s={17} e={i === 0 ? "alvo" : "clara"} />
+          <Caixa x={cx(i + 1) - 24} y={118} w={48} h={38} t={n * 2} s={17} e={i === 4 ? "alvo" : "clara"} />
+          <Seta x1={cx(i) + 20} y1={86} x2={cx(i + 1) - 18} y2={114} c={cor.verm} e={1.3} />
+          {i > 0 && (
+            <Et n={2}>
+              <Traco d={`M${cx(i) - 28} 86L${cx(i) + 28} 40M${cx(i) - 28} 160L${cx(i) + 28} 114`} c={cor.verm} e={2} />
+            </Et>
+          )}
         </g>
       ))}
-      <Tx x={cx(0)} y={30} s={13} f>
-        sobra
-      </Tx>
-      <Tx x={cx(5)} y={100} s={13} f>
-        sobra
-      </Tx>
-      <Tx x={290} y={184} s={15} f>
-        2S − S = 96 − 3 = 93
-      </Tx>
+      <Pilula x={cx(0) + 26} y={103} t="*2" s={12} />
+      <Et n={2}>
+        <Tx x={cx(0)} y={32} s={13} f>
+          sobra
+        </Tx>
+        <Tx x={cx(5)} y={106} s={13} f>
+          sobra
+        </Tx>
+      </Et>
+      <Et n={3}>
+        <Tx x={298} y={200} s={17} f={cor.marca}>
+          2S − S = 96 − 3 = 93
+        </Tx>
+      </Et>
     </Folha>
   );
 }
 
 function Metades() {
-  const L = 160;
+  const L = 168;
   const r: [number, number, number, number, string][] = [];
-  let x = 40;
-  let y = 20;
+  let x = 20;
+  let y = 16;
   let w = L;
   let h = L;
   for (let k = 1; k <= 7; k++) {
@@ -282,41 +415,84 @@ function Metades() {
       h /= 2;
     }
   }
-  const X = (v: number) => 244 + v * 12.4;
+  const X = (v: number) => 228 + v * 13;
   const s = [0, 12, 18, 21, 22.5];
+  const F = [cor.marca, cor.vermF, cor.azulF, cor.verdeF, cor.claro, cor.papel, cor.claro];
   return (
-    <Folha h={200} r="Um quadrado cortado em metades sucessivas, e a soma 12 mais 6 mais 3 mais 1,5 chegando perto de 24">
+    <Folha h={216} t="A soma encosta e não passa" n={["Pinto metade do quadrado, depois metade do que sobrou, e assim por diante. Sempre resta um pedaço em branco para cortar, então o total chega perto de 1 e não passa.", "Na reta é igual: do 0 pulo 12, depois 6, 3, 1,5. Cada pulo anda **metade da distância que falta** até o 24.", "Pela fórmula: 12 ÷ (1 − 0,5) = 12 ÷ 0,5 = @p{24}."]} r="Um quadrado cortado em metades sucessivas, e a soma 12 mais 6 mais 3 mais 1,5 chegando perto de 24">
+      <rect x={22.6} y={19} width={L} height={L} fill={cor.sombra} />
+      <rect x={x} y={y} width={w} height={h} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
       {r.map(([a, b, c, d, t], i) => (
         <g key={i}>
-          <rect x={a} y={b} width={c} height={d} fill={i % 2 ? cor.claro : cor.papel} stroke={cor.tinta} strokeWidth={1.4} />
+          <rect x={a} y={b} width={c} height={d} fill={F[i]} stroke={cor.tinta} strokeWidth={1.6} />
           {i < 4 && (
-            <Tx x={a + c / 2} y={b + d / 2 + 5} s={i < 3 ? 15 : 11}>
+            <Tx x={a + c / 2} y={b + d / 2 + 5} s={i < 2 ? 17 : 14}>
               {t}
             </Tx>
           )}
         </g>
       ))}
-      <Tx x={120} y={196} s={13} f>
+      <Tx x={104} y={206} s={13} f>
         os pedaços enchem 1 quadrado
       </Tx>
-      <Traco d={`M${X(0)} 110H${X(24) + 8}`} e={2} />
-      {s.slice(1).map((v, i) => (
-        <Arco key={v} x1={X(s[i])} x2={X(v)} y={107} h={i === 0 ? 34 : i === 1 ? 24 : i === 2 ? 16 : 10} t={i < 3 ? `+${v - s[i]}` : undefined} s={12} />
-      ))}
-      {[0, 12, 18, 21].map((v) => (
-        <Tx key={v} x={X(v)} y={128} s={13} f>
-          {v}
+      <Et n={2}>
+        <Seta x1={X(0) - 6} y1={112} x2={X(24) + 16} y2={112} />
+        {s.slice(1).map((v, i) => (
+          <Arco key={v} x1={X(s[i]) + 2} x2={X(v) - 1} y={106} h={[40, 30, 21, 13][i]} t={i < 3 ? `+${v - s[i]}` : undefined} s={12.5} />
+        ))}
+        {[0, 12, 18, 21].map((v) => (
+          <g key={v}>
+            <Traco d={`M${X(v)} 107v10`} e={1.5} />
+            <Tx x={X(v)} y={133} s={14} f>
+              {v}
+            </Tx>
+          </g>
+        ))}
+        <Traco d={`M${X(24)} 66V124`} c={cor.azul} e={2.8} />
+        <Tx x={X(24)} y={59} s={16} c={cor.azul} f>
+          24
         </Tx>
-      ))}
-      <Traco d={`M${X(24)} 84V116`} c={cor.azul} e={2.4} />
-      <Tx x={X(24)} y={78} s={14} c={cor.azul} f>
-        24
+        <Traco d={`M${X(12)} 142v6H${X(24)}v-6`} c={cor.azul} e={1.3} />
+        <Tx x={X(18)} y={165} s={12.5} b={400} c={cor.azul} f>
+          faltavam 12
+        </Tx>
+        <Tx x={386} y={192} s={13.5} f>
+          12 + 6 + 3 + 1,5 + … encosta em 24
+        </Tx>
+      </Et>
+    </Folha>
+  );
+}
+
+/** PG e PA com o mesmo segundo termo. */
+function MesmoSegundo() {
+  const linha = (y: number, nome: string, op: string, fim: number | string, alvo: boolean, e: number) => (
+    <g>
+      <Tx x={44} y={y + 26} s={17} f>
+        {nome}
       </Tx>
-      <Tx x={392} y={160} s={13} f>
-        12 + 6 + 3 + 1,5 + … encosta em 24
+      <Ate n={e}>
+        <Caixa x={96 + 126} y={y} w={56} t="x" e="vazia" />
+      </Ate>
+      <Fila t={[2, "x = 6", fim]} s={[op, op]} pos={false} x={96} y={y} w={56} g={70} ha={13} fs={16} alvo={alvo ? [2] : []} rev={alvo ? { 1: e, 2: e } : { 1: e }} />
+    </g>
+  );
+  return (
+    <Folha h={198} t="Começo pela fila que tem mais coisa preenchida" n={["A PG tem as duas pontas, 2 e 18. A PA só tem o começo. Então eu resolvo a PG primeiro.", "O x é o do meio da PG: x * x = 2 * 18 = 36, e x = **6**. Os termos são positivos, por isso não uso −6.", "Desço o 6 para a PA: @r{r} = 6 − 2 = 4, e o 3º termo é 6 + 4 = **10**."]} r="PG: 2, 6, 18. PA: 2, 6, 10. O segundo termo é o mesmo">
+      {linha(36, "PG", "*q", 18, false, 2)}
+      {linha(136, "PA", "+r", 10, true, 3)}
+      <Seta x1={250} y1={82} x2={250} y2={131} c={cor.azul} tracejada />
+      <Tx x={420} y={50} a="start" s={13.5} f>
+        2 e 18: duas pontas
       </Tx>
-      <Tx x={392} y={177} s={13} f>
-        e não passa dele
+      <Tx x={420} y={102} a="start" s={13} c={cor.azul} f>
+        o x é o mesmo
+      </Tx>
+      <Tx x={420} y={120} a="start" s={13} c={cor.azul} f>
+        nas duas filas
+      </Tx>
+      <Tx x={420} y={164} a="start" s={13.5} f>
+        só o começo
       </Tx>
     </Folha>
   );
@@ -485,10 +661,7 @@ export function P3() {
         <Ex>
           <P>{`Em uma PG, #a_2 = 6# e #a_5 = 162#. Qual é a razão?`}</P>
           <Fig>
-            <Folha h={150} r="Do 2º termo, 6, ao 5º termo, 162, são 3 pulos que juntos multiplicam por 27">
-              <Fila t={[6, "", "", 162]} s={["*q", "*q", "*q"]} pos={[2, 3, 4, 5]} vazias={[1, 2]} w={48} g={52} />
-              <Chave x1={124} x2={424} y={122} c={cor.verm} t="os 3 pulos juntos: 162 ÷ 6 = 27" />
-            </Folha>
+            <DistantesPG />
           </Fig>
           <P>Os três pulos juntos multiplicaram o 6 por 27. Então eu procuro o número que, usado três vezes na multiplicação, dá 27:</P>
           <Conta l={["@r{q}*@r{q}*@r{q} = 27 // os três pulos juntos", "q^{@p{3}} = 27", "q = @r{3} // #3*3*3 = 27#"]} />
@@ -514,21 +687,18 @@ export function P3() {
           <Conta solta l={["1536 ÷ 3 = 512 // tudo o que os pulos multiplicaram"]} />
           <P>Agora falta saber quantos fatores 2 existem dentro do 512. Eu vou dividindo por 2 até chegar a 1, e conto as divisões:</P>
           <Fig>
-            <Folha h={120} r="512 dividido por 2 nove vezes até chegar a 1">
-              <Fila t={[512, 256, 128, 64, 32, 16, 8, 4, 2, 1]} s={["1ª", "2ª", "3ª", "4ª", "5ª", "6ª", "7ª", "8ª", "9ª"]} w={38} g={18} x={10} fs={14} pos={false} sfs={12} />
-              <Tx x={280} y={105} c={cor.verm} f>
-                9 divisões por 2, então 512 = 2^9
-              </Tx>
-            </Folha>
+            <ContoDivisoes />
           </Fig>
           <Conta l={["2^{n - 1} = 2^9 // bases iguais, então os expoentes são iguais", "n - 1 = 9 // a quantidade de pulos", "n = @p{10} // a posição"]} />
           <P>De novo, 9 é a quantidade de pulos, e a posição é 10. É o mesmo caminho de volta da PA, com a divisão no lugar da subtração:</P>
           <Fig>
             <Esteira
+              nomes={["posição", "pulos", "multiplicou", "termo"]}
+              n={["Ida: a posição perde 1 e vira pulos; os pulos viram expoente; no fim eu multiplico pelo 3, que já estava lá.", "Volta: tiro o 3 do caminho com uma divisão, conto quantos 2 há no 512 e só então somo 1.", "O 9 é o expoente, ou seja, **pulos**. A posição pedida é 10."]}
               r="Ida: 9 pulos, 2 elevado a 9 é 512, vezes 3 é 1536. Volta: 1536, dividido por 3 é 512, contando as divisões por 2 são 9, mais 1 é 10"
               l={[
-                { t: "da posição|ao termo", v: [10, 9, 512, 1536], o: ["-1", "2^9", "*3"], alvo: 3 },
-                { t: "do termo|à posição", v: [1536, 512, 9, 10], o: ["÷3", "conto ÷2", "+1"], alvo: 3 },
+                { t: "da posição|ao termo", v: [10, 9, 512, 1536], o: ["-1", "2^9", "*3"] },
+                { t: "do termo|à posição", v: [1536, 512, 9, 10], o: ["÷3", "conto ÷2", "+1"] },
               ]}
             />
           </Fig>
@@ -566,7 +736,7 @@ export function P3() {
         </Ex>
         <P>Os pares das pontas também existem na PG. Na PA eles tinham a mesma soma; aqui têm o mesmo **produto**:</P>
         <Fig>
-          <Pontas t={[2, 6, 18, 54]} soma="108" passo={26} />
+          <Pontas t={[2, 6, 18, 54]} soma="108" w={48} g={50} op="*" tit="Na PG, os pares das pontas se multiplicam" n={["Multiplico as pontas: 2 * 54 = 108.", "Dou um passo para dentro: o da esquerda triplica, o da direita cai para a terça parte. O produto continua 108.", "Se eu somasse, daria 56 e 24. A soma igual é da PA, e aqui não serve."]} />
         </Fig>
         <P>{`#2*54 = 108# e #6*18 = 108#. A conferência pelas posições continua igual: #1 + 4 = 2 + 3#. Então, se uma questão disser #a_2*a_7 = 50#, eu já sei que #a_4*a_5 = 50#, pois #2 + 7 = 4 + 5#.`}</P>
       </Sec>
@@ -576,9 +746,7 @@ export function P3() {
         <Ex>
           <P>Inserir 3 meios geométricos positivos entre 2 e 162.</P>
           <Fig>
-            <Folha h={120} r="2, três caixas vazias e 162: cinco termos e quatro pulos">
-              <Fila t={[2, "", "", "", 162]} s={Array(4).fill("*q")} vazias={[1, 2, 3]} w={48} g={42} />
-            </Folha>
+            <InserirPG />
           </Fig>
           <P>Três vazias mais duas pontas: 5 termos, 4 pulos.</P>
           <Conta l={["162 ÷ 2 = 81 // quanto os 4 pulos multiplicam juntos", "q^{@p{4}} = 81", "q = @r{3} // #3*3*3*3 = 81#"]} />
@@ -654,7 +822,7 @@ export function P3() {
         <h4>Produto dos termos</h4>
         <P>{`Para multiplicar todos os termos de uma PG positiva, eu uso os pares das pontas, que têm o mesmo produto. Em 1, 2, 4, 8 são dois pares de 8, e #8*8 = 64#. Escrito para qualquer quantidade: #P_n = (a_1*a_n)^{n ÷ 2}#.`}</P>
         <Fig>
-          <Pontas t={[1, 2, 4, 8]} soma="8" passo={26} />
+          <Pontas t={[1, 2, 4, 8]} soma="8" w={48} g={50} op="*" tit="Dois pares de 8, e o produto é 8 vezes 8" n={["As pontas dão 1 * 8 = 8.", "Os de dentro dão 2 * 4 = 8. Quatro termos formam 4 ÷ 2 = 2 pares: 8 * 8 = **64**. É o expoente n ÷ 2 da fórmula."]} />
         </Fig>
         <P>{`Nenhuma das 27 questões de Escrevente da [[tjsp]] pediu soma infinita nem produto. Os dois estão aqui porque fazem parte de PG. Se o tempo estiver curto, comece pelo termo geral e pela soma.`}</P>
       </Sec>
@@ -681,23 +849,7 @@ export function P3() {
           <P>“Uma PA e uma PG de termos positivos começam com 2 e têm o mesmo segundo termo. O terceiro termo da PG é 18. Qual é o terceiro termo da PA?”</P>
           <P>Eu escrevo as duas filas, uma embaixo da outra, e preencho o que sei:</P>
           <Fig>
-            <Folha h={180} r="PG: 2, 6, 18. PA: 2, 6, interrogação. O segundo termo é o mesmo">
-              <Tx x={60} y={66} s={16} f>
-                PG
-              </Tx>
-              <Tx x={60} y={146} s={16} f>
-                PA
-              </Tx>
-              <Fila t={[2, "x", 18]} s={["*q", "*q"]} pos={false} x={120} y={40} g={80} ha={12} />
-              <Fila t={[2, "x", "?"]} s={["+r", "+r"]} pos={false} x={120} y={120} g={80} alvo={[2]} ha={12} />
-              <Traco d="M260 82V116" c={cor.azul} e={2} tr="4 3" />
-              <Tx x={420} y={96} a="start" s={13} c={cor.azul} f>
-                o x é o mesmo
-              </Tx>
-              <Tx x={420} y={113} a="start" s={13} c={cor.azul} f>
-                nas duas filas
-              </Tx>
-            </Folha>
+            <MesmoSegundo />
           </Fig>
           <P>A PG tem duas pontas conhecidas, então começo por ela, com o termo do meio: #x^2 = 2*18 = 36#, e #x = 6#, pois os termos são positivos. Agora o 6 vai para a PA: #r = 6 - 2 = 4#, e o terceiro termo é #6 + 4 = 10#.</P>
         </Ex>

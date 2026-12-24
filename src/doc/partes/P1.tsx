@@ -5,120 +5,193 @@ import { TiraPedacos } from "../figurasPadroes";
 import { Legenda } from "../figurasRevisao";
 import { secao } from "../indice";
 import { MexaResto } from "../mexer";
-import { Fila, Folha, Seta, Traco, Tx, cor } from "../svg";
+import { Et, Fila, Folha, Pilula, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Dupla, Ex, Fig, P, Parte, Passos, Sec, Tab, Trechos } from "../texto";
+import { DoisNiveis } from "./P4";
+
+/** A fila do balcão antes e depois de Ana e Bruno trocarem de lugar. */
+function FilaBalcao() {
+  const linha = (y: number, t: string[], alvo: number[]) => <Fila t={t} w={92} g={20} y={y} h={36} fs={16} alvo={alvo} x={100} />;
+  return (
+    <Folha h={204} t="Mesmas pessoas, outra ordem, outra sequência" n={["O balcão fica à esquerda, e eu conto a partir dele. **Carla** é o termo. O @p{3} embaixo dela é a posição.", "Ana e Bruno trocaram de lugar. Ninguém entrou e ninguém saiu, porém o 1º termo agora é Bruno: é outra sequência."]} r="Fila com Ana na 1ª posição, Bruno na 2ª, Carla na 3ª e Davi na 4ª. Embaixo, a mesma fila com Bruno na 1ª e Ana na 2ª">
+      <rect x={6} y={14} width={62} height={178} rx={6} fill={cor.sombra} />
+      <rect x={4} y={12} width={62} height={178} rx={6} fill={cor.claro} stroke={cor.tinta} strokeWidth={1.6} />
+      <Tx x={35} y={105} s={13.5}>
+        balcão
+      </Tx>
+      {linha(16, ["Ana", "Bruno", "Carla", "Davi"], [2])}
+      <Et n={2}>
+        {linha(124, ["Bruno", "Ana", "Carla", "Davi"], [])}
+        <Seta x1={148} y1={88} x2={252} y2={119} c={cor.verm} />
+        <Seta x1={256} y1={88} x2={152} y2={119} c={cor.verm} />
+        <Tx x={292} y={108} a="start" s={13} c={cor.verm} f>
+          trocaram de lugar
+        </Tx>
+      </Et>
+    </Folha>
+  );
+}
+
+/** O número de dentro e o de baixo, com a caixa pedida marcada. */
+function DentroEmbaixo() {
+  return (
+    <Folha h={142} t="Dois números em cada caixa, com funções diferentes" n={["**Dentro** está o termo, o valor. É com ele que eu faço conta.", "@p{Embaixo} está a posição, o lugar. Ela não aparece escrita na prova: sou eu que numero.", "Na caixa marcada, o 14 está dentro e o 4 embaixo. “O 4º termo é 14”, e não “o 14º termo é 4”."]} r="Sequência 5, 8, 11, 14, 17 com as posições de 1 a 5 embaixo. O 4º termo é 14">
+      <Fila t={[5, 8, 11, 14, 17]} x={150} y={22} w={42} g={38} alvo={[3]} ep={2} />
+      <Tx x={132} y={47} a="end" f>
+        termo
+      </Tx>
+      <Et n={2}>
+        <Tx x={132} y={85} a="end" c={cor.azul} f>
+          posição
+        </Tx>
+      </Et>
+      <Et n={3}>
+        <rect x={383} y={14} width={56} height={86} rx={9} fill="none" stroke={cor.tinta} strokeWidth={1.8} strokeDasharray="5 4" />
+        <Tx x={411} y={122} s={13} f>
+          o 4º termo é 14
+        </Tx>
+      </Et>
+    </Folha>
+  );
+}
 
 function Desmonta() {
   return (
-    <Folha h={140} r="A escrita a índice 4 igual a 14, com cada parte identificada">
-      <rect x={180} y={20} width={200} height={80} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
-      <text x={214} y={74} fontSize={48} fontStyle="italic" fontWeight={600} fill={cor.tinta}>
+    <Folha h={212} t="Como se lê a escrita da prova" n={["O “a” é só o nome da fila. Poderia ser b ou x, e a leitura não mudaria.", "O número pequeno é o @p{lugar}. Leio primeiro ele: “na 4ª caixa…”.", "O que vem depois do igual é o **valor**: “…está o 14”. Trocar os dois fala de outra caixa, a 14ª, que guardaria o 4."]} r="A escrita a índice 4 igual a 14, com cada parte identificada. Ao lado, a escrita trocada, a índice 14 igual a 4, que fala de outra caixa">
+      <rect x={162.6} y={22.8} width={210} height={88} rx={8} fill={cor.sombra} />
+      <rect x={160} y={20} width={210} height={88} rx={8} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.8} />
+      <text x={194} y={80} fontSize={54} fontStyle="italic" fontWeight={600} fill={cor.tinta}>
         a
       </text>
-      <text x={241} y={86} fontSize={30} fontWeight={600} fill={cor.azul}>
+      <text x={224} y={92} fontSize={33} fontWeight={600} fill={cor.azul}>
         4
       </text>
-      <text x={272} y={74} fontSize={42} fontWeight={600} fill={cor.tinta}>
+      <text x={256} y={78} fontSize={44} fontWeight={600} fill={cor.tinta}>
         =
       </text>
-      <text x={312} y={74} fontSize={46} fontWeight={600} fill={cor.tinta}>
+      <rect x={294} y={36} width={64} height={56} rx={6} fill={cor.marca} />
+      <text x={300} y={80} fontSize={48} fontWeight={600} fill={cor.tinta}>
         14
       </text>
-      <Seta x1={150} y1={46} x2={206} y2={58} />
-      <Tx x={144} y={44} a="end" f>
+      <Seta x1={126} y1={54} x2={186} y2={62} />
+      <Tx x={120} y={48} a="end" f>
         nome da
       </Tx>
-      <Tx x={144} y={61} a="end" f>
+      <Tx x={120} y={66} a="end" f>
         sequência
       </Tx>
-      <Seta x1={250} y1={120} x2={250} y2={92} c={cor.azul} />
-      <Tx x={262} y={126} a="start" c={cor.azul} f>
-        índice: é a posição
-      </Tx>
-      <Seta x1={410} y1={46} x2={366} y2={58} />
-      <Tx x={416} y={44} a="start" f>
-        termo: o valor que
-      </Tx>
-      <Tx x={416} y={61} a="start" f>
-        está na 4ª caixa
-      </Tx>
+      <Et n={2}>
+        <Seta x1={234} y1={128} x2={234} y2={100} c={cor.azul} />
+        <Tx x={246} y={134} a="start" c={cor.azul} f>
+          índice: é a posição
+        </Tx>
+      </Et>
+      <Et n={3}>
+        <Seta x1={404} y1={54} x2={364} y2={60} />
+        <Tx x={410} y={48} a="start" f>
+          termo: o valor que
+        </Tx>
+        <Tx x={410} y={66} a="start" f>
+          está na 4ª caixa
+        </Tx>
+        <Traco d="M0 154H560" c={cor.borda} e={1} />
+        <Tx x={150} y={186} s={20} f m>
+          {"a_4 = 14"}
+        </Tx>
+        <Tx x={215} y={186} a="start" s={13} b={400} f>
+          4ª caixa, valor 14
+        </Tx>
+        <Tx x={390} y={186} s={20} c={cor.verm} f m>
+          {"a_{14} = 4"}
+        </Tx>
+        <Tx x={437} y={186} a="start" s={13} b={400} f>
+          14ª caixa, valor 4
+        </Tx>
+      </Et>
     </Folha>
   );
 }
 
 function Bifurca() {
   return (
-    <Folha h={220} r="Depois de 2 e 4, a sequência pode seguir para 6, 8, 10 somando 2 ou para 8, 16, 32 multiplicando por 2">
-      <Fila t={[2, 4]} x={20} y={100} g={40} pos={false} />
-      <Seta x1={142} y1={112} x2={216} y2={64} c={cor.verm} />
-      <Tx x={166} y={74} c={cor.verm} s={15} f>
-        *2
-      </Tx>
-      <Seta x1={142} y1={128} x2={216} y2={176} c={cor.verm} />
-      <Tx x={166} y={172} c={cor.verm} s={15} f>
-        +2
-      </Tx>
-      <Fila t={[8, 16, 32]} s={["*2", "*2"]} x={220} y={40} pos={false} alvo={[0]} />
-      <Fila t={[6, 8, 10]} s={["+2", "+2"]} x={220} y={160} pos={false} alvo={[0]} />
-      <Tx x={470} y={58} a="start" s={15} f>
-        PG
-      </Tx>
-      <Tx x={470} y={76} a="start" s={12.5} b={400} f>
-        dobra sempre
-      </Tx>
-      <Tx x={470} y={178} a="start" s={15} f>
-        PA
-      </Tx>
-      <Tx x={470} y={196} a="start" s={12.5} b={400} f>
-        soma 2 sempre
+    <Folha h={236} t="Dois termos aceitam duas regras. O terceiro escolhe" n={["Do 2 ao 4 cabem duas leituras: somou 2 ou multiplicou por 2. Com 2 e 4 na mão, eu ainda não sei qual.", "Se vier **8**, a divisão se repete: 4 ÷ 2 = 2 e 8 ÷ 4 = 2. É PG.", "Se vier **6**, a subtração se repete: 4 − 2 = 2 e 6 − 4 = 2. É PA. Por isso eu confiro sempre três termos."]} r="Depois de 2 e 4, a sequência pode seguir para 6, 8, 10 somando 2 ou para 8, 16, 32 multiplicando por 2">
+      <Fila t={[2, 4]} s={["?"]} x={14} y={102} g={44} pos={false} />
+      <Et n={2}>
+        <Seta x1={144} y1={112} x2={208} y2={66} c={cor.verm} />
+        <Pilula x={166} y={76} t="*2" s={14} />
+        <Fila t={[8, 16, 32]} s={["*2", "*2"]} x={214} y={42} pos={false} alvo={[0]} />
+        <Tx x={428} y={57} a="start" s={16} f>
+          PG
+        </Tx>
+        <Tx x={428} y={77} a="start" s={13} b={400} f>
+          8 ÷ 4 = 2, dobrou
+        </Tx>
+      </Et>
+      <Et n={3}>
+        <Seta x1={144} y1={132} x2={208} y2={178} c={cor.verm} />
+        <Pilula x={166} y={170} t="+2" s={14} />
+        <Fila t={[6, 8, 10]} s={["+2", "+2"]} x={214} y={166} pos={false} alvo={[0]} />
+        <Tx x={428} y={181} a="start" s={16} f>
+          PA
+        </Tx>
+        <Tx x={428} y={201} a="start" s={13} b={400} f>
+          6 - 4 = 2, somou 2
+        </Tx>
+      </Et>
+      <Tx x={234} y={128} s={12.5} b={400} c={cor.cinza} f>
+        o 3º termo decide
       </Tx>
     </Folha>
   );
 }
 
 const num = (id: string) => secao(id).num;
-const testes: [string, string, string][] = [
-  ["A diferença entre vizinhos", "dá sempre o mesmo número?", "PA: Parte 2"],
-  ["A divisão entre vizinhos", "dá sempre o mesmo número?", "PG: Parte 3"],
-  ["As diferenças formam", "uma PA ou uma PG?", `Some as diferenças: ${num("dif-pa")} e ${num("dif-pg")}`],
-  ["As diferenças voltam", "na mesma ordem, em bloco?", `Some o bloco de pulos: ${num("pulos-bloco")}`],
-  ["As divisões mudam", "seguindo uma regra?", `Escreva as divisões: ${num("fatores")}`],
-  ["Os números sobem, descem", "e voltam a subir?", `Separe as filas: ${num("filas")}`],
-  ["Cada termo é a soma", "dos que vêm antes?", `Some os anteriores: ${num("anteriores")}`],
-  ["Um pedaço inteiro", "volta na mesma ordem?", `Ciclo e resto: ${num("ciclo")}`],
-  ["Desce de 1 em 1", "e de repente despenca?", `Regra com teste: ${num("teste")}`],
+/** As duas linhas da pergunta, para onde ir e um começo de fila que responde “sim”. */
+const testes: [string, string, string, string][] = [
+  ["A diferença entre vizinhos", "dá sempre o mesmo número?", "PA: Parte 2", "3, 7, 11, 15"],
+  ["A divisão entre vizinhos", "dá sempre o mesmo número?", "PG: Parte 3", "3, 6, 12, 24"],
+  ["As diferenças formam", "uma PA ou uma PG?", `Some as diferenças: ${num("dif-pa")} e ${num("dif-pg")}`, "3, 5, 8, 12"],
+  ["As diferenças voltam", "na mesma ordem, em bloco?", `Some o bloco de pulos: ${num("pulos-bloco")}`, "4, 7, 8, 13, 16, 17"],
+  ["As divisões mudam", "seguindo uma regra?", `Escreva as divisões: ${num("fatores")}`, "2, 4, 12, 48"],
+  ["Os números sobem, descem", "e voltam a subir?", `Separe as filas: ${num("filas")}`, "2, 50, 5, 45, 8"],
+  ["Cada termo é a soma", "dos que vêm antes?", `Some os anteriores: ${num("anteriores")}`, "1, 1, 2, 3, 5, 8"],
+  ["Um pedaço inteiro", "volta na mesma ordem?", `Ciclo e resto: ${num("ciclo")}`, "A, B, C, A, B, C"],
+  ["Desce de 1 em 1", "e de repente despenca?", `Regra com teste: ${num("teste")}`, "56, 55, 54, 18, 6"],
 ];
 
 function Mapa() {
+  const P0 = 66;
   return (
-    <Folha h={testes.length * 63 + 8} lisa r="Mapa de testes, na ordem: diferença, divisão, diferenças das diferenças, diferenças que voltam em bloco, divisões que mudam, filas, soma dos anteriores, ciclo e regra com teste">
-      {testes.map(([a, b, c], i) => {
-        const y = 3 + i * 63;
+    <Folha h={testes.length * P0 + 14} lisa t="Uma pergunta por vez, da mais rápida para a mais demorada" n={["Eu desço enquanto a resposta for **não** e saio para a direita no primeiro **sim**. Dentro do amarelo há uma fila que sairia naquela linha.", "“Sim” só vale se a regra servir para **todos** os termos dados. Se falhar no último, a resposta é não, e eu continuo descendo."]} r="Mapa de testes, na ordem: diferença, divisão, diferenças das diferenças, diferenças que voltam em bloco, divisões que mudam, filas, soma dos anteriores, ciclo e regra com teste">
+      {testes.map(([a, b, c, ex], i) => {
+        const y = 10 + i * P0;
         return (
           <g key={i}>
-            <rect x={2} y={y} width={246} height={42} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
-            <circle cx={26} cy={y + 21} r={12} fill={cor.azul} />
-            <Tx x={26} y={y + 26} c={cor.papel} s={14}>
+            <rect x={6.6} y={y + 2.8} width={248} height={44} rx={6} fill={cor.sombra} />
+            <rect x={4} y={y} width={248} height={44} rx={6} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.7} />
+            <circle cx={27} cy={y + 22} r={12.5} fill={cor.tinta} />
+            <Tx x={27} y={y + 27} c={cor.papel} s={14}>
               {i + 1}
             </Tx>
-            <Tx x={48} y={y + 17.5} a="start" s={13.5}>
+            <Tx x={49} y={y + 18.5} a="start" s={13.5}>
               {a}
             </Tx>
-            <Tx x={48} y={y + 33.5} a="start" s={13.5}>
+            <Tx x={49} y={y + 35.5} a="start" s={13.5}>
               {b}
             </Tx>
-            <Seta x1={250} y1={y + 21} x2={326} y2={y + 21} />
-            <Tx x={286} y={y + 14} s={12.5} b={400}>
-              sim
-            </Tx>
-            <rect x={330} y={y + 2} width={228} height={38} fill={cor.marca} />
-            <Tx x={344} y={y + 26} a="start" s={14}>
+            <Seta x1={258} y1={y + 22} x2={322} y2={y + 22} c={cor.verde} />
+            <Pilula x={286} y={y + 22} t="sim" s={12.5} c={cor.verde} />
+            <rect x={326} y={y} width={230} height={44} rx={6} fill={cor.marca} />
+            <Tx x={338} y={y + 19} a="start" s={14}>
               {c}
+            </Tx>
+            <Tx x={338} y={y + 36} a="start" s={12.5} b={400}>
+              {ex}
             </Tx>
             {i < testes.length - 1 && (
               <>
-                <Seta x1={125} y1={y + 43} x2={125} y2={y + 62} />
-                <Tx x={134} y={y + 57} a="start" s={12.5} b={400}>
+                <Seta x1={128} y1={y + 48} x2={128} y2={y + P0 - 1} />
+                <Tx x={138} y={y + 60} a="start" s={12.5} b={400}>
                   não
                 </Tx>
               </>
@@ -126,8 +199,8 @@ function Mapa() {
           </g>
         );
       })}
-      <Traco d={`M125 ${testes.length * 63 - 17}v19`} tr="3 3" />
-      <Tx x={134} y={testes.length * 63} a="start" s={12.5} b={400}>
+      <Traco d={`M128 ${testes.length * P0 - 10}v18`} tr="3 3" />
+      <Tx x={138} y={testes.length * P0 + 5} a="start" s={12.5} b={400}>
         {`não: compare com quadrados, olhe os algarismos (${num("quadrados")} a ${num("algarismos")})`}
       </Tx>
     </Folha>
@@ -154,6 +227,7 @@ export function P1() {
         <Fig>
           <Legenda />
         </Fig>
+        <P>{`As letras pretas embaixo de cada figura, a, b, c, seguem a ordem em que eu faria no papel. Na tela, o botão “Montar passo a passo” mostra uma etapa por vez: antes de avançar, tente dizer o que vem. No PDF, cubra as notas com a mão e faça o mesmo.`}</P>
         <P>{`Vermelho é o que acontece de um termo para o outro: somar 4, dobrar, tirar 3. Azul é lugar: posição, ou quantidade de pulos dentro de uma conta. Se você misturar os dois na hora de montar, a cor avisa.`}</P>
         <h4>Por onde passar</h4>
         <Tab
@@ -250,23 +324,13 @@ export function P1() {
         <Ex>
           <P>No balcão de atendimento, a fila está assim:</P>
           <Fig>
-            <Folha h={100} r="Fila com Ana na 1ª posição, Bruno na 2ª, Carla na 3ª e Davi na 4ª">
-              <Fila t={["Ana", "Bruno", "Carla", "Davi"]} w={100} g={20} y={20} fs={16} alvo={[2]} x={40} />
-            </Folha>
+            <FilaBalcao />
           </Fig>
           <P>Carla é o termo. O 3 embaixo dela é a posição. Se Ana e Bruno trocarem de lugar, temos as mesmas quatro pessoas e outra sequência, pois a ordem mudou.</P>
         </Ex>
         <P>Com números é a mesma fila. Só que agora tem um número dentro da caixa e outro embaixo dela, e é aqui que a leitura costuma embolar:</P>
         <Fig>
-          <Folha h={100} r="Sequência 5, 8, 11, 14, 17 com as posições de 1 a 5 embaixo">
-            <Fila t={[5, 8, 11, 14, 17]} x={140} y={20} alvo={[3]} />
-            <Tx x={124} y={45} a="end" f>
-              termo
-            </Tx>
-            <Tx x={124} y={82} a="end" c={cor.azul} f>
-              posição
-            </Tx>
-          </Folha>
+          <DentroEmbaixo />
         </Fig>
         <P>Se você olhar a caixa marcada, o 14 está dentro e o 4 está embaixo. Na prova, essa caixa aparece escrita assim:</P>
         <Fig>
@@ -323,9 +387,15 @@ export function P1() {
         <Ex>
           <P>Qual é o próximo termo de 4, 7, 12, 19, 28, …?</P>
           <Fig>
-            <Folha h={120} r="4, 7, 12, 19, 28 com as diferenças mais 3, mais 5, mais 7 e mais 9">
-              <Fila t={[4, 7, 12, 19, 28, "?"]} s={["+3", "+5", "+7", "+9", "+11"]} alvo={[5]} />
-            </Folha>
+            <DoisNiveis
+              t={[4, 7, 12, 19, 28, 39]}
+              s={["+3", "+5", "+7", "+9", "+11"]}
+              s2={["+2", "+2", "+2", "+2"]}
+              alvo={[5]}
+              tit="Escrevo as diferenças em cima e procuro regra nelas"
+              n={["São 5 termos dados e só 4 vãos entre eles. Em cada vão eu escrevo o da direita menos o da esquerda: 3, 5, 7, 9.", "As diferenças não são iguais, e por isso não é PA. Só que elas sobem de @r{2 em 2}: a regra está nesse andar de cima.", "A próxima diferença é 9 + 2 = 11, e o termo é 28 + 11 = **39**."]}
+              r="4, 7, 12, 19, 28 com as diferenças mais 3, mais 5, mais 7 e mais 9, que sobem de 2 em 2. A próxima é mais 11, e o termo é 39"
+            />
           </Fig>
           <P>Temos 5 termos dados e só 4 diferenças entre eles, pois cada diferença liga dois vizinhos. As diferenças não são iguais, porém elas têm uma regra própria: 3, 5, 7, 9 sobem de 2 em 2. A seguinte é 11.</P>
           <Conta l={["28 + 11 = 39"]} />

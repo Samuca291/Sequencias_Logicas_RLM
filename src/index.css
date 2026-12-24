@@ -4,9 +4,10 @@
 @font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Atkinson Next"; src: url("./assets/fontes/atkinson-600i.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+/* sem o U+2212: o sinal de menos da Gabarito fica alto, e “n − 1” parecia um expoente */
+@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-500.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0-2211, U+2213-FFFF; }
+@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0-2211, U+2213-FFFF; }
+@font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-800.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0-2211, U+2213-FFFF; }
 
 @theme {
   --color-tinta: #1b1e2b;
@@ -16,7 +17,7 @@
   --color-grade: #d3e1f1;
   --color-cinza: #565c6c;
   --color-claro: #eef3fa;
-  --font-titulo: "Gabarito", "Trebuchet MS", sans-serif;
+  --font-titulo: "Gabarito", "Atkinson Next", "Trebuchet MS", sans-serif;
   --font-texto: "Atkinson Next", "Gabarito", Verdana, sans-serif;
 }
 
@@ -40,6 +41,9 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folha .et, .notas li { transition: none; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -106,6 +110,7 @@ body {
 figure { margin: 0.5rem 0 1.05rem; }
 figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: var(--color-cinza); text-wrap: pretty; }
 .folha { display: block; width: 100%; height: auto; font-family: var(--font-texto); }
+.titulo-fig { font-family: var(--font-titulo); }
 .forma { display: inline-block; width: 1.02em; height: 1.02em; vertical-align: -0.16em; }
 
 /* pergunta curta no fim da seção */
@@ -225,8 +230,8 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
     background-repeat: no-repeat;
   }
   .enunciado .rolagem { background: none; }
-  .rolagem > .folha { min-width: 31rem; }
-  .rolagem > .folha.estreita { min-width: 0; }
+  .rolagem > .quadro { min-width: 31rem; }
+  .rolagem > .quadro.estreita { min-width: 0; }
   .conta { margin-left: 0.4rem; grid-template-columns: max-content 1fr; }
   .conta .t { grid-column: 1 / -1; }
   .conta .n { grid-column: 1 / -1; padding-left: 0; margin-top: -0.2rem; }
@@ -273,6 +278,21 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .acoes button { min-height: 2.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .acoes button:hover { color: var(--color-azul); }
   .doc .conta-curta { padding: 0.7rem 0 0.75rem; border-top: 1px solid var(--color-tinta); border-bottom: 1px solid var(--color-grade); }
+
+  /* figura que se monta em etapas */
+  .et { transition: opacity 0.25s; }
+  .doc .notas { position: sticky; left: 0; width: calc(100vw - 2.5rem); margin: 0.6rem 0 0.2rem; padding: 0; list-style: none; counter-reset: nota; font-size: 0.95rem; line-height: 1.45; }
+  .notas li { position: relative; padding: 0.24rem 0.4rem 0.24rem 1.9rem; counter-increment: nota; transition: opacity 0.25s; }
+  .notas li::before { content: counter(nota, lower-alpha); position: absolute; left: 0.2rem; top: 0.38rem; width: 1.25rem; height: 1.25rem; border-radius: 0.3rem; background: var(--color-tinta); color: #fff; font-weight: 600; font-size: 0.82rem; line-height: 1.2rem; text-align: center; }
+  .notas.uma li { padding-left: 0; }
+  .notas.uma li::before { content: none; }
+  .notas .agora { background: #fff7c9; }
+  .notas .depois { opacity: 0; }
+  .montar { position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; width: 100%; max-width: calc(100vw - 2.5rem); font-size: 0.93rem; }
+  .montar button { min-height: 2.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .montar button:hover:not(:disabled) { color: var(--color-azul); }
+  .montar button:disabled { color: var(--color-cinza); text-decoration: none; cursor: default; opacity: 0.6; }
+  .montar span { min-width: 6.4rem; font-variant-numeric: tabular-nums; }
 
   /* desenhos que a pessoa mexe */
   .mexa { position: relative; margin: 1.2rem 0 1.3rem; border: 2px solid var(--color-tinta); }

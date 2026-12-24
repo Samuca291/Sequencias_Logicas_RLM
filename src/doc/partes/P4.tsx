@@ -4,37 +4,44 @@ import { Desvio, FaixasAlgarismos, FatoresEmPA, FatoresInteiros, LinhaColuna } f
 import { Crivo, DuasOrdens, EmLinhas, LeOAnterior, NumeradorDenominador, PulosEmBloco, QuaseQuadrados, TesteEscondido, TrianguloNumeros, VoltaSoma, VoltasMaisResto } from "../figurasPadroes";
 import { RevezamFilas } from "../figurasRevisao";
 import { MexaPulos } from "../mexer";
-import { Arco, Caixa, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
+import { Arco, Caixa, Et, Fila, Folha, Pilula, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Ex, Fig, P, Parte, Passos, Sec, Tab, Trechos } from "../texto";
 
 /* ---------------------------- figuras ---------------------------- */
 
-/** Sequência embaixo, diferenças em vermelho e a regra das diferenças em cima. */
-export function DoisNiveis({ t, s, s2, alvo, w = 40, g = 40, r, fs }: { t: (number | string)[]; s: string[]; s2: string[]; alvo?: number[]; w?: number; g?: number; r: string; fs?: number }) {
+/** Sequência embaixo, diferenças em vermelho e a regra das diferenças em cima. A última caixa pedida só se revela no fim. */
+export function DoisNiveis({ t, s, s2, alvo, w = 42, g = 38, r, fs, tit, n: notas }: { t: (number | string)[]; s: string[]; s2: string[]; alvo?: number[]; w?: number; g?: number; r: string; fs?: number; tit: string; n: string[] }) {
   const n = t.length;
-  const x0 = Math.round((560 - n * w - (n - 1) * g) / 2 / 20) * 20;
+  const x0 = Math.round((560 - n * w - (n - 1) * g) / 2);
   const meio = (i: number) => x0 + i * (w + g) + w + g / 2;
+  const pede = alvo?.includes(n - 1);
   return (
-    <Folha h={180} r={r}>
-      {s2.map((v, i) => (
-        <Arco key={i} x1={meio(i) + 4} x2={meio(i + 1) - 4} y={62} h={18} t={v} c={cor.tinta} />
-      ))}
-      <Fila t={t} s={s} y={100} w={w} g={g} x={x0} alvo={alvo} fs={fs} />
+    <Folha h={186} t={tit} n={notas} r={r}>
+      <Et n={2}>
+        {s2.map((v, i) => (
+          <Arco key={i} x1={meio(i) + 5} x2={meio(i + 1) - 5} y={64} h={18} t={v} c={cor.tinta} s={g < 24 ? 12 : 13} />
+        ))}
+      </Et>
+      <Fila t={t} s={s} es={s.map((_, i) => (pede && i === s.length - 1 ? 3 : 1))} y={106} w={w} g={g} x={x0} alvo={alvo} fs={fs} sfs={g < 24 ? 12 : 13} rev={pede ? { [n - 1]: 3 } : undefined} />
     </Folha>
   );
 }
 
 function Revezam() {
-  const t = [3, 6, 5, 10, 9, 18, 17, "?"];
-  const cx = (i: number) => 60 + i * 64;
+  const t = [3, 6, 5, 10, 9, 18, 17, 34];
+  const cx = (i: number) => 56 + i * 64;
   return (
-    <Folha h={120} r="3, 6, 5, 10, 9, 18, 17: em cima, multiplica por 2; embaixo, tira 1">
-      <Fila t={t} pos={false} x={40} y={40} w={40} g={24} alvo={[7]} />
+    <Folha h={132} t="Um pulo em cima, outro embaixo" n={["Escrevo os pulos alternados em lados diferentes. Embaixo, sempre @r{−1}.", "Em cima, 3 para 6, 5 para 10, 9 para 18: sempre @r{×2}. Agora são duas regras simples no lugar de uma confusa.", "O último pulo escrito foi o de baixo, do 18 para o 17. Então a vez é do de cima: 17 * 2 = **34**."]} r="3, 6, 5, 10, 9, 18, 17: em cima, multiplica por 2; embaixo, tira 1. O próximo é 34">
+      <Fila t={t} pos={false} x={34} y={44} w={44} g={20} alvo={[7]} rev={{ 7: 3 }} />
+      <Et n={1}>
+        {[1, 3, 5].map((i) => (
+          <Arco key={i} x1={cx(i) + 4} x2={cx(i + 1) - 4} y={91} h={18} t="-1" baixo />
+        ))}
+      </Et>
       {[0, 2, 4, 6].map((i) => (
-        <Arco key={i} x1={cx(i)} x2={cx(i + 1)} y={37} h={18} t="*2" />
-      ))}
-      {[1, 3, 5].map((i) => (
-        <Arco key={i} x1={cx(i)} x2={cx(i + 1)} y={83} h={18} t="-1" baixo c={cor.azul} />
+        <Et key={i} n={i === 6 ? 3 : 2}>
+          <Arco x1={cx(i) + 4} x2={cx(i + 1) - 4} y={40} h={18} t="*2" />
+        </Et>
       ))}
     </Folha>
   );
@@ -42,40 +49,46 @@ function Revezam() {
 
 function DuasFilas() {
   const t = [2, 50, 5, 45, 8, 40, 11, 35];
-  const cx = (i: number) => 116 + i * 58;
+  const cx = (i: number) => 118 + i * 58;
   const lugar = ["1º", "2º", "3º", "4º"];
   return (
-    <Folha h={320} r="2, 50, 5, 45, 8, 40, 11, 35 separados em duas filas: 2, 5, 8, 11 nas posições ímpares e 50, 45, 40, 35 nas pares">
+    <Folha h={330} t="Separo as filas e dou um lugar novo a cada termo" n={["Os números sobem e descem: 2, 50, 5, 45. Pinto um sim, um não, usando a @p{posição}.", "Claras: PA de razão @r{3}. O 8 é o 5º da sequência toda, porém é o **3º da fila dele**.", "Escuras: PA de razão @r{−5}. O 40 é o 6º da sequência e também o 3º da fila dele. É esse lugar novo que entra na conta."]} r="2, 50, 5, 45, 8, 40, 11, 35 separados em duas filas: 2, 5, 8, 11 nas posições ímpares e 50, 45, 40, 35 nas pares">
       <Tx x={84} y={45} a="end" f>
         misturadas
       </Tx>
       {t.map((v, i) => (
         <g key={i}>
-          <Caixa x={cx(i) - 20} y={20} t={v} e={i % 2 ? "escura" : "normal"} />
-          <Pos x={cx(i)} y={77} n={i + 1} />
+          <Caixa x={cx(i) - 21} y={18} w={42} t={v} e={i % 2 ? "escura" : "normal"} />
+          <Pos x={cx(i)} y={76} n={i + 1} />
         </g>
       ))}
+      {/* os fios descem antes das filas, para nenhum passar por cima de um pulo */}
+      {t.map((_, i) => (
+        <Et key={i} n={(i % 2) + 2}>
+          <Traco d={`M${cx(i)} 90V${134 + (i % 2) * 112}`} tr="2 5" c={cor.azul} e={1.1} />
+        </Et>
+      ))}
       {[0, 1].map((f) => (
-        <g key={f}>
-          <Tx x={84} y={145 + f * 110} a="end" f>
+        <Et key={f} n={f + 2}>
+          <Tx x={84} y={150 + f * 112} a="end" f>
             posições
           </Tx>
-          <Tx x={84} y={162 + f * 110} a="end" f>
+          <Tx x={84} y={167 + f * 112} a="end" f>
             {f ? "pares" : "ímpares"}
           </Tx>
           {[0, 1, 2, 3].map((k) => {
             const i = k * 2 + f;
             return (
               <g key={k}>
-                <Caixa x={cx(i) - 20} y={130 + f * 110} t={t[i]} e={f ? "escura" : "normal"} />
-                <Tx x={cx(i)} y={186 + f * 110} s={13} f>
-                  {lugar[k]}
+                <Caixa x={cx(i) - 21} y={136 + f * 112} w={42} t={t[i]} e={f ? "escura" : "normal"} />
+                <Tx x={cx(i)} y={196 + f * 112} s={13.5} c={cor.azul} f>
+                  {`${lugar[k]} da fila`}
                 </Tx>
-                {k < 3 && <Arco x1={cx(i) + 3} x2={cx(i + 2) - 3} y={127 + f * 110} h={17} t={f ? "-5" : "+3"} />}
+                {k < 3 && <Arco x1={cx(i) + 5} x2={cx(i + 2) - 5} y={132 + f * 112} h={16} t={f ? "-5" : "+3"} />}
               </g>
             );
           })}
-        </g>
+        </Et>
       ))}
     </Folha>
   );
@@ -85,135 +98,161 @@ function Linhas({ alvo = 40 }: { alvo?: number }) {
   const L: (number[] | null)[] = [[1, 2, 3], [4, 5, 6], [7, 8, 9], null, [37, 38, 39], [40, 41, 42]];
   const rot = ["1ª linha", "2ª linha", "3ª linha", "", "13ª linha", "14ª linha"];
   return (
-    <Folha h={200} r="Posições escritas em linhas de 3. A posição 40 abre a 14ª linha, depois de 13 linhas completas">
+    <Folha h={228} t="Em linhas de 3, cada coluna é uma fila" n={["Escrevo as **posições**, e não os termos, em linhas de 3. Quem fecha cada linha é múltiplo de 3: 3, 6, 9, …, 39.", "40 ÷ 3 = 13, resto 1. O 13 são as linhas que já fecharam, e elas param na posição 39.", "O resto 1 manda andar 1 casa na linha seguinte. O 40 abre a 14ª linha: é o @p{14º} termo da 1ª coluna."]} r="Posições escritas em linhas de 3. A posição 40 abre a 14ª linha, depois de 13 linhas completas">
+      {["1ª fila", "2ª fila", "3ª fila"].map((c, k) => (
+        <Tx key={c} x={190 + k * 62} y={20} s={12.5} b={400} f>
+          {c}
+        </Tx>
+      ))}
       {L.map((l, i) => (
-        <g key={i}>
+        <Et key={i} n={i === 5 ? 3 : 1}>
           {l ? (
             <>
-              <Tx x={170} y={30 + i * 30} a="end" s={13} b={400} f>
+              <Tx x={146} y={48 + i * 33} a="end" s={13} b={400} f>
                 {rot[i]}
               </Tx>
               {l.map((n, k) => (
-                <Caixa key={n} x={190 + k * 60} y={12 + i * 30} w={60} h={28} t={n} s={14} e={n === alvo ? "alvo" : "normal"} />
+                <Caixa key={n} chata x={159 + k * 62} y={29 + i * 33} w={62} h={29} t={n} s={14.5} e={n === alvo ? "alvo" : k === 2 ? "clara" : "normal"} />
               ))}
             </>
           ) : (
-            <Tx x={280} y={30 + i * 30} s={18} f>
+            <Tx x={252} y={47 + i * 33} s={18} f>
               …
             </Tx>
           )}
-        </g>
+        </Et>
       ))}
-      <Traco d="M382 14h6V160h-6" />
-      <Tx x={396} y={82} a="start" s={13} f>
-        13 linhas completas:
-      </Tx>
-      <Tx x={396} y={99} a="start" s={13} f>
-        13 * 3 = 39 posições
-      </Tx>
+      <Et n={2}>
+        <Traco d="M353 30q8 0 8 8V104q0 8 8 8q-8 0 -8 8V182q0 8 -8 8" />
+        <Tx x={378} y={108} a="start" s={13} f>
+          13 linhas completas:
+        </Tx>
+        <Tx x={378} y={127} a="start" s={13} f>
+          13 * 3 = 39 posições
+        </Tx>
+      </Et>
+      <Et n={3}>
+        <Seta x1={400} y1={209} x2={350} y2={209} c={cor.verm} />
+        <Tx x={408} y={214} a="start" s={13} c={cor.verm} f>
+          resto 1: a 1ª da linha
+        </Tx>
+      </Et>
     </Folha>
   );
 }
 
 function Alimentam() {
-  const cx = (i: number) => 80 + i * 57;
-  return (
-    <Folha h={140} r="1, 1, 2, 3, 5, 8, 13: o 8 e o 13 se somam e formam o próximo termo, 21">
-      <Fila t={[1, 1, 2, 3, 5, 8, 13, 21]} x={60} y={20} w={40} g={17} alvo={[7]} />
-      <Traco d={`M${cx(5)} 90V118H${cx(7) - 26}`} c={cor.verm} e={1.8} />
-      <Traco d={`M${cx(6)} 90V118`} c={cor.verm} e={1.8} />
-      <Traco d={`M${cx(7) - 26} 118H${cx(7)}V98`} c={cor.verm} e={1.8} />
-      <Seta x1={cx(7)} y1={104} x2={cx(7)} y2={92} c={cor.verm} />
-      <Tx x={cx(6) - 28} y={123} s={16} c={cor.verm} f>
+  const cx = (i: number) => 60 + i * 63;
+  const soma = (i: number, n: number) => (
+    <Et key={i} n={n}>
+      <Traco d={`M${cx(i - 2)} 88V${118}H${cx(i)}M${cx(i - 1)} 88V118`} c={cor.verm} e={1.8} />
+      <Seta x1={cx(i)} y1={118} x2={cx(i)} y2={88} c={cor.verm} />
+      <circle cx={(cx(i - 2) + cx(i - 1)) / 2} cy={118} r={9.5} fill={cor.vermF} stroke={cor.verm} strokeWidth={1.4} />
+      <Tx x={(cx(i - 2) + cx(i - 1)) / 2} y={123} s={15} c={cor.verm}>
         +
       </Tx>
-      <Tx x={cx(4)} y={123} a="end" s={13} f>
-        os dois anteriores se somam
+    </Et>
+  );
+  return (
+    <Folha h={150} t="Os dois da esquerda fazem o da direita" n={["Os dois primeiros são dados. Do terceiro em diante, cada termo nasce dos **dois** vizinhos de trás: 1 + 1 = 2.", "O mesmo desenho escorrega uma casa por vez. Com 8 e 13 na mão, o próximo é 8 + 13 = **21**."]} r="1, 1, 2, 3, 5, 8, 13: o 1 e o 1 formam o 2; o 8 e o 13 se somam e formam o próximo termo, 21">
+      <Fila t={[1, 1, 2, 3, 5, 8, 13, 21]} x={39} y={20} w={42} g={21} pos={false} alvo={[7]} rev={{ 7: 2 }} />
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => (
+        <Tx key={n} x={cx(i) - 14} y={76} s={11} b={400} c={cor.azul} f>
+          {`${n}º`}
+        </Tx>
+      ))}
+      {soma(2, 1)}
+      {soma(7, 2)}
+      <Tx x={cx(2)} y={141} s={13} c={cor.verm} f>
+        1 + 1 = 2
       </Tx>
+      <Et n={2}>
+        <Tx x={cx(6)} y={141} s={13} c={cor.verm} f>
+          8 + 13 = 21
+        </Tx>
+      </Et>
     </Folha>
   );
 }
 
 function Maquina() {
-  const op = (x: number, y: number, t: string) => (
-    <g>
-      <rect x={x} y={y} width={80} height={40} rx={20} fill={cor.papel} stroke={cor.verm} strokeWidth={1.8} />
-      <Tx x={x + 40} y={y + 26} s={15} c={cor.verm}>
-        {t}
-      </Tx>
-    </g>
-  );
+  const parada = (x: number, y: number, v: number, alvo?: boolean) => <Caixa key={v} x={x} y={y} w={56} t={v} e={alvo ? "alvo" : "normal"} />;
+  const X = [96, 294, 492];
   return (
-    <Folha h={180} r="Na ida: 11 vezes 2, menos 3, dá 19. Na volta: 19 mais 3, dividido por 2, dá 11">
-      <Tx x={50} y={46} s={15} f>
-        ida
-      </Tx>
-      <Caixa x={100} y={20} w={48} t={11} />
-      <Seta x1={150} y1={40} x2={196} y2={40} />
-      {op(200, 20, "*2")}
-      <Seta x1={282} y1={40} x2={336} y2={40} />
-      <Tx x={309} y={34} s={13} f>
-        22
-      </Tx>
-      {op(340, 20, "-3")}
-      <Seta x1={422} y1={40} x2={470} y2={40} />
-      <Caixa x={474} y={20} w={48} t={19} e="alvo" />
-      <Tx x={50} y={136} s={15} f>
-        volta
-      </Tx>
-      <Caixa x={474} y={110} w={48} t={19} />
-      <Seta x1={472} y1={130} x2={426} y2={130} />
-      {op(340, 110, "+3")}
-      <Seta x1={338} y1={130} x2={284} y2={130} />
-      <Tx x={311} y={124} s={13} f>
-        22
-      </Tx>
-      {op(200, 110, "÷2")}
-      <Seta x1={198} y1={130} x2={152} y2={130} />
-      <Caixa x={100} y={110} w={48} t={11} e="alvo" />
-      <Traco d="M240 64V106M380 64V106" tr="3 4" e={1.2} />
-      <Tx x={310} y={90} s={13} f>
-        cada operação é desfeita
-      </Tx>
+    <Folha h={196} t="Na volta, a última operação é desfeita primeiro" n={["Ida: 11 dobra e vira 22, tira 3 e vira 19. A última coisa que a máquina fez foi tirar 3.", "Volta: eu começo por aí. Devolvo o 3, 19 + 3 = 22, e só depois desfaço o dobro, 22 ÷ 2 = **11**.", "O 22 aparece nas duas linhas. Se eu dividisse o 19 primeiro, daria 9,5, que nem está no caminho."]} r="Na ida: 11 vezes 2, menos 3, dá 19. Na volta: 19 mais 3, dividido por 2, dá 11">
+      <Et n={1}>
+        <Tx x={44} y={45} s={16} f>
+          ida
+        </Tx>
+        {[11, 22, 19].map((v, i) => parada(X[i], 20, v, i === 2))}
+        <Seta x1={X[0] + 62} y1={40} x2={X[1] - 5} y2={40} c={cor.verm} />
+        <Seta x1={X[1] + 62} y1={40} x2={X[2] - 5} y2={40} c={cor.verm} />
+        <Pilula x={225} y={40} w={64} s={15} t="*2" />
+        <Pilula x={423} y={40} w={64} s={15} t="-3" />
+      </Et>
+      <Et n={2}>
+        <Tx x={44} y={161} s={16} f>
+          volta
+        </Tx>
+        {[11, 22, 19].map((v, i) => parada(X[i], 136, v, i === 0))}
+        <Seta x1={X[1] - 6} y1={156} x2={X[0] + 61} y2={156} c={cor.verm} />
+        <Seta x1={X[2] - 6} y1={156} x2={X[1] + 61} y2={156} c={cor.verm} />
+        <Pilula x={225} y={156} w={64} s={15} t="÷2" />
+        <Pilula x={423} y={156} w={64} s={15} t="+3" />
+        <Traco d="M225 56V140M423 56V140" tr="3 5" e={1.4} c={cor.cinza} />
+        <Tx x={225} y={101} s={12.5} b={400} f>
+          2º a desfazer
+        </Tx>
+        <Tx x={423} y={101} s={12.5} b={400} f>
+          1º a desfazer
+        </Tx>
+      </Et>
     </Folha>
   );
 }
 
 export function Pontinhos() {
-  const c = 17;
-  const X = [150, 226, 318, 426];
+  const c = 18;
+  const X = [128, 206, 304, 424];
   return (
-    <Folha h={260} r="Quadrados de pontos com 1, 4, 9 e 16 e triângulos de pontos com 1, 3, 6 e 10. Os pontos novos estão escuros">
-      <Tx x={104} y={66} a="end" f>
+    <Folha h={282} t="O que entra em cada etapa" n={["Nos **quadrados**, entra uma coluna e uma linha que dividem o canto: 3, 5, 7. São os ímpares, porque o canto só conta uma vez.", "Nos **triangulares**, entra uma linha de baixo com um ponto a mais que a anterior: 2, 3, 4. O 4º é 1 + 2 + 3 + 4 = 10."]} r="Quadrados de pontos com 1, 4, 9 e 16 e triângulos de pontos com 1, 3, 6 e 10. Os pontos novos estão escuros">
+      <Tx x={92} y={70} a="end" f>
         quadrados
       </Tx>
-      <Tx x={104} y={188} a="end" f>
+      <Tx x={92} y={200} a="end" f>
         triangulares
       </Tx>
+      <Traco d="M0 142H560" c={cor.borda} e={1} />
       {[1, 2, 3, 4].map((n, k) => (
         <g key={n}>
           {Array.from({ length: n * n }, (_, i) => {
             const a = i % n;
             const b = Math.floor(i / n);
-            return <circle key={i} cx={X[k] + a * c} cy={86 - b * c} r={6} fill={a === n - 1 || b === n - 1 ? cor.tinta : cor.papel} stroke={cor.tinta} strokeWidth={1.4} />;
+            return <circle key={i} cx={X[k] + a * c} cy={88 - b * c} r={7} fill={a === n - 1 || b === n - 1 ? cor.tinta : cor.papel} stroke={cor.tinta} strokeWidth={1.6} />;
           })}
-          <Tx x={X[k] + ((n - 1) * c) / 2} y={112} s={15} f>
+          <Tx x={X[k] + ((n - 1) * c) / 2} y={118} s={17} f>
             {n * n}
           </Tx>
-          {Array.from({ length: n }, (_, l) =>
-            Array.from({ length: l + 1 }, (_, i) => <circle key={`${l}-${i}`} cx={X[k] + ((n - 1) * c) / 2 - (l * c) / 2 + i * c} cy={210 - (n - 1 - l) * c} r={6} fill={l === n - 1 ? cor.tinta : cor.papel} stroke={cor.tinta} strokeWidth={1.4} />),
-          )}
-          <Tx x={X[k] + ((n - 1) * c) / 2} y={236} s={15} f>
-            {(n * (n + 1)) / 2}
+          <Tx x={X[k] + ((n - 1) * c) / 2} y={135} s={12.5} b={400} c={cor.cinza} f>
+            {`${n} * ${n}`}
           </Tx>
+          <Et n={2}>
+            {Array.from({ length: n }, (_, l) =>
+              Array.from({ length: l + 1 }, (_, i) => <circle key={`${l}-${i}`} cx={X[k] + ((n - 1) * c) / 2 - (l * c) / 2 + i * c} cy={222 - (n - 1 - l) * c} r={7} fill={l === n - 1 ? cor.tinta : cor.papel} stroke={cor.tinta} strokeWidth={1.6} />),
+            )}
+            <Tx x={X[k] + ((n - 1) * c) / 2} y={253} s={17} f>
+              {(n * (n + 1)) / 2}
+            </Tx>
+            <Tx x={X[k] + ((n - 1) * c) / 2} y={271} s={12.5} b={400} c={cor.cinza} f>
+              {Array.from({ length: n }, (_, i) => i + 1).join(" + ")}
+            </Tx>
+          </Et>
           {k > 0 && (
             <>
-              <Tx x={X[k] - (k === 1 ? 36 : 30)} y={112} s={13} c={cor.verm} f>
-                {`+${2 * n - 1}`}
-              </Tx>
-              <Tx x={X[k] - (k === 1 ? 36 : 30)} y={236} s={13} c={cor.verm} f>
-                {`+${n}`}
-              </Tx>
+              <Pilula x={X[k] - (k === 1 ? 38 : 31)} y={113} t={`+${2 * n - 1}`} />
+              <Et n={2}>
+                <Pilula x={X[k] - (k === 1 ? 38 : 31)} y={248} t={`+${n}`} />
+              </Et>
             </>
           )}
         </g>
@@ -224,21 +263,28 @@ export function Pontinhos() {
 
 function Quartos() {
   return (
-    <Folha h={120} r="Barras divididas em quatro partes, com 1, 2, 3 e 4 partes pintadas">
+    <Folha h={146} t="Mesma divisão para todos, e a regra aparece" n={["Em cima está o que a banca escreveu: 1/4, 1/2, 3/4, 1. Com denominadores diferentes não dá para ver o pulo.", "Corto todas as barras em 4 partes e conto as pintadas: 1, 2, 3, 4. O pulo é sempre @r{1/4}, e o próximo é 5/4."]} r="Barras divididas em quatro partes, com 1, 2, 3 e 4 partes pintadas: 1 quarto, 2 quartos, 3 quartos e 4 quartos">
       {[1, 2, 3, 4].map((n, k) => {
-        const x = 20 + k * 136;
+        const x = 10 + k * 142;
         const nome = ["1/4", "1/2", "3/4", "1"][k];
         return (
           <g key={n}>
+            <rect x={x + 2.6} y={42.8} width={114} height={38} fill={cor.sombra} />
             {[0, 1, 2, 3].map((i) => (
-              <rect key={i} x={x + i * 28} y={40} width={28} height={36} fill={i < n ? cor.tinta : cor.papel} stroke={i < n ? cor.papel : cor.tinta} strokeWidth={1.2} />
+              <rect key={i} x={x + i * 28.5} y={40} width={28.5} height={38} fill={i < n ? cor.tinta : cor.papel} />
             ))}
-            <rect x={x} y={40} width={112} height={36} fill="none" stroke={cor.tinta} strokeWidth={1.8} />
-            <Tx x={x + 56} y={30} s={15} f>
+            <Et n={2}>
+              {[1, 2, 3].map((i) => (
+                <Traco key={i} d={`M${x + i * 28.5} 40v38`} c={i < n ? cor.papel : cor.tinta} e={1.4} />
+              ))}
+              <Tx x={x + 57} y={104} s={17} c={cor.verm} f>
+                {`${n}/4`}
+              </Tx>
+              {k < 3 && <Arco x1={x + 78} x2={x + 178} y={112} h={12} t="+1/4" s={12.5} baixo />}
+            </Et>
+            <rect x={x} y={40} width={114} height={38} fill="none" stroke={cor.tinta} strokeWidth={1.9} />
+            <Tx x={x + 57} y={28} s={17} f>
               {nome}
-            </Tx>
-            <Tx x={x + 56} y={100} s={15} c={cor.verm} f>
-              {`${n}/4`}
             </Tx>
           </g>
         );
@@ -257,7 +303,17 @@ export function P4() {
         <Ex>
           <P>Qual é o próximo termo de 3, 5, 8, 12, 17, 23, …? E o 20º?</P>
           <Fig>
-            <DoisNiveis t={[3, 5, 8, 12, 17, 23]} s={["+2", "+3", "+4", "+5", "+6"]} s2={["+1", "+1", "+1", "+1"]} r="3, 5, 8, 12, 17, 23 com diferenças 2, 3, 4, 5, 6, que crescem de 1 em 1" />
+            <DoisNiveis
+              t={[3, 5, 8, 12, 17, 23, 30]}
+              s={["+2", "+3", "+4", "+5", "+6", "+7"]}
+              s2={["+1", "+1", "+1", "+1", "+1"]}
+              alvo={[6]}
+              w={42}
+              g={34}
+              tit="As diferenças sobem de 1 em 1"
+              n={["Subtraio os vizinhos e escrevo no arco: 5 − 3 = 2, 8 − 5 = 3, 12 − 8 = 4.", "As diferenças não repetem, porém andam em PA: 2, 3, 4, 5, 6. O pulo **delas** é 1.", "A próxima diferença é @r{7}, e o próximo termo é 23 + 7 = **30**. O 7 entra no termo, e não na diferença."]}
+              r="3, 5, 8, 12, 17, 23 com diferenças 2, 3, 4, 5, 6, que crescem de 1 em 1. A próxima é 7, e o termo é 30"
+            />
           </Fig>
           <P>Em vermelho estão as diferenças: 2, 3, 4, 5, 6. Elas crescem sempre 1, então formam uma PA. A próxima diferença é 7, e o próximo termo é #23 + 7 = 30#.</P>
           <P>Para o 20º termo eu saio do 3 e vou juntando diferenças. Da 1ª à 20ª caixa são 19 diferenças. Preciso da última delas e depois da soma de todas:</P>
@@ -275,14 +331,31 @@ export function P4() {
         <Ex>
           <P>Qual é o próximo termo de 5, 7, 11, 19, 35, …?</P>
           <Fig>
-            <DoisNiveis t={[5, 7, 11, 19, 35, "?"]} s={["+2", "+4", "+8", "+16", "+32"]} s2={["*2", "*2", "*2", "*2"]} alvo={[5]} r="5, 7, 11, 19, 35 com diferenças 2, 4, 8, 16, que dobram" />
+            <DoisNiveis
+              t={[5, 7, 11, 19, 35, 67]}
+              s={["+2", "+4", "+8", "+16", "+32"]}
+              s2={["*2", "*2", "*2", "*2"]}
+              alvo={[5]}
+              tit="Quem dobra são as diferenças, e não os termos"
+              n={["Testo os termos primeiro: 7 ÷ 5 = 1,4 e 11 ÷ 7 passa de 1,5. Não é PG. Então eu desço para as diferenças: 2, 4, 8, 16.", "Agora sim, elas dobram. A PG está no andar dos pulos.", "A próxima diferença é 16 * 2 = @r{32}, e o termo é 35 + 32 = **67**."]}
+              r="5, 7, 11, 19, 35 com diferenças 2, 4, 8, 16, que dobram. A próxima é 32, e o termo é 67"
+            />
           </Fig>
           <P>A sequência não é PG: #7 ÷ 5# dá 1,4 e #11 ÷ 7# dá mais de 1,5. Quem está em PG são as diferenças: 2, 4, 8, 16. A seguinte é 32, e o termo é #35 + 32 = 67#.</P>
         </Ex>
         <P>Há outra leitura para essa mesma fila: o dobro do anterior, menos 3. Teste: #2*5 - 3 = 7#, #2*7 - 3 = 11#, #2*11 - 3 = 19#. Também explica todos os termos e também chega a 67. Quando duas regras servem para a fila inteira, eu fico com a que dá menos conta.</P>
         <P>{`Para uma posição distante, a segunda leitura não ajuda, pois ela obriga a passar por todos os termos. Aí eu somo as diferenças. O 12º termo de 5, 7, 11, 19, … é o 5 mais 11 diferenças em PG, 2, 4, 8, …, que somam #2*(2^{11} - 1) = 4094#. O 12º termo é #5 + 4094 = 4099#.`}</P>
         <Fig>
-          <TodasDiferencas t={[5, 7, 11, 19]} s={["+2", "+4", "+8"]} ult="+2.048" n={12} soma="11 diferenças: 2 + 4 + 8 + … + 2.048 = 4.094" r="Do 1º ao 12º termo há 11 diferenças que dobram, de 2 até 2048. Juntas somam 4094" />
+          <TodasDiferencas
+            t={[5, 7, 11, 19]}
+            s={["+2", "+4", "+8"]}
+            ult="+2.048"
+            pos={12}
+            valor="4.099"
+            soma="11 diferenças: 2 + 4 + 8 + … + 2.048 = 4.094"
+            n={["Do 1º ao 12º são 11 vãos, então são 11 diferenças. O expoente da soma é 11, e não 12.", "A última diferença é a 11ª da PG 2, 4, 8, …: 2 * 2^{10} = @r{2.048}.", "Somo as 11 pela fórmula da PG e junto o 5 da primeira caixa: 5 + 4.094 = 4.099."]}
+            r="Do 1º ao 12º termo há 11 diferenças que dobram, de 2 até 2048. Juntas somam 4094, e o 12º termo é 4099"
+          />
         </Fig>
       </Sec>
 
@@ -347,10 +420,12 @@ export function P4() {
         <P>Também dá para escrever a fila em linhas de 3. Cada linha abre com uma caixa amarela da figura anterior, e cada coluna sobe 9:</P>
         <Fig>
           <EmLinhas
-            r="A mesma sequência em linhas de 3. Cada coluna soma 9. A 17ª linha é 148, 151, 152, e o 151 está na posição 50"
+            t="A mesma fila em linhas de 3"
+              n={["Corto a fila a cada 3 termos. Cada coluna sobe a **soma do bloco**, 9, e as posições correm ao lado.", "50 ÷ 3 = 16, resto 2: passaram 16 linhas, e o 50º é o 2º da 17ª. Aqui eu divido a posição, 50, e não os 49 pulos."]}
+              r="A mesma sequência em linhas de 3. Cada coluna soma 9. A 17ª linha é 148, 151, 152, e o 151 está na posição 50"
             cab={["+9", "+9", "+9"]}
             nota="posições"
-            l={[{ t: "1ª linha", v: [4, 7, 8], n: "1, 2, 3" }, { t: "2ª linha", v: [13, 16, 17], n: "4, 5, 6" }, { t: "3ª linha", v: [22, 25, 26], n: "7, 8, 9" }, null, { t: "17ª linha", v: [148, 151, 152], n: "49, 50, 51", alvo: [1] }]}
+            l={[{ t: "1ª linha", v: [4, 7, 8], n: "1, 2, 3" }, { t: "2ª linha", v: [13, 16, 17], n: "4, 5, 6" }, { t: "3ª linha", v: [22, 25, 26], n: "7, 8, 9" }, null, { t: "17ª linha", v: [148, 151, 152], n: "49, 50, 51", alvo: [1], e: 2 }]}
           />
         </Fig>
         <P>#50 ÷ 3 = 16#, resto 2: 17ª linha, 2ª coluna. A linha abre em #4 + 16*9 = 148#, e o segundo número é #148 + 3 = 151#. Bateu.</P>
@@ -612,10 +687,12 @@ export function P4() {
           <P>“A 1ª linha é 3, 4, 5. A 2ª é 6, 8, 10. A 3ª é 9, 12, 15. Mantido o padrão, quanto somam os números da 45ª linha?”</P>
           <Fig>
             <EmLinhas
+              t="A pergunta é sobre a soma, então eu olho a soma"
+              n={["Cada coluna tem o próprio pulo: 3, 4 e 5. Somando a linha: 12, 24, 36.", "A soma também é uma fila, os múltiplos de 12. Na 45ª linha ela vale 45 * 12 = 540, sem achar os três números.", "Conferindo pelo caminho comprido: 135 + 180 + 225 = 540."]}
               r="A primeira linha é 3, 4, 5 e soma 12; a segunda soma 24; a terceira soma 36. A 45ª linha é 135, 180, 225 e soma 540"
               cab={["+3", "+4", "+5"]}
               nota="soma da linha"
-              l={[{ t: "1ª linha", v: [3, 4, 5], n: "12" }, { t: "2ª linha", v: [6, 8, 10], n: "24" }, { t: "3ª linha", v: [9, 12, 15], n: "36" }, null, { t: "45ª linha", v: [135, 180, 225], n: "45 * 12 = 540", alvo: [0, 1, 2] }]}
+              l={[{ t: "1ª linha", v: [3, 4, 5], n: "12" }, { t: "2ª linha", v: [6, 8, 10], n: "24" }, { t: "3ª linha", v: [9, 12, 15], n: "36" }, null, { t: "45ª linha", v: [135, 180, 225], n: "45 * 12 = 540", alvo: [0, 1, 2], e: 2 }]}
             />
           </Fig>
           <P>Lendo cada coluna de cima para baixo, aparecem os múltiplos de 3, de 4 e de 5. Dava para achar os três números da 45ª linha e somar. Porém a pergunta é só sobre a soma, e as somas também têm regra: 12, 24, 36. São os múltiplos de 12, e #45*12 = 540#.</P>
@@ -626,10 +703,12 @@ export function P4() {
           <P>“A 1ª linha é 2, 3, 4. A 2ª é 5, 7, 9. A 3ª é 8, 11, 14. A 4ª é 11, 15, 19. Mantido o padrão, qual é o 3º número da 10ª linha?”</P>
           <Fig>
             <EmLinhas
+              t="O número da linha é o pulo dentro dela"
+              n={["Leio na horizontal: a 1ª linha sobe 1, a 2ª sobe 2, a 3ª sobe 3. O pulo tem o mesmo número da linha.", "Leio a 1ª coluna na vertical: 2, 5, 8, 11, de 3 em 3. A 10ª linha abre em 2 + 9 * 3 = 29.", "Na 10ª linha o pulo é 10: 29, 39, **49**."]}
               r="Quatro linhas de três números. O pulo dentro da linha é 1 na primeira, 2 na segunda, 3 na terceira e 4 na quarta. A 10ª linha é 29, 39, 49"
               cab={["+3", "+4", "+5"]}
               nota="pulo da linha"
-              l={[{ t: "1ª linha", v: [2, 3, 4], n: "+1" }, { t: "2ª linha", v: [5, 7, 9], n: "+2" }, { t: "3ª linha", v: [8, 11, 14], n: "+3" }, { t: "4ª linha", v: [11, 15, 19], n: "+4" }, null, { t: "10ª linha", v: [29, 39, 49], n: "+10", alvo: [2] }]}
+              l={[{ t: "1ª linha", v: [2, 3, 4], n: "+1" }, { t: "2ª linha", v: [5, 7, 9], n: "+2" }, { t: "3ª linha", v: [8, 11, 14], n: "+3" }, { t: "4ª linha", v: [11, 15, 19], n: "+4" }, null, { t: "10ª linha", v: [29, 39, 49], n: "+10", alvo: [2], e: 3 }]}
             />
           </Fig>
           <P>Dentro de cada linha há uma PA curta, e o pulo dela é o número da linha. Então eu preciso de duas informações: quem abre a 10ª linha e de quanto é o pulo nela.</P>

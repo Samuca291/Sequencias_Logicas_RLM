@@ -17,10 +17,29 @@ export function Crescimento({ w = 210, h = 297, base = 268, x0 = 70, passo = 21,
     for (let k = 1; k < n; k++) d += `M${x} ${base - k * u}h${l}`;
     return (
       <g key={chave}>
-        <rect x={x} y={base - n * u} width={l} height={n * u} fill={cheia ? cor.tinta : cor.papel} stroke={cor.tinta} strokeWidth={0.55} />
+        <rect x={x + 0.9} y={base - n * u} width={l} height={n * u} fill="#d9b81c" />
+        <rect x={x} y={base - n * u} width={l} height={n * u} fill={cheia ? cor.tinta : cor.papel} stroke={cor.tinta} strokeWidth={0.6} strokeLinejoin="round" />
         <path d={d} stroke={cheia ? cor.marca : cor.tinta} strokeWidth={0.28} />
         <text x={x + l / 2} y={base - n * u - 1.8} fontSize={4.6} fontWeight={600} textAnchor="middle" fill={cor.tinta}>
           {n}
+        </text>
+      </g>
+    );
+  };
+  /* o pulo da PG, desenhado de um topo ao outro: a razão é a mesma e o degrau é cada vez maior */
+  const topoPG = (i: number) => [x0 + i * passo + l * 1.5, base - PG[i] * u - 7.4];
+  const pulo = (de: number[], para: number[], rot: string, k: string) => {
+    const mx = de[0] - 1;
+    const my = para[1] - 2;
+    const lx = (de[0] + 2 * mx + para[0]) / 4;
+    const ly = (de[1] + 2 * my + para[1]) / 4;
+    return (
+      <g key={k}>
+        <path d={`M${de[0]} ${de[1]}Q${mx} ${my} ${para[0] - 1.4} ${para[1]}`} fill="none" stroke={cor.verm} strokeWidth={0.75} strokeLinecap="round" />
+        <path d={`M${para[0] - 0.2} ${para[1]}l-3 -1.5v3z`} fill={cor.verm} />
+        <rect x={lx - 5.6} y={ly - 2.8} width={9.4} height={5.4} rx={2.7} fill={cor.papel} stroke={cor.verm} strokeWidth={0.4} />
+        <text x={lx - 0.9} y={ly + 1.3} fontSize={3.9} fontWeight={600} textAnchor="middle" fill={cor.verm}>
+          {rot}
         </text>
       </g>
     );
@@ -30,6 +49,7 @@ export function Crescimento({ w = 210, h = 297, base = 268, x0 = 70, passo = 21,
       <path d={grade} stroke="#e9c92f" strokeWidth={0.22} fill="none" />
       {PA.map((n, i) => coluna(n, x0 + i * passo, false, `a${i}`))}
       {PG.map((n, i) => coluna(n, x0 + i * passo + l, true, `g${i}`))}
+      {[2, 3, 4].map((i) => pulo(topoPG(i), topoPG(i + 1), "×2", `p${i}`))}
       <path d={`M${x0 - 6} ${base}H${x0 + 6 * passo}`} stroke={cor.tinta} strokeWidth={0.8} />
       {PA.map((_, i) => (
         <g key={i}>

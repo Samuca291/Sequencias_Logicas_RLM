@@ -5,7 +5,7 @@ import { BlocoCresce, GiraOuEspelha, VaiVolta } from "../figurasNovas";
 import { EmLinhas } from "../figurasPadroes";
 import { LetraNumero, SomaFixa } from "../figurasRevisao";
 import { MexaPecas } from "../mexer";
-import { Caixa, Chave, Fila, Folha, Forma, Pos, Seta, Tx, cor, type NomeForma } from "../svg";
+import { Arco, Caixa, Chave, Et, Fila, Folha, Forma, Pilula, Pos, Seta, Tx, cor, type NomeForma } from "../svg";
 import { Conta, Dupla, Ex, Fig, P, Parte, Sec, Tab, Trechos } from "../texto";
 
 const CICLO: NomeForma[] = ["tri", "cir", "qua", "los"];
@@ -13,17 +13,19 @@ const CICLO: NomeForma[] = ["tri", "cir", "qua", "los"];
 /* ---------------------------- figuras ---------------------------- */
 
 function Blocos() {
+  const c = 31;
   const bloco = (x: number, ini: number, alvo?: number, resto?: boolean) => (
     <g>
-      <rect x={x} y={40} width={116} height={52} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} strokeDasharray={resto ? "5 4" : undefined} />
+      <rect x={x + 2.6} y={33} width={4 * c} height={58} rx={5} fill={resto ? "none" : cor.sombra} />
+      <rect x={x} y={30} width={4 * c} height={58} rx={5} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.7} strokeDasharray={resto ? "5 4" : undefined} />
       {CICLO.map((n, i) => {
         const p = ini + i;
         const fora = resto && alvo != null && p > alvo;
         return (
           <g key={i} opacity={fora ? 0.25 : 1}>
-            {p === alvo && <rect x={x + 1 + i * 28.6} y={42} width={29} height={48} fill={cor.marca} />}
-            <Forma n={n} x={x + 15 + i * 28.6} y={59} r={8.5} />
-            <Tx x={x + 15 + i * 28.6} y={85} s={11.5} c={cor.azul}>
+            {p === alvo && <rect x={x + 1.5 + i * c} y={32} width={c - 3} height={54} rx={4} fill={cor.marca} />}
+            <Forma n={n} x={x + c / 2 + i * c} y={51} r={9.5} />
+            <Tx x={x + c / 2 + i * c} y={80} s={12.5} c={cor.azul}>
               {p}
             </Tx>
           </g>
@@ -32,27 +34,33 @@ function Blocos() {
     </g>
   );
   return (
-    <Folha h={140} r="Blocos de 4 figuras. Depois de 12 blocos completos, a 48ª, a 49ª é triângulo e a 50ª é círculo">
-      {bloco(10, 1)}
-      {bloco(140, 5)}
-      <Tx x={279} y={70} s={20} f>
+    <Folha h={132} t="50 figuras em blocos de 4" n={["Corto a fila em blocos de 4. Cada bloco fecha em um múltiplo de 4: 4, 8, …, 48.", "50 ÷ 4 = 12: até a @p{48ª} os 12 blocos fecharam. A 49 abre um bloco novo.", "O resto 2 manda andar @r{2 figuras} nesse bloco: triângulo, **círculo**. As apagadas ainda não foram usadas."]} r="Blocos de 4 figuras. Depois de 12 blocos completos, a 48ª, a 49ª é triângulo e a 50ª é círculo">
+      {bloco(4, 1)}
+      {bloco(138, 5)}
+      <Tx x={280} y={62} s={20} f>
         …
       </Tx>
-      {bloco(302, 45)}
-      {bloco(434, 49, 50, true)}
-      <Chave x1={10} x2={418} y={102} t="12 blocos completos: 48 figuras" />
-      <Chave x1={434} x2={492} y={102} t="resto 2" c={cor.verm} />
+      <Et n={2}>
+        {bloco(298, 45)}
+        <Chave x1={6} x2={420} y={98} t="12 blocos completos: 48 figuras" />
+      </Et>
+      <Et n={3}>
+        {bloco(432, 49, 50, true)}
+        <Arco x1={436} x2={446} y={27} h={5} />
+        <Arco x1={451} x2={477} y={27} h={9} />
+        <Chave x1={434} x2={492} y={98} t="resto 2" c={cor.verm} />
+      </Et>
     </Folha>
   );
 }
 
 function Roda() {
-  const cx = 120;
-  const cy = 100;
-  const R = 58;
+  const cx = 116;
+  const cy = 108;
+  const R = 66;
   const pos = [0, 1, 2, 3].map((i) => {
     const a = -Math.PI / 2 + (i * Math.PI) / 2;
-    return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+    return [cx + R * Math.cos(a), cy + R * Math.sin(a), Math.cos(a), Math.sin(a)];
   });
   const linhas: [string, string, NomeForma][] = [
     ["49 ÷ 4 = 12, resto 1", "1ª do bloco", "tri"],
@@ -61,29 +69,38 @@ function Roda() {
     ["52 ÷ 4 = 13, resto 0", "a última do bloco", "los"],
   ];
   return (
-    <Folha h={200} r="Roda com quatro figuras: resto 1 triângulo, resto 2 círculo, resto 3 quadrado, resto 0 losango">
-      <circle cx={cx} cy={cy} r={R} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
-      <Seta x1={cx + 40} y1={cy - 42} x2={cx + 43} y2={cy - 39} />
-      {pos.map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r={19} fill={i === 3 ? cor.marca : cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
-          <Forma n={CICLO[i]} x={x} y={y} r={9} />
-          <Tx x={cx + (R - 32) * Math.cos(-Math.PI / 2 + (i * Math.PI) / 2)} y={cy + (R - 32) * Math.sin(-Math.PI / 2 + (i * Math.PI) / 2) + 5} s={15} c={cor.azul}>
+    <Folha h={216} t="O resto zero mora na última casa" n={["Ando na roda a partir de cima: resto 1, 2, 3. São a 1ª, a 2ª e a 3ª do bloco.", "Na 4ª casa a divisão dá exata, e o número que aparece é 0, e não 4. Resto zero quer dizer “acabou de **fechar** o bloco”.", "Por isso 52, 48 e 4 caem no losango. Nenhum deles é o triângulo, que é resto 1."]} r="Roda com quatro figuras: resto 1 triângulo, resto 2 círculo, resto 3 quadrado, resto 0 losango">
+      <circle cx={cx} cy={cy} r={R} fill={cor.claro} stroke={cor.tinta} strokeWidth={1.7} />
+      {[0, 1, 2, 3].map((i) => {
+        const a = -Math.PI / 4 + (i * Math.PI) / 2;
+        return <Seta key={i} x1={cx + R * Math.cos(a - 0.06)} y1={cy + R * Math.sin(a - 0.06)} x2={cx + R * Math.cos(a + 0.06)} y2={cy + R * Math.sin(a + 0.06)} />;
+      })}
+      <Tx x={cx} y={cy - 1} s={12} b={400}>
+        resto
+      </Tx>
+      <Tx x={cx} y={cy + 14} s={12} b={400}>
+        por 4
+      </Tx>
+      {pos.map(([x, y, a, b], i) => (
+        <Et key={i} n={i === 3 ? 2 : 1}>
+          <circle cx={x} cy={y} r={22} fill={i === 3 ? cor.marca : cor.papel} stroke={cor.tinta} strokeWidth={1.8} />
+          <Forma n={CICLO[i]} x={x} y={y} r={11} />
+          <Tx x={cx + (R - 33) * a} y={cy + (R - 33) * b + 6} s={17} c={cor.azul}>
             {(i + 1) % 4}
           </Tx>
-        </g>
+        </Et>
       ))}
       {linhas.map(([a, b, n], i) => (
-        <g key={a}>
-          {i === 3 && <rect x={232} y={146} width={316} height={28} fill={cor.marca} />}
-          <Tx x={240} y={46 + i * 40} a="start" s={14.5} f={i === 3 ? cor.marca : true}>
+        <Et key={a} n={i === 3 ? 2 : 1}>
+          {i === 3 && <rect x={226} y={158} width={326} height={34} rx={6} fill={cor.marca} />}
+          <Tx x={236} y={48 + i * 44} a="start" s={15} f={i === 3 ? cor.marca : true}>
             {a}
           </Tx>
-          <Tx x={404} y={46 + i * 40} a="start" s={13} b={400} f={i === 3 ? cor.marca : true}>
+          <Tx x={404} y={48 + i * 44} a="start" s={13} b={400} f={i === 3 ? cor.marca : true}>
             {b}
           </Tx>
-          <Forma n={n} x={534} y={41 + i * 40} r={9} />
-        </g>
+          <Forma n={n} x={534} y={43 + i * 44} r={10} />
+        </Et>
       ))}
     </Folha>
   );
@@ -91,59 +108,93 @@ function Roda() {
 
 function FalsoCiclo() {
   const f: NomeForma[] = ["tri", "cir", "tri", "qua", "tri", "cir", "tri", "qua"];
+  const X = (i: number) => 58 + i * 57;
   return (
-    <Folha h={120} r="Triângulo, círculo, triângulo, quadrado, e tudo de novo: o bloco tem 4 figuras">
+    <Folha h={164} t="O triângulo voltou, porém o bloco não" n={["O triângulo reaparece na 3ª posição. Antes de dizer “bloco de 2”, olho **quem vem depois** dele.", "Depois do 1º triângulo vem círculo; depois do 2º vem quadrado. Não é a mesma continuação, então o bloco ainda não fechou.", "Na 5ª posição volta triângulo **e** volta círculo, triângulo, quadrado. Agora fechou: 4 figuras."]} r="Triângulo, círculo, triângulo, quadrado, e tudo de novo: o bloco tem 4 figuras">
       {f.map((n, i) => (
         <g key={i}>
-          <Caixa x={60 + i * 56} y={20} w={48} h={40} e={i === 2 ? "alvo" : "normal"} />
-          <Forma n={n} x={84 + i * 56} y={40} r={11} />
+          <Caixa x={X(i)} y={42} w={46} h={42} e={i === 2 ? "alvo" : "normal"} />
+          <Forma n={n} x={X(i) + 23} y={63} r={12} />
+          <Pos x={X(i) + 23} y={102} n={i + 1} />
         </g>
       ))}
-      <Chave x1={60} x2={276} y={72} t="bloco inteiro: 4" />
-      <Chave x1={284} x2={500} y={72} t="voltou tudo, na mesma ordem" />
+      <Et n={2}>
+        <Seta x1={X(1) + 23} y1={26} x2={X(1) + 23} y2={39} c={cor.verm} />
+        <Pilula x={X(1) + 23} y={16} t="depois do 1º" s={12} />
+        <Seta x1={X(3) + 23} y1={26} x2={X(3) + 23} y2={39} c={cor.verm} />
+        <Pilula x={X(3) + 23} y={16} t="depois do 2º" s={12} />
+      </Et>
+      <Et n={3}>
+        <Chave x1={X(0)} x2={X(3) + 46} y={122} t="bloco inteiro: 4" />
+        <Chave x1={X(4)} x2={X(7) + 46} y={122} t="voltou tudo, na mesma ordem" />
+      </Et>
     </Folha>
   );
 }
 
 function ComecoSolto() {
   return (
-    <Folha h={150} r="X e Y não se repetem; depois vem o bloco A, B, C repetido">
-      <Fila t={["X", "Y", "A", "B", "C", "A", "B", "C", "…"]} x={18} y={20} w={40} g={20} escuras={[0, 1]} />
-      <Chave x1={18} x2={118} y={106} t="fora do ciclo: 2" c={cor.verm} />
-      <Chave x1={138} x2={298} y={106} t="bloco de 3" />
-      <Chave x1={318} x2={478} y={106} t="bloco de 3" />
+    <Folha h={168} t="Descarto o começo antes de dividir" n={["O X e o Y nunca voltam. Eles ficam fora do ciclo, e eu tiro os 2 da posição: 30 − 2 = 28.", "Dentro do ciclo eu **recomeço a contar**: o A da 3ª posição vira o 1º. Os números de baixo são essa contagem nova.", "28 ÷ 3 = 9, resto @r{1}: a 1ª do bloco, **A**. Sem descartar, 30 ÷ 3 daria resto 0 e a letra C."]} r="X e Y não se repetem; depois vem o bloco A, B, C repetido. A contagem dentro do ciclo começa no A">
+      <Fila t={["X", "Y", "A", "B", "C", "A", "B", "C", "…"]} x={26} y={16} w={42} g={18} escuras={[0, 1]} />
+      <Chave x1={27} x2={127} y={124} t="fora do ciclo: 2" c={cor.verm} />
+      <Et n={2}>
+        {[1, 2, 3, 4, 5, 6].map((n, i) => (
+          <Tx key={n} x={167 + i * 60} y={106} s={13} c={cor.verm} f>
+            {`${n}º`}
+          </Tx>
+        ))}
+        <Tx x={522} y={106} s={12} c={cor.verm} f>
+          no ciclo
+        </Tx>
+        <Chave x1={147} x2={307} y={124} t="bloco de 3" />
+        <Chave x1={327} x2={487} y={124} t="bloco de 3" />
+      </Et>
     </Folha>
   );
 }
 
 function SetaGrossa({ x, y, g, c = cor.tinta, k = 1 }: { x: number; y: number; g: number; c?: string; k?: number }) {
-  return <path transform={`translate(${x} ${y}) rotate(${g}) scale(${k})`} d="M0 -14L9 -3H4V13H-4V-3H-9Z" fill={c} />;
+  return <path transform={`translate(${x} ${y}) rotate(${g}) scale(${k})`} d="M0 -14L9 -3H4V13H-4V-3H-9Z" fill={c} strokeLinejoin="round" />;
 }
 
 function Giros() {
-  const roda = (cx: number, passo: number, n: number, t: string) => (
-    <g>
-      <circle cx={cx} cy={106} r={72} fill={cor.papel} stroke={cor.grade} strokeWidth={1.6} />
-      {Array.from({ length: n }, (_, i) => {
-        const a = ((i * passo - 90) * Math.PI) / 180;
-        return (
-          <g key={i}>
-            <SetaGrossa x={cx + 62 * Math.cos(a)} y={106 + 62 * Math.sin(a)} g={i * passo} k={0.9} />
-            <Tx x={cx + 36 * Math.cos(a)} y={106 + 36 * Math.sin(a) + 5} s={14} c={cor.azul}>
-              {i + 1}
-            </Tx>
-          </g>
-        );
-      })}
-      <Tx x={cx} y={206} f>
-        {t}
-      </Tx>
-    </g>
-  );
+  const cy = 108;
+  const roda = (cx: number, passo: number, n: number, t: string, sub: string) => {
+    const rad = (g: number) => ((g - 90) * Math.PI) / 180;
+    const p = (r: number, g: number) => `${(cx + r * Math.cos(rad(g))).toFixed(1)} ${(cy + r * Math.sin(rad(g))).toFixed(1)}`;
+    return (
+      <g>
+        <circle cx={cx} cy={cy} r={84} fill={cor.papel} stroke={cor.borda} strokeWidth={1.6} />
+        <path d={`M${cx} ${cy}L${p(40, 0)}A40 40 0 0 1 ${p(40, passo)}Z`} fill={cor.vermF} stroke={cor.verm} strokeWidth={1.5} />
+        <Tx x={cx + 25 * Math.cos(rad(passo / 2))} y={cy + 25 * Math.sin(rad(passo / 2)) + 4} s={passo === 90 ? 13 : 11} c={cor.verm}>
+          {`${passo}°`}
+        </Tx>
+        {Array.from({ length: n }, (_, i) => {
+          const a = rad(i * passo);
+          return (
+            <g key={i}>
+              <SetaGrossa x={cx + 66 * Math.cos(a)} y={cy + 66 * Math.sin(a)} g={i * passo} k={passo === 90 ? 1.05 : 0.9} c={i === 0 ? cor.azul : cor.tinta} />
+              <Tx x={cx + 98 * Math.cos(a)} y={cy + 98 * Math.sin(a) + 5} s={14} c={cor.azul} f>
+                {i + 1}
+              </Tx>
+            </g>
+          );
+        })}
+        <Et n={2}>
+          <Tx x={cx} y={234} s={14.5} f>
+            {t}
+          </Tx>
+          <Tx x={cx} y={254} s={12.5} b={400} f>
+            {sub}
+          </Tx>
+        </Et>
+      </g>
+    );
+  };
   return (
-    <Folha h={220} r="Girando 90 graus por vez, a figura volta ao começo depois de 4; girando 45 graus por vez, depois de 8">
-      {roda(140, 90, 4, "90° por vez: 360 ÷ 90 = 4")}
-      {roda(420, 45, 8, "45° por vez: 360 ÷ 45 = 8")}
+    <Folha h={264} t="Quantos giros fecham a volta" n={["Cada figura é a anterior rodada pelo mesmo ângulo, a fatia vermelha. A volta inteira tem 360°.", "360 ÷ 90 = 4 fatias, e 360 ÷ 45 = 8. Esse é o tamanho do bloco: a figura seguinte à última cai de novo em cima da @p{1ª}."]} r="Girando 90 graus por vez, a figura volta ao começo depois de 4; girando 45 graus por vez, depois de 8">
+      {roda(140, 90, 4, "90° por vez: 360 ÷ 90 = 4", "a 5ª figura é igual à 1ª")}
+      {roda(420, 45, 8, "45° por vez: 360 ÷ 45 = 8", "a 9ª figura é igual à 1ª")}
     </Folha>
   );
 }
@@ -151,120 +202,201 @@ function Giros() {
 function DuasMudancas() {
   const f: NomeForma[] = ["tri", "cirv", "qua", "triv", "cir", "quav", "tri", "cirv"];
   const so = ["tri", "cir", "qua"];
-  const X = (i: number) => 152 + i * 50;
-  const contorno = (n: string, x: number, y: number) => (n === "tri" ? `M${x} ${y - 9}L${x + 10} ${y + 8}H${x - 10}Z` : n === "cir" ? `M${x - 9} ${y}a9 9 0 1 0 18 0a9 9 0 1 0 -18 0` : `M${x - 8} ${y - 8}h16v16h-16Z`);
-  const bloco = (a: number, b: number, y: number, t?: string) => <Chave key={`${a}-${y}`} x1={X(a) - 16} x2={X(b) + 16} y={y} c={cor.verm} t={t} />;
+  const X = (i: number) => 146 + i * 52;
+  const contorno = (n: string, x: number, y: number) => (n === "tri" ? `M${x} ${y - 10}L${x + 11} ${y + 9}H${x - 11}Z` : n === "cir" ? `M${x - 10} ${y}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0` : `M${x - 9} ${y - 9}h18v18h-18Z`);
+  const bloco = (a: number, b: number, y: number, t?: string) => <Chave key={`${a}-${y}`} x1={X(a) - 17} x2={X(b) + 17} y={y} c={cor.verm} t={t} />;
   return (
-    <Folha h={218} r="Formas em ciclo de 3 e preenchimento em ciclo de 2, separados em duas linhas">
+    <Folha h={246} t="Uma figura, duas perguntas" n={["Copio só o **contorno**, sem olhar a cor: triângulo, círculo, quadrado. Volta de 3 em 3.", "Copio só a **cor**, sem olhar a forma: escura, clara. Volta de 2 em 2.", "Divido a mesma posição duas vezes, por 3 e por 2, e junto as respostas. A figura inteira só se repete na 7ª, pois 6 serve para os dois."]} r="Formas em ciclo de 3 e preenchimento em ciclo de 2, separados em duas linhas. A figura completa volta de 6 em 6">
       {f.map((n, i) => (
         <g key={i}>
-          <Caixa x={X(i) - 20} y={10} t="" />
-          <Forma n={n} x={X(i)} y={30} r={11} />
-          <Pos x={X(i)} y={66} n={i + 1} />
-          <path d={contorno(so[i % 3], X(i), 104)} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.6} strokeDasharray="3 2" />
-          <rect x={X(i) - 12} y={164} width={24} height={16} fill={i % 2 ? cor.papel : cor.tinta} stroke={cor.tinta} strokeWidth={1.6} />
+          <Caixa x={X(i) - 21} y={12} w={42} h={42} t="" />
+          <Forma n={n} x={X(i)} y={33} r={12} />
+          <Pos x={X(i)} y={74} n={i + 1} />
+          <Et n={1}>
+            <path d={contorno(so[i % 3], X(i), 116)} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.8} strokeDasharray="4 2.5" />
+          </Et>
+          <Et n={2}>
+            <rect x={X(i) - 13} y={184} width={26} height={18} rx={3} fill={i % 2 ? cor.papel : cor.tinta} stroke={cor.tinta} strokeWidth={1.7} />
+          </Et>
         </g>
       ))}
-      {bloco(0, 2, 124, "volta de 3 em 3")}
-      {bloco(3, 5, 124)}
-      {bloco(0, 1, 190, "volta de 2 em 2")}
-      {bloco(2, 3, 190)}
-      {bloco(4, 5, 190)}
-      {bloco(6, 7, 190)}
+      <Et n={1}>
+        {bloco(0, 2, 138, "volta de 3 em 3")}
+        {bloco(3, 5, 138)}
+      </Et>
+      <Et n={2}>
+        {bloco(0, 1, 213, "de 2 em 2")}
+        {bloco(2, 3, 213)}
+        {bloco(4, 5, 213)}
+        {bloco(6, 7, 213)}
+      </Et>
       {["figura", "só a forma", "só a cor"].map((t, i) => (
-        <Tx key={t} x={118} y={[35, 109, 177][i]} a="end" f>
-          {t}
-        </Tx>
+        <Et key={t} n={i}>
+          <Tx x={110} y={[38, 121, 198][i]} a="end" f>
+            {t}
+          </Tx>
+        </Et>
       ))}
     </Folha>
   );
 }
 
 function Palitos() {
-  const L = 40;
-  const X = [22, 102, 222, 382];
+  const L = 42;
+  const X = [16, 94, 214, 376];
   const p = (x: number, y: number, dx: number, dy: number, novo: boolean, k: string) => (
-    <path key={k} d={`M${x} ${y}l${dx} ${dy}`} stroke={novo ? cor.verm : cor.tinta} strokeWidth={5} strokeLinecap="round" />
+    <g key={k}>
+      <path d={`M${x} ${y}l${dx} ${dy}`} stroke={novo ? cor.verm : cor.tinta} strokeWidth={5.5} strokeLinecap="round" />
+      <circle cx={x} cy={y} r={3.6} fill={novo ? cor.verm : cor.tinta} />
+    </g>
   );
   return (
-    <Folha h={130} r="1, 2, 3 e 4 quadrados em fila, com 4, 7, 10 e 13 palitos. Cada quadrado novo usa 3 palitos">
+    <Folha h={168} t="O palito do meio é dos dois quadrados" n={["O 1º quadrado gasta 4 palitos. O 2º encosta nele e já encontra um lado pronto.", "Por isso cada quadrado novo traz só os @r{3} vermelhos. A razão é 3, e não 4.", "Conferindo o 4º: 4 + 3 * 3 = 13. Quem faz 4 * 4 = 16 contou os palitos do meio duas vezes."]} r="1, 2, 3 e 4 quadrados em fila, com 4, 7, 10 e 13 palitos. Cada quadrado novo usa 3 palitos">
       {[1, 2, 3, 4].map((n, k) => (
-        <g key={n}>
+        <Et key={n} n={n > 2 ? 2 : 1}>
           {Array.from({ length: n }, (_, i) => {
             const x = X[k] + i * L;
             const novo = i === n - 1 && n > 1;
             return (
               <g key={i}>
-                {i === 0 && p(x, 24, 0, L - 8, false, "e")}
-                {p(x + 4, 20, L - 8, 0, novo, "c")}
-                {p(x + 4, 20 + L, L - 8, 0, novo, "b")}
-                {p(x + L, 24, 0, L - 8, novo, "d")}
+                {i === 0 && p(x, 29, 0, L - 10, false, "e")}
+                {p(x + 5, 24, L - 10, 0, novo, "c")}
+                {p(x + 5, 24 + L, L - 10, 0, novo, "b")}
+                {p(x + L, 29, 0, L - 10, novo, "d")}
               </g>
             );
           })}
-          <Pos x={X[k] + (n * L) / 2} y={82} n={n} />
-          <Tx x={X[k] + (n * L) / 2} y={114} s={16} f>
+          <Pos x={X[k] + (n * L) / 2} y={92} n={n} />
+          <Tx x={X[k] + (n * L) / 2} y={127} s={18} f>
             {3 * n + 1}
           </Tx>
-        </g>
+          <Et n={2}>
+            <Tx x={X[k] + (n * L) / 2} y={148} s={12.5} b={400} c={cor.verm} f>
+              {n === 1 ? "4" : n === 2 ? "4 + 3" : `4 + ${n - 1} * 3`}
+            </Tx>
+          </Et>
+        </Et>
       ))}
     </Folha>
   );
 }
 
 function Moldura() {
-  const c = 18;
-  const X = [70, 206, 370];
+  const c = 19;
+  const X = [54, 206, 380];
   return (
-    <Folha h={160} r="Molduras escuras em volta de quadrados brancos de lado 1, 2 e 3: 8, 12 e 16 peças escuras">
+    <Folha h={196} t="Entra uma peça em cada lado, e os cantos já estavam" n={["Em vermelho estão as peças que entraram de uma moldura para a outra: uma em cada lado, @r{4} no total.", "Os 4 cantos existem desde a primeira. Se eu contasse lado por lado, cada canto entraria duas vezes.", "A 1ª tem 8 e cada passo soma 4: 8, 12, 16. A 20ª tem 8 + 19 * 4 = 84."]} r="Molduras escuras em volta de quadrados brancos de lado 1, 2 e 3: 8, 12 e 16 peças escuras. Cada moldura nova ganha uma peça por lado">
       {[1, 2, 3].map((n, k) => {
         const T = n + 2;
-        const y0 = 110 - T * c;
+        const y0 = 114 - T * c;
         return (
           <g key={n}>
+            <rect x={X[k] + 2.6} y={y0 + 2.6} width={T * c} height={T * c} fill={cor.sombra} />
             {Array.from({ length: T * T }, (_, i) => {
               const a = i % T;
               const b = Math.floor(i / T);
               const borda = a === 0 || b === 0 || a === T - 1 || b === T - 1;
-              return <rect key={i} x={X[k] + a * c} y={y0 + b * c} width={c} height={c} fill={borda ? cor.tinta : cor.papel} stroke={borda ? cor.papel : cor.tinta} strokeWidth={1.1} />;
+              const nova = n > 1 && borda && ((a === T - 2 && (b === 0 || b === T - 1)) || (b === T - 2 && (a === 0 || a === T - 1)));
+              return <rect key={i} x={X[k] + a * c} y={y0 + b * c} width={c} height={c} fill={nova ? cor.verm : borda ? cor.tinta : cor.papel} stroke={borda ? cor.papel : cor.tinta} strokeWidth={1.2} />;
             })}
-            <Pos x={X[k] + (T * c) / 2} y={126} n={n} />
-            <Tx x={X[k] + (T * c) / 2} y={154} s={15} f>
-              {4 * n + 4}
+            <Pos x={X[k] + (T * c) / 2} y={134} n={n} />
+            <Et n={3}>
+              <Tx x={X[k] + (T * c) / 2} y={168} s={18} f>
+                {4 * n + 4}
+              </Tx>
+            </Et>
+            <Tx x={X[k] + (T * c) / 2} y={188} s={12.5} b={400} f>
+              {`branco de lado ${n}`}
             </Tx>
           </g>
         );
       })}
+      <Et n={3}>
+        <Pilula x={158} y={164} t="+4" />
+        <Pilula x={330} y={164} t="+4" />
+      </Et>
     </Folha>
   );
 }
 
 function Semana() {
   const d = ["qua", "qui", "sex", "sáb", "dom", "seg", "ter", "qua", "qui", "sex"];
+  const x = (i: number) => 76 + i * 48;
   return (
-    <Folha h={180} r="Contando hoje, quarta, como posição 1 e pulo 0: o pulo 7 cai em quarta de novo e o pulo 9 cai em sexta">
-      <Chave x1={110} x2={418} y={26} cima t="7 pulos: volta para quarta" c={cor.verm} />
-      {d.map((t, i) => {
-        const x = 88 + i * 46;
-        return (
-          <g key={i}>
-            <Caixa x={x} y={40} w={42} h={36} t={t} s={14} e={i === 0 || i === 7 ? "alvo" : "normal"} />
-            <Tx x={x + 21} y={106} s={14} c={cor.verm} f>
-              {i}
-            </Tx>
-            <Pos x={x + 21} y={140} n={i + 1} />
-          </g>
-        );
-      })}
-      <Tx x={76} y={64} a="end" s={13} f>
+    <Folha h={196} t="Hoje é pulo 0" n={["“Daqui a” conta **pulos**. Hoje não pulou ainda, então quarta é 0, quinta é 1.", "A cada 7 pulos o dia se repete. 100 ÷ 7 = 14, resto @r{2}: as 14 semanas me devolvem à quarta.", "Ando os 2 que sobraram: quinta, **sexta**. Se eu contasse hoje como 1, sobraria um pulo só, e eu pararia na quinta."]} r="Contando hoje, quarta, como posição 1 e pulo 0: o pulo 7 cai em quarta de novo e o pulo 9 cai em sexta">
+      <Et n={2}>
+        <Chave x1={x(0) + 21} x2={x(7) + 21} y={28} cima t="7 pulos: volta para quarta" c={cor.verm} />
+      </Et>
+      {d.map((t, i) => (
+        <g key={i}>
+          <Caixa x={x(i)} y={42} w={42} h={38} t={t} s={14.5} e={i === 0 || i === 7 ? "alvo" : "normal"} />
+          <Tx x={x(i) + 21} y={108} s={15} c={cor.verm} f>
+            {i}
+          </Tx>
+          <Pos x={x(i) + 21} y={138} n={i + 1} />
+        </g>
+      ))}
+      <Et n={3}>
+        <Arco x1={x(7) + 25} x2={x(8) + 17} y={38} h={11} />
+        <Arco x1={x(8) + 25} x2={x(9) + 17} y={38} h={11} />
+        <Tx x={x(9) + 21} y={164} s={12.5} c={cor.verm} f>
+          resto 2
+        </Tx>
+      </Et>
+      <Tx x={62} y={66} a="end" s={13} f>
         dia
       </Tx>
-      <Tx x={76} y={106} a="end" s={13} c={cor.verm} f>
+      <Tx x={62} y={108} a="end" s={13} c={cor.verm} f>
         pulos
       </Tx>
-      <Tx x={76} y={145} a="end" s={13} c={cor.azul} f>
+      <Tx x={62} y={143} a="end" s={13} c={cor.azul} f>
         posição
       </Tx>
+      <Tx x={76} y={186} a="start" s={12.5} b={400} c={cor.cinza} f>
+        a posição está sempre 1 à frente dos pulos
+      </Tx>
+    </Folha>
+  );
+}
+
+/** A, C, F, J, O pelos números do alfabeto. */
+function LetrasPulos() {
+  return (
+    <Folha h={156} t="Troco letra por número, ando e volto para letra" n={["Embaixo de cada letra vai o número dela no alfabeto de 26: 1, 3, 6, 10, 15.", "Subtraio os vizinhos: 2, 3, 4, 5. Os pulos crescem de 1 em 1, e o próximo é @r{+6}.", "15 + 6 = @p{21}. Volto para o alfabeto: a 21ª letra é o **U**."]} r="A, C, F, J, O valem 1, 3, 6, 10 e 15, com pulos de 2, 3, 4 e 5. O próximo pulo é 6 e leva ao 21, a letra U">
+      <Fila t={["A", "C", "F", "J", "O", "U"]} s={["+2", "+3", "+4", "+5", "+6"]} es={[2, 2, 2, 2, 3]} pos={[1, 3, 6, 10, 15, 21]} alvo={[5]} w={46} g={36} x={52} y={44} rev={{ 5: 3 }} />
+      <Tx x={24} y={108} s={12} c={cor.azul} f>
+        nº
+      </Tx>
+      <Tx x={280} y={146} s={12.5} b={400} c={cor.cinza} f>
+        aqui o círculo é o número da letra, e não a posição na fila
+      </Tx>
+    </Folha>
+  );
+}
+
+/** AZ, BY, CX, DW: uma letra vai, a outra volta. */
+function GruposDeLetras() {
+  const g = ["AZ", "BY", "CX", "DW", "EV"];
+  const x = (i: number) => 60 + i * 96;
+  return (
+    <Folha h={176} t="Dentro do grupo há duas filas" n={["Leio só a primeira letra de cada grupo: A, B, C, D. Anda 1 para a frente.", "Leio só a segunda: Z, Y, X, W. Anda 1 para trás.", "O próximo grupo junta as duas: E com V. No 10º, a primeira é a 10ª letra, J, e a segunda é a 26 − 9 = 17ª, Q."]} r="Grupos AZ, BY, CX, DW e EV. A primeira letra anda uma casa para a frente e a segunda, uma casa para trás">
+      {g.map((t, i) => (
+        <Et key={t} n={i === 4 ? 3 : 0}>
+          <Caixa x={x(i)} y={58} w={32} t={t[0]} e={i === 4 ? "alvo" : "normal"} />
+          <Caixa x={x(i) + 34} y={58} w={32} t={t[1]} e={i === 4 ? "alvo" : "escura"} />
+          <Pos x={x(i) + 33} y={156} n={i + 1} cheio={i === 4} />
+        </Et>
+      ))}
+      <Et n={1}>
+        {[0, 1, 2, 3].map((i) => (
+          <Arco key={i} x1={x(i) + 20} x2={x(i + 1) + 12} y={54} h={20} t="+1" />
+        ))}
+      </Et>
+      <Et n={2}>
+        {[0, 1, 2, 3].map((i) => (
+          <Arco key={i} x1={x(i) + 54} x2={x(i + 1) + 46} y={103} h={20} t="-1" baixo />
+        ))}
+      </Et>
     </Folha>
   );
 }
@@ -528,7 +660,7 @@ export function P5() {
         <Ex>
           <P>A mesma regra foi usada nos três triângulos. Que número vai no lugar da interrogação?</P>
           <Fig>
-            <Triangulos r="Três triângulos. O primeiro tem 3 em cima, 4 à esquerda, 2 à direita e 14 no meio. O segundo tem 5, 2, 6 e 16 no meio. O terceiro tem 4, 6, 1 e uma interrogação" d={[[3, 4, 2, 14], [5, 2, 6, 16], [4, 6, 1, "?"]]} />
+            <Triangulos t="O número do meio saiu dos três de fora" n={["Começo pelo maior, o 14, e tento montá-lo com 3, 4 e 2. A regra que eu achar precisa funcionar também no segundo triângulo.", "Só depois de testar nos dois eu uso no terceiro."]} r="Três triângulos. O primeiro tem 3 em cima, 4 à esquerda, 2 à direita e 14 no meio. O segundo tem 5, 2, 6 e 16 no meio. O terceiro tem 4, 6, 1 e uma interrogação" d={[[3, 4, 2, 14], [5, 2, 6, 16], [4, 6, 1, "?"]]} />
           </Fig>
           <P>Eu começo pelo maior número, que costuma ser o resultado, e tento chegar a ele com os outros três. No primeiro triângulo, preciso fazer 14 com 3, 4 e 2:</P>
           <Trechos
@@ -545,7 +677,7 @@ export function P5() {
         <h4>Quando é um quadro</h4>
         <P>O quadro funciona igual, e cada linha faz o papel de uma figura:</P>
         <Fig>
-          <EmLinhas r="Quadro de três linhas: 2, 5, 11; 3, 4, 13; 6, 2 e uma interrogação" l={[{ v: [2, 5, 11] }, { v: [3, 4, 13] }, { v: [6, 2, "?"], alvo: [2] }]} />
+          <EmLinhas t="Cada linha é uma figura" n={["Procuro o último número com os dois primeiros da **mesma linha**. 2 e 5 fazem 10, falta 1 para 11.", "Testo na linha de baixo antes de usar: 3 * 4 = 12, mais 1, 13. Serviu, então a 3ª linha é 6 * 2 + 1 = 13."]} r="Quadro de três linhas: 2, 5, 11; 3, 4, 13; 6, 2 e uma interrogação" l={[{ v: [2, 5, 11] }, { v: [3, 4, 13] }, { v: [6, 2, "?"], alvo: [2], e: 2 }]} />
         </Fig>
         <P>Na primeira linha, #2*5 + 1 = 11#. Na segunda, #3*4 + 1 = 13#. A terceira segue: #6*2 + 1 = 13#. Se as linhas não mostrarem regra, eu leio as **colunas** antes de desistir.</P>
       </Sec>
@@ -559,9 +691,7 @@ export function P5() {
         <Ex>
           <P>Qual é a próxima letra de A, C, F, J, O, …, no alfabeto de 26 letras?</P>
           <Fig>
-            <Folha h={120} r="A, C, F, J, O valem 1, 3, 6, 10 e 15, com pulos de 2, 3, 4 e 5">
-              <Fila t={["A", "C", "F", "J", "O", "?"]} s={["+2", "+3", "+4", "+5", "+6"]} pos={[1, 3, 6, 10, 15, 21]} alvo={[5]} />
-            </Folha>
+            <LetrasPulos />
           </Fig>
           <P>Aqui o círculo azul é o número da letra no alfabeto. Os pulos crescem de 1 em 1, então o próximo é +6: #15 + 6 = 21#, que é a letra U.</P>
         </Ex>
@@ -574,9 +704,7 @@ export function P5() {
         <Ex r="EX.">
           <P>Qual é o próximo grupo de AZ, BY, CX, DW, …? E o 10º?</P>
           <Fig>
-            <Folha h={120} r="Grupos AZ, BY, CX e DW. A primeira letra anda uma casa para a frente e a segunda, uma casa para trás">
-              <Fila t={["AZ", "BY", "CX", "DW", "?"]} s={["+1 e -1", "+1 e -1", "+1 e -1", "+1 e -1"]} w={48} g={44} alvo={[4]} sfs={12} />
-            </Folha>
+            <GruposDeLetras />
           </Fig>
           <P>Cada lugar do grupo é uma fila. A primeira letra anda para a frente: A, B, C, D. A segunda anda para trás: Z, Y, X, W. O próximo grupo é EV.</P>
           <Conta solta l={["1 + 9*1 = 10 // a primeira letra do 10º grupo: J", "26 - 9*1 = 17 // a segunda letra do 10º grupo: Q"]} />

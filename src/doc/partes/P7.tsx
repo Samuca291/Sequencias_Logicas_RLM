@@ -1,6 +1,6 @@
 import { emblemas } from "../emblemas";
 import { QCadeias, QCruz, QDezenas, QDoisDoze, QFatores, QLadoArea, QLetraNumero, QMalha, QMarcas, QMenosTres, QOnzeMil, QPaComPg, QParaTras, QPaus, QPorDez, QPuloDaLinha, QSaltosVinte, QSomaFixa, QTransparencias, QVinte } from "../questoesNovas";
-import { Caixa, Chave, Colunas, Fila, Folha, Pos, Seta, Traco, Tx, cor } from "../svg";
+import { Arco, Caixa, Chave, Colunas, Et, Fila, Folha, Pilula, Pos, Seta, Traco, Tx, cor } from "../svg";
 import { Conta, Fig, Mudou, P, Parte, Questao, Resposta, Sec, Trechos } from "../texto";
 import { DoisNiveis } from "./P4";
 
@@ -8,36 +8,36 @@ import { DoisNiveis } from "./P4";
 
 function Algarismos() {
   const a = [1, 4, 7, 10, 13, 16];
-  let x = 100;
+  let x = 74;
   let p = 0;
   return (
-    <Folha h={180} r="Os números 1, 4, 7, 10, 13 e 16 de A viram os algarismos 1, 4, 7, 1, 0, 1, 3, 1, 6 em B">
-      <Tx x={72} y={46} s={17} f>
+    <Folha h={194} t="B pega cada número de A e separa os algarismos" n={["Os três primeiros têm um algarismo só: ocupam **uma** posição em B cada um.", "Do 10 em diante, cada número de A gasta **duas** posições em B. O 10 vira 1 e 0, nas posições 4 e 5.", "Por isso o 4º número de A não está na 4ª posição de B. Eu conto posições por tamanho, e não por número."]} r="Os números 1, 4, 7, 10, 13 e 16 de A viram os algarismos 1, 4, 7, 1, 0, 1, 3, 1, 6 em B">
+      <Tx x={40} y={43} s={19} f>
         A
       </Tx>
-      <Tx x={72} y={126} s={17} f>
+      <Tx x={40} y={133} s={19} f>
         B
       </Tx>
       {a.map((n) => {
         const d = String(n).split("");
         const x0 = x;
-        const w = d.length * 40 + (d.length - 1) * 4;
-        x += w + 12;
+        const w = d.length * 42 + (d.length - 1) * 5;
+        x += w + 14;
         return (
-          <g key={n}>
-            <Caixa x={x0} y={20} w={w} t={n} />
+          <Et key={n} n={d.length}>
+            <Caixa x={x0} y={16} w={w} t={n} s={18} />
             {d.map((c, i) => {
-              const cx = x0 + i * 44 + 20;
+              const cx = x0 + i * 47 + 21;
               p += 1;
               return (
                 <g key={i}>
-                  <Seta x1={cx} y1={64} x2={cx} y2={96} e={1.2} />
-                  <Caixa x={cx - 20} y={100} t={c} e={d.length > 1 ? "alvo" : "normal"} />
-                  <Pos x={cx} y={157} n={p} />
+                  <Seta x1={cx} y1={62} x2={cx} y2={102} c={cor.verm} />
+                  <Caixa x={cx - 21} y={106} w={42} t={c} s={18} e={d.length > 1 ? "alvo" : "normal"} />
+                  <Pos x={cx} y={168} n={p} />
                 </g>
               );
             })}
-          </g>
+          </Et>
         );
       })}
     </Folha>
@@ -45,29 +45,36 @@ function Algarismos() {
 }
 
 function Fatias() {
-  const f: [string, string, number, boolean][] = [
-    ["1 algarismo", "3", 60, false],
-    ["2 algarismos: 10 a 97", "30 números, 60 posições", 200, false],
-    ["3 algarismos: de 100 em diante", "faltam 182 posições", 280, true],
+  const f: [string, string, string, number, boolean][] = [
+    ["1 algarismo", "3", "3 números", 78, false],
+    ["2 algarismos: 10 a 97", "60 posições", "30 números de 2", 200, false],
+    ["3 algarismos: do 100 em diante", "faltam 182 posições", "182 ÷ 3 = 60, resto 2", 276, true],
   ];
-  let x = 10;
+  let x = 3;
   return (
-    <Folha h={100} r="Posições de B: 3 de um algarismo, 60 de dois algarismos e 182 de três algarismos">
-      {f.map(([a, b, w, m]) => {
+    <Folha h={128} t="Reparto as posições de B por tamanho de número" n={["Junto as duas primeiras fatias: 3 + 60 = 63 posições já gastas.", "O que falta eu divido por 3, que é o tamanho dos números da última fatia. O quociente conta números inteiros e o resto diz **qual algarismo** do seguinte."]} r="Posições de B: 3 de um algarismo, 60 de dois algarismos e 182 de três algarismos">
+      {f.map(([a, b, c, w, m], i) => {
         const x0 = x;
         x += w;
         return (
-          <g key={a}>
-            <rect x={x0} y={40} width={w} height={40} fill={m ? cor.marca : cor.papel} stroke={cor.tinta} strokeWidth={1.6} />
-            <Tx x={x0 + w / 2} y={65} s={13.5}>
+          <Et key={a} n={i === 2 ? 2 : 1}>
+            <rect x={x0} y={34} width={w} height={58} fill={m ? cor.marca : i ? cor.claro : cor.papel} stroke={cor.tinta} strokeWidth={1.7} />
+            <Tx x={x0 + w / 2} y={60} s={14.5}>
               {b}
             </Tx>
-            <Tx x={x0 + w / 2 + (w < 100 ? 6 : 0)} y={30} s={12.5} f>
+            <Tx x={x0 + w / 2} y={81} s={12.5} b={400}>
+              {c}
+            </Tx>
+            <Tx x={x0 + w / 2} y={24} s={12.5} f>
               {a}
             </Tx>
-          </g>
+          </Et>
         );
       })}
+      <Traco d="M281 98v10" c={cor.azul} e={1.8} />
+      <Tx x={281} y={122} s={13} c={cor.azul} f>
+        até a 63ª
+      </Tx>
     </Folha>
   );
 }
@@ -82,58 +89,72 @@ function TresColunas() {
     ["101ª linha", ["0", "7", "9"], "301, 302, 303"],
   ];
   return (
-    <Folha h={230} r="A sequência em linhas de 3. Cada coluna desce 2. O zero abre a 101ª linha, na posição 301">
+    <Folha h={240} t="Só a coluna dos pares passa pelo zero" n={["Leio cada coluna de cima para baixo: 200, 198, 196. As três descem @r{2} por linha.", "207 e 209 são ímpares e nunca param no 0. A 1ª coluna sai do 200 e precisa de 200 ÷ 2 = 100 pulos: linha 101.", "Cem linhas completas gastam 300 posições. O zero abre a linha seguinte: @p{301ª}."]} r="A sequência em linhas de 3. Cada coluna desce 2. O zero abre a 101ª linha, na posição 301">
+      {[0, 1, 2].map((k) => (
+        <Pilula key={k} x={212 + k * 66} y={17} t="-2" />
+      ))}
+      <Tx x={394} y={22} a="start" s={13} c={cor.azul} f>
+        posições
+      </Tx>
       {L.map((l, i) => {
-        const y = 24 + i * 33;
+        const y = 32 + i * 34;
         if (!l)
           return (
-            <Tx key={i} x={280} y={y + 18} s={18} f>
+            <Tx key={i} x={278} y={y + 18} s={18} f>
               …
             </Tx>
           );
         return (
-          <g key={i}>
-            <Tx x={164} y={y + 20} a="end" s={13} b={400} f>
+          <Et key={i} n={i > 3 ? 2 : 1}>
+            <Tx x={164} y={y + 21} a="end" s={13} b={400} f>
               {l[0]}
             </Tx>
             {l[1].map((t, k) => (
-              <Caixa key={k} x={184 + k * 64} y={y} w={64} h={30} t={t} s={15} e={t === "0" ? "alvo" : "normal"} />
+              <Caixa key={k} chata x={179 + k * 66} y={y} w={66} h={31} t={t} s={15.5} e={t === "0" ? "alvo" : k === 0 ? "clara" : "normal"} />
             ))}
-            <Tx x={392} y={y + 20} a="start" s={13} c={cor.azul} f>
+            <Tx x={394} y={y + 21} a="start" s={13} c={cor.azul} f>
               {l[2]}
             </Tx>
-          </g>
+          </Et>
         );
       })}
-      {[0, 1, 2].map((k) => (
-        <Tx key={k} x={216 + k * 64} y={17} s={13} c={cor.verm} f>
-          −2
-        </Tx>
-      ))}
-      <Tx x={392} y={17} a="start" s={13} c={cor.azul} f>
-        posições
-      </Tx>
     </Folha>
   );
 }
 
 function VinteOito() {
-  const de = ["4/7", "23/28", "15/14", "37/28", "11/7"];
+  const de: [string, string][] = [
+    ["4/7", "*4"],
+    ["23/28", "*1"],
+    ["15/14", "*2"],
+    ["37/28", "*1"],
+    ["11/7", "*4"],
+  ];
+  const cx = (i: number) => 130 + i * 92;
   return (
-    <Folha h={160} r="As frações com denominador 28 têm numeradores 16, 23, 30, 37 e 44, que crescem de 7 em 7">
-      {de.map((t, i) => (
+    <Folha h={210} t="Com o mesmo denominador, a PA aparece" n={["Denominadores 7, 28, 14, 28, 7: todos cabem no 28. Multiplico em cima e embaixo pelo **mesmo** número: 4/7 vira 16/28.", "Agora eu leio só os de cima: 16, 23, 30, 37, 44. Sobem @r{7} por vez."]} r="As frações com denominador 28 têm numeradores 16, 23, 30, 37 e 44, que crescem de 7 em 7">
+      {de.map(([t, f], i) => (
         <g key={t}>
-          <Tx x={120 + i * 80} y={24} s={15} f>
-            {t}
+          <Caixa x={cx(i) - 29} y={8} w={58} h={34} t={t} s={15.5} e="clara" />
+          <Seta x1={cx(i)} y1={46} x2={cx(i)} y2={92} />
+          <Tx x={cx(i)} y={70} s={12.5} b={400} f>
+            {f}
           </Tx>
-          <Traco d={`M${120 + i * 80} 30v8`} e={1.2} />
         </g>
       ))}
-      <Fila t={["16/28", "23/28", "30/28", "37/28", "44/28"]} s={["+7", "+7", "+7", "+7"]} x={94} y={80} w={52} g={28} fs={13.5} ha={18} />
-      <Tx x={76} y={24} a="end" s={12.5} b={400} f>
+      <Et n={2}>
+        {[0, 1, 2, 3].map((i) => (
+          <Arco key={i} x1={cx(i) + 6} x2={cx(i + 1) - 6} y={140} h={17} t="+7" baixo />
+        ))}
+      </Et>
+      <Fila t={["16/28", "23/28", "30/28", "37/28", "44/28"]} x={101} y={96} w={58} g={34} fs={15} pos={false} />
+      {[1, 2, 3, 4, 5].map((n, i) => (
+        <Pos key={n} x={cx(i)} y={191} n={n} />
+      ))}
+      <Tx x={84} y={30} a="end" s={12.5} b={400} f>
         dadas
       </Tx>
-      <Tx x={76} y={105} a="end" s={12.5} b={400} f>
+      <Tx x={84} y={121} a="end" s={12.5} b={400} f>
         em 28 avos
       </Tx>
     </Folha>
@@ -142,15 +163,28 @@ function VinteOito() {
 
 function PertoDeZero() {
   const v = [11, 7, 3, -1, -5];
+  const base = 126;
   return (
-    <Folha h={230} r="Diferenças nas posições 23 a 27: 11, 7, 3, menos 1 e menos 5. A mais perto de zero está na 26ª">
-      <Colunas v={v} x={100} base={130} w={40} g={40} u={9} fs={15} cores={(i) => (i === 3 ? cor.marca : cor.papel)} />
-      <Traco d="M60 130H500" e={2.4} />
-      <Tx x={54} y={135} a="end" s={14} f>
+    <Folha h={240} t="Mais perto de zero, dos dois lados" n={["Com 24 pulos a diferença é 3, ainda positiva. Um pulo a mais e ela vira −1: atravessou.", "“Menor diferença” é o menor **tamanho**, sem olhar o sinal. Comparo 3, 1 e 5: o menor é 1, na @p{26ª}.", "Quem para no último positivo marca 25. O vizinho do outro lado do zero sempre precisa ser testado."]} r="Diferenças nas posições 23 a 27: 11, 7, 3, menos 1 e menos 5. A mais perto de zero está na 26ª">
+      <rect x={60} y={base} width={472} height={66} fill={cor.azulF} opacity={0.7} />
+      <Colunas v={v} x={96} base={base} w={44} g={46} u={9} fs={16} cores={(i) => (i === 3 ? cor.marca : cor.papel)} />
+      <Traco d={`M60 ${base}H532`} e={2.6} />
+      <Tx x={54} y={base + 5} a="end" s={14} f>
         zero
       </Tx>
+      <Et n={2}>
+        {[
+          [2, "tamanho 3"],
+          [3, "tamanho 1"],
+          [4, "tamanho 5"],
+        ].map(([i, t]) => (
+          <Tx key={t} x={118 + +i * 90} y={232} s={12} b={i === 3 ? 600 : 400} c={cor.verm} f>
+            {t}
+          </Tx>
+        ))}
+      </Et>
       {v.map((_, i) => (
-        <Pos key={i} x={120 + i * 80} y={212} n={23 + i} cheio={i === 3} />
+        <Pos key={i} x={118 + i * 90} y={208} n={23 + i} cheio={i === 3} />
       ))}
     </Folha>
   );
@@ -168,9 +202,9 @@ function Volta({ n, k, x, y, c = 17 }: { n: number; k: number; x: number; y: num
   return (
     <g>
       {Array.from({ length: n }, (_, i) => (
-        <Caixa key={i} x={x + i * c} y={y} w={c} h={c} t={L[i]} s={c * 0.72} />
+        <Caixa key={i} chata x={x + i * c} y={y} w={c} h={c} t={L[i]} s={c * 0.72} />
       ))}
-      <rect x={x + bx * c} y={y + by * c} width={c} height={c} fill="#7d8494" stroke={cor.tinta} strokeWidth={1.6} />
+      <rect x={x + bx * c} y={y + by * c} width={c} height={c} fill="#7d8494" stroke={cor.tinta} strokeWidth={1.7} />
     </g>
   );
 }
@@ -179,54 +213,61 @@ function BlocosCinza() {
   const l1: [number, number][] = [[1, 1], [1, 2], [1, 3], [1, 4], [2, 1], [2, 2], [2, 3], [2, 4]];
   const l2: [number, number][] = [[2, 5], [2, 6], [3, 1], [3, 2], [3, 3], [3, 4]];
   return (
-    <Folha h={240} lisa r="As 14 primeiras figuras: um bloco cinza dando a volta em A, depois em AB, depois em ABC">
+    <Folha h={252} lisa r="As 14 primeiras figuras: um bloco cinza dando a volta em A, depois em AB, depois em ABC">
       {l1.map(([n, k], i) => (
         <g key={i}>
-          <Volta n={n} k={k} x={22 + i * 69} y={28} />
-          <Tx x={22 + i * 69 + (n * 17) / 2} y={80} s={12} b={400}>
+          <Volta n={n} k={k} x={22 + i * 69} y={34} />
+          <Tx x={22 + i * 69 + (n * 17) / 2} y={86} s={12} b={400}>
             {`${i + 1}ª`}
           </Tx>
         </g>
       ))}
       {l2.map(([n, k], i) => (
         <g key={i}>
-          <Volta n={n} k={k} x={22 + i * 90} y={128} />
-          <Tx x={22 + i * 90 + (n * 17) / 2} y={180} s={12} b={400}>
+          <Volta n={n} k={k} x={22 + i * 90} y={134} />
+          <Tx x={22 + i * 90 + (n * 17) / 2} y={186} s={12} b={400}>
             {`${i + 9}ª`}
           </Tx>
         </g>
       ))}
-      <Tx x={0} y={217} a="start" s={13} b={400}>
+      <Tx x={2} y={221} a="start" s={13} b={400}>
         Figura pedida:
       </Tx>
-      <Volta n={9} k={14} x={110} y={202} />
+      <Volta n={9} k={14} x={112} y={207} />
     </Folha>
   );
 }
 
 function CaminhoCinza() {
-  const c = 40;
-  const x0 = 100;
-  const y0 = 60;
+  const c = 41;
+  const x0 = 96;
+  const y0 = 66;
   const cel = (a: number, b: number, t: number) => (
     <g key={t}>
-      <rect x={x0 + a * c} y={y0 + b * c} width={c} height={c} fill={t === 14 ? cor.marca : cor.papel} stroke={t === 14 ? cor.tinta : cor.cinza} strokeWidth={t === 14 ? 1.8 : 1} strokeDasharray={t === 14 ? undefined : "4 3"} />
-      <Tx x={x0 + a * c + c / 2} y={y0 + b * c + 26} s={15} c={t === 14 ? cor.tinta : cor.azul}>
+      <rect x={x0 + a * c} y={y0 + b * c} width={c} height={c} fill={t === 14 ? cor.marca : t > 14 ? cor.papel : cor.azulF} stroke={t === 14 ? cor.tinta : cor.cinza} strokeWidth={t === 14 ? 2.2 : 1} strokeDasharray={t === 14 ? undefined : "4 3"} />
+      <Tx x={x0 + a * c + c / 2} y={y0 + b * c + 26} s={16} c={t === 14 ? cor.tinta : cor.azul}>
         {t}
       </Tx>
     </g>
   );
   return (
-    <Folha h={180} r="Ordem do bloco cinza em volta de nove letras: 1 à direita, 2 a 10 por cima, 11 à esquerda, 12 a 20 por baixo. Embaixo do C é a 14ª">
+    <Folha h={194} t="Numero o caminho do bloco em volta das 9 letras" n={["Começo à direita do I, como em todas as voltas anteriores, e sigo por cima, da direita para a esquerda: 2 a 10.", "Passo pela esquerda, 11, e volto por baixo: 12 embaixo do A, 13 do B, **14 do C**. É a figura pedida.", "Antes desta volta passaram 88 figuras: 88 + 14 = @p{102}."]} r="Ordem do bloco cinza em volta de nove letras: 1 à direita, 2 a 10 por cima, 11 à esquerda, 12 a 20 por baixo. Embaixo do C é a 14ª">
       {[..."ABCDEFGHI"].map((l, i) => (
-        <Caixa key={l} x={x0 + i * c} y={y0} t={l} e="clara" />
+        <Caixa key={l} chata x={x0 + i * c} y={y0} w={c} h={c} t={l} s={18} e="normal" />
       ))}
-      {cel(9, 0, 1)}
-      {Array.from({ length: 9 }, (_, i) => cel(8 - i, -1, i + 2))}
-      {cel(-1, 0, 11)}
-      {Array.from({ length: 9 }, (_, i) => cel(i, 1, i + 12))}
-      <Seta x1={452} y1={12} x2={106} y2={12} c={cor.verm} />
-      <Seta x1={106} y1={150} x2={452} y2={150} c={cor.verm} />
+      <Et n={1}>
+        {cel(9, 0, 1)}
+        {Array.from({ length: 9 }, (_, i) => cel(8 - i, -1, i + 2))}
+        <Seta x1={458} y1={13} x2={104} y2={13} c={cor.verm} />
+      </Et>
+      <Et n={2}>
+        {cel(-1, 0, 11)}
+        {Array.from({ length: 9 }, (_, i) => cel(i, 1, i + 12))}
+        <Seta x1={104} y1={162} x2={214} y2={162} c={cor.verm} />
+        <Tx x={224} y={167} a="start" s={13} c={cor.verm} f>
+          parou embaixo do C
+        </Tx>
+      </Et>
     </Folha>
   );
 }
@@ -242,25 +283,28 @@ function VinteCincoQuatro() {
     ["13ª linha", "260", "M", "N"],
   ];
   return (
-    <Folha h={230} r="Linhas de 3: a primeira coluna soma 20, a segunda soma 5 e a terceira soma 4. O 180 está na 9ª linha e o 260 na 13ª">
+    <Folha h={248} t="O número dado diz a linha das letras" n={["Cada coluna é uma tabuada: a do 20, a do 5 e a do 4. O número da **linha** é quanto eu multiplico.", "180 ÷ 20 = 9: K e L estão na 9ª linha. K = 5 * 9 = 45 e L = 4 * 9 = 36.", "260 ÷ 20 = 13: M = 5 * 13 = 65 e N = 4 * 13 = 52. Não precisei contar posição nenhuma."]} r="Linhas de 3: a primeira coluna soma 20, a segunda soma 5 e a terceira soma 4. O 180 está na 9ª linha e o 260 na 13ª">
       {["+20", "+5", "+4"].map((t, k) => (
-        <Tx key={t} x={232 + k * 64} y={17} s={13} c={cor.verm} f>
-          {t}
-        </Tx>
+        <Pilula key={t} x={212 + k * 66} y={16} t={t} />
       ))}
       {L.map((l, i) => {
-        const y = 24 + i * 28;
+        const y = 30 + i * 30.5;
         return l ? (
-          <g key={i}>
-            <Tx x={184} y={y + 18} a="end" s={13} b={400} f>
+          <Et key={i} n={i === 6 ? 3 : i === 4 ? 2 : 1}>
+            <Tx x={164} y={y + 19} a="end" s={13} b={400} f>
               {l[0]}
             </Tx>
             {l.slice(1).map((t, k) => (
-              <Caixa key={k} x={200 + k * 64} y={y} w={64} h={27} t={t} s={14.5} e={/[KLMN]/.test(t) ? "alvo" : "normal"} />
+              <Caixa key={k} chata x={179 + k * 66} y={y} w={66} h={28} t={t} s={15} e={/[KLMN]/.test(t) ? "alvo" : k === 0 ? "clara" : "normal"} />
             ))}
-          </g>
+            {i > 3 && (
+              <Tx x={390} y={y + 19} a="start" s={13} c={cor.verm} f>
+                {i === 4 ? "180 ÷ 20 = 9" : "260 ÷ 20 = 13"}
+              </Tx>
+            )}
+          </Et>
         ) : (
-          <Tx key={i} x={296} y={y + 16} s={17} f>
+          <Tx key={i} x={278} y={y + 16} s={17} f>
             …
           </Tx>
         );
@@ -272,46 +316,50 @@ function VinteCincoQuatro() {
 function DuasLinhas2021() {
   const v = [45, 42, 40, 39, 39, 40, 42, 45, 49, 54, 60];
   const s = ["-3", "-2", "-1", "0", "+1", "+2", "+3", "+4", "+5", "+6"];
-  const cx = (i: number) => 28 + i * 50;
+  const cx = (i: number) => 28 + i * 50.4;
   return (
-    <Folha h={200} r="Fila das posições ímpares: 45, 42, 40, 39, 39, 40, 42, 45, 49, 54, 60. Fila das pares: cada um é 4 a menos">
-      <Fila t={v} s={s} x={10} y={40} w={36} g={14} fs={15} pos={false} alvo={[10]} ha={18} sfs={12} />
+    <Folha h={222} t="Resolvo uma fila e ganho a outra de graça" n={["Fila branca, posições ímpares: os pulos sobem de 1 em 1, −3, −2, −1, 0, +1. Continuo a mesma escada até onde preciso.", "Fila escura, posições pares: comparo com a de cima. 45 e 41, 42 e 38: sempre @r{4 a menos}."]} r="Fila das posições ímpares: 45, 42, 40, 39, 39, 40, 42, 45, 49, 54, 60. Fila das pares: cada um é 4 a menos">
+      <Fila t={v} s={s} x={9} y={42} w={38} g={12.4} fs={16} pos={false} alvo={[10]} ha={18} sfs={12} />
       {v.map((n, i) => (
         <g key={i}>
-          <Seta x1={cx(i)} y1={82} x2={cx(i)} y2={102} c={cor.verm} e={1.2} />
-          <Caixa x={cx(i) - 18} y={106} w={36} h={36} t={n - 4} s={15} e="escura" />
-          <Tx x={cx(i)} y={164} s={13} f>
+          <Et n={2}>
+            <Seta x1={cx(i)} y1={86} x2={cx(i)} y2={118} c={cor.verm} />
+            {i % 2 === 0 && <Pilula x={cx(i)} y={99} t="-4" s={11.5} />}
+            <Caixa x={cx(i) - 19} y={122} w={38} h={38} t={n - 4} s={16} e="escura" />
+          </Et>
+          <Tx x={cx(i)} y={185} s={13} c={cor.azul} f>
             {`${i + 1}º`}
           </Tx>
         </g>
       ))}
-      <Tx x={280} y={186} s={13} f>
-        lugar dentro de cada fila (brancas em cima, escuras embaixo; a seta tira 4)
+      <Tx x={280} y={210} s={12.5} b={400} f>
+        o número azul é o lugar dentro de cada fila, e não a posição na sequência
       </Tx>
     </Folha>
   );
 }
 
-export function Pares({ h, r }: { h: ([string, number | string, string, number | string, boolean?, boolean?] | null)[]; r: string }) {
+export function Pares({ h, r, t, n }: { h: ([string, number | string, string, number | string, boolean?, boolean?] | null)[]; r: string; t: string; n: string[] }) {
   const w = 560 / h.length;
+  const salto = h.indexOf(null);
   return (
-    <Folha h={170} r={r}>
+    <Folha h={176} r={r} t={t} n={n}>
       {h.map((c, i) => {
         const x = w * i + w / 2;
         return c ? (
-          <g key={i}>
-            <Tx x={x} y={18} s={12.5} f>
+          <Et key={i} n={i > salto ? n.length : 1}>
+            <Tx x={x} y={20} s={13.5} f>
               {c[0]}
             </Tx>
-            <Caixa x={x - 26} y={28} w={52} h={36} t={c[1]} s={15} e={c[4] ? "alvo" : "normal"} />
-            <Seta x1={x} y1={67} x2={x} y2={110} c={cor.verm} e={1.3} />
-            <Tx x={x} y={93} s={12.5} c={cor.verm} f>
-              {c[2]}
-            </Tx>
-            <Caixa x={x - 26} y={114} w={52} h={36} t={c[3]} s={15} e={c[5] ? "alvo" : "escura"} />
-          </g>
+            <Caixa x={x - 29} y={32} w={58} h={38} t={c[1]} s={String(c[1]).length > 6 ? 13 : 16} e={c[4] ? "alvo" : "normal"} />
+            <Et n={n.length > 2 ? 2 : 1}>
+              <Seta x1={x} y1={75} x2={x} y2={120} c={cor.verm} />
+              <Pilula x={x} y={94} t={c[2]} />
+              <Caixa x={x - 29} y={124} w={58} h={38} t={c[3]} s={String(c[3]).length > 5 ? 15 : 16} e={c[5] ? "alvo" : "escura"} />
+            </Et>
+          </Et>
         ) : (
-          <Tx key={i} x={x} y={95} s={20} f>
+          <Tx key={i} x={x} y={101} s={20} f>
             …
           </Tx>
         );
@@ -322,19 +370,14 @@ export function Pares({ h, r }: { h: ([string, number | string, string, number |
 
 function PorSeis() {
   return (
-    <Folha h={240} r="De 1851 na 10ª posição até 8 na 21ª: tira 1 enquanto não dá para dividir por 6; quando dá, divide">
-      <Fila t={[1851, 1850, 1849, 1848, 308, 307]} s={["-1", "-1", "-1", "÷6", "-1"]} pos={[10, 11, 12, 13, 14, 15]} w={52} g={32} x={14} fs={15.5} />
-      <Fila t={[306, 51, 50, 49, 48, 8]} s={["÷6", "-1", "-1", "-1", "÷6"]} pos={[16, 17, 18, 19, 20, 21]} w={52} g={32} x={14} y={160} fs={15.5} alvo={[3, 5]} />
-      <Tx x={526} y={65} s={13} c={cor.verm} f>
-        −1
-      </Tx>
-      <Seta x1={526} y1={72} x2={526} y2={104} c={cor.verm} />
-      <Tx x={526} y={122} s={12.5} b={400} f>
-        segue
-      </Tx>
-      <Tx x={526} y={138} s={12.5} b={400} f>
-        embaixo
-      </Tx>
+    <Folha h={262} t="Cada termo responde de novo: dá para dividir por 6?" n={["1.851 é ímpar: não dá, tira 1. O 1.850 é par, porém 1 + 8 + 5 + 0 = 14 não é múltiplo de 3: tira 1 de novo.", "1.848 é par e soma 21: dá. 1.848 ÷ 6 = 308. O 307 desce um e vira 306, que também dá: 306 ÷ 6 = 51.", "Sigo até a @p{21ª}, sem pular posição, pois o teste não tem ciclo. O antepenúltimo é a 19ª, **49**, e o último é **8**."]} r="De 1851 na 10ª posição até 8 na 21ª: tira 1 enquanto não dá para dividir por 6; quando dá, divide">
+      <Fila t={[1851, 1850, 1849, 1848, 308, 307]} s={["-1", "-1", "-1", "÷6", "-1"]} es={[1, 1, 1, 2, 2]} pos={[10, 11, 12, 13, 14, 15]} w={54} g={33} x={10} fs={16} y={44} />
+      <Et n={2}>
+        <Traco d="M504 64H534V146H37V168" c={cor.verm} e={1.8} />
+        <Seta x1={37} y1={160} x2={37} y2={174} c={cor.verm} />
+        <Pilula x={286} y={146} t="-1, e segue embaixo" />
+      </Et>
+      <Fila t={[306, 51, 50, 49, 48, 8]} s={["÷6", "-1", "-1", "-1", "÷6"]} es={[2, 3, 3, 3, 3]} pos={[16, 17, 18, 19, 20, 21]} w={54} g={33} x={10} y={186} fs={16} alvo={[3, 5]} ha={14} />
     </Folha>
   );
 }
@@ -349,30 +392,37 @@ function ParesDeBlocos() {
     ["7º par", "BCDEA", "AEDC", "55 a 63"],
   ];
   return (
-    <Folha h={200} r="Cada par tem um bloco de 5 letras e um de 4. O 7º par ocupa as posições 55 a 63, e as quatro últimas são A, E, D, C">
+    <Folha h={236} t="Um bloco que vai, um bloco que volta" n={["Junto dois blocos em um **par**: 5 letras indo e 4 voltando. São 9 posições por linha.", "Cada par abre uma letra adiante: A, B, C, D, E. No 6º par volta a abrir em A.", "60 ÷ 9 = 6, resto 6: o 60º é o 6º do 7º par. Ele abre em B, e o pedaço amarelo vai da 60ª à 63ª: **A, E, D, C**."]} r="Cada par tem um bloco de 5 letras e um de 4. O 7º par ocupa as posições 55 a 63, e as quatro últimas são A, E, D, C">
+      <Seta x1={114} y1={18} x2={278} y2={18} c={cor.verm} />
+      <Pilula x={196} y={18} t="vai: 5" />
+      <Seta x1={300} y1={18} x2={430} y2={18} c={cor.verm} />
+      <Pilula x={364} y={18} t="volta: 4" />
+      <Tx x={450} y={23} a="start" s={13} c={cor.azul} f>
+        posições
+      </Tx>
       {L.map((l, i) => {
-        const y = 10 + i * 31;
+        const y = 34 + i * 33;
         if (!l)
           return (
-            <Tx key={i} x={280} y={y + 18} s={18} f>
+            <Tx key={i} x={272} y={y + 18} s={18} f>
               …
             </Tx>
           );
         return (
-          <g key={i}>
-            <Tx x={106} y={y + 19} a="end" s={13} b={400} f>
+          <Et key={i} n={i > 3 ? 3 : i ? 2 : 1}>
+            <Tx x={96} y={y + 20} a="end" s={13} b={400} f>
               {l[0]}
             </Tx>
             {[...l[1]].map((t, k) => (
-              <Caixa key={`a${k}`} x={120 + k * 34} y={y} w={34} h={28} t={t} s={14} />
+              <Caixa key={`a${k}`} chata x={110 + k * 35} y={y} w={35} h={30} t={t} s={15} e={k === 0 ? "clara" : "normal"} />
             ))}
             {[...l[2]].map((t, k) => (
-              <Caixa key={`b${k}`} x={300 + k * 34} y={y} w={34} h={28} t={t} s={14} e={i === 5 ? "alvo" : "clara"} />
+              <Caixa key={`b${k}`} chata x={296 + k * 35} y={y} w={35} h={30} t={t} s={15} e={i === 5 ? "alvo" : "normal"} />
             ))}
-            <Tx x={450} y={y + 19} a="start" s={13} c={cor.azul} f>
+            <Tx x={450} y={y + 20} a="start" s={13} c={cor.azul} f>
               {l[3]}
             </Tx>
-          </g>
+          </Et>
         );
       })}
     </Folha>
@@ -382,16 +432,23 @@ function ParesDeBlocos() {
 function Quinze() {
   const s = "JKLNJKMNJLMNKLM";
   return (
-    <Folha h={120} r="O bloco de 15 letras: J K L, N J K, M N J, L M N, K L M. A letra M aparece 3 vezes">
+    <Folha h={138} t="O J K volta cedo, o J K L N só na 16ª" n={["Marco o começo: J K L N. O J K da 5ª posição é seguido de **M**, então ali o bloco não recomeçou.", "Depois da 15ª letra vem J K L N inteiro. O bloco tem 15, e nele o M aparece 3 vezes: nas posições 7, 11 e 15."]} r="O bloco de 15 letras: J K L, N J K, M N J, L M N, K L M. A letra M aparece 3 vezes">
+      <Et n={1}>
+        <path d="M10 28V18H150V28M154 28V18H258V28" fill="none" stroke={cor.verm} strokeWidth={1.7} />
+        <Pilula x={80} y={17} t="J K L N" s={12.5} />
+        <Pilula x={206} y={17} t="J K M: não" s={12.5} />
+      </Et>
       {[...s].map((l, i) => (
         <g key={i}>
-          <Caixa x={10 + i * 36} y={20} w={36} h={36} t={l} s={16} e={l === "M" ? "alvo" : "normal"} />
-          <Tx x={28 + i * 36} y={74} s={12} c={cor.azul} f>
+          <Caixa chata x={10 + i * 36} y={32} w={36} h={38} t={l} s={17} e={l === "M" ? "alvo" : "normal"} />
+          <Tx x={28 + i * 36} y={88} s={12.5} c={cor.azul} f>
             {i + 1}
           </Tx>
         </g>
       ))}
-      <Chave x1={10} x2={550} y={84} t="depois da 15ª letra vem J K L N de novo" />
+      <Et n={2}>
+        <Chave x1={10} x2={550} y={100} t="bloco de 15: depois dele vem J K L N de novo" />
+      </Et>
     </Folha>
   );
 }
@@ -418,7 +475,7 @@ function Hepta({ x, y, R, e, c, dentro = true }: { x: number; y: number; R: numb
   };
   return (
     <g>
-      <path d={"M" + V7.map(([a, b]) => `${(x + a * R).toFixed(1)} ${(y + b * R).toFixed(1)}`).join("L") + "Z"} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.5} />
+      <path d={"M" + V7.map(([a, b]) => `${(x + a * R).toFixed(1)} ${(y + b * R).toFixed(1)}`).join("L") + "Z"} fill={cor.papel} stroke={cor.tinta} strokeWidth={1.7} strokeLinejoin="round" />
       {dentro && <path transform={`translate(${x} ${y - R * 0.45})`} d="M0 -9L9 0H4.5V8H-4.5V0H-9Z" fill={cor.papel} stroke={cor.tinta} strokeWidth={1.2} />}
       {e.map((v, i) => seta(v, true, 0, `e${i}`))}
       {c.map((v, i) => seta(v, false, e.includes(v) ? 18 : 0, `c${i}`))}
@@ -428,11 +485,11 @@ function Hepta({ x, y, R, e, c, dentro = true }: { x: number; y: number; R: numb
 
 function SeteHeptagonos() {
   return (
-    <Folha h={125} lisa r="Sete heptágonos. A seta escura anda um vértice no sentido horário a cada figura, e a seta clara anda um vértice no sentido anti-horário">
+    <Folha h={136} lisa r="Sete heptágonos. A seta escura anda um vértice no sentido horário a cada figura, e a seta clara anda um vértice no sentido anti-horário">
       {[0, 1, 2, 3, 4, 5, 6].map((i) => (
         <g key={i}>
-          <Hepta x={42 + i * 79} y={66} R={24} e={[i]} c={[(7 - i) % 7]} />
-          <Tx x={42 + i * 79} y={122} s={12} b={400}>
+          <Hepta x={42 + i * 79} y={74} R={24} e={[i]} c={[(7 - i) % 7]} />
+          <Tx x={42 + i * 79} y={129} s={12} b={400}>
             {`${i + 1}ª`}
           </Tx>
         </g>
@@ -442,34 +499,79 @@ function SeteHeptagonos() {
 }
 
 function Sobrepostos() {
-  const it: [string, number][] = [
-    ["10º: igual à 3ª", 2],
-    ["18º: igual à 4ª", 3],
-    ["42º: igual à 7ª", 6],
+  const it: [string, string, number][] = [
+    ["10º", "igual à 3ª", 2],
+    ["18º", "igual à 4ª", 3],
+    ["42º", "igual à 7ª", 6],
   ];
   return (
-    <Folha h={160} r="As figuras 3, 4 e 7 lado a lado e sobrepostas. Só o vértice de cima fica sem seta">
-      {it.map(([t, i], k) => (
-        <g key={t}>
-          <Hepta x={58 + k * 128} y={74} R={30} e={[i]} c={[(7 - i) % 7]} />
-          <Tx x={58 + k * 128} y={144} s={13} f>
-            {t}
+    <Folha h={176} t="Seis setas em sete vértices" n={["Cada figura traz duas setas, uma escura e uma clara. São 3 figuras, então 6 setas.", "Passo todas para um heptágono só. Se cada uma cai em um vértice diferente, sobra exatamente um: o do **topo**."]} r="As figuras 3, 4 e 7 lado a lado e sobrepostas. Só o vértice de cima fica sem seta">
+      {it.map(([a, b, i], k) => (
+        <g key={a}>
+          <Hepta x={58 + k * 126} y={78} R={31} e={[i]} c={[(7 - i) % 7]} />
+          <Tx x={58 + k * 126} y={148} s={13.5} f>
+            {a}
+          </Tx>
+          <Tx x={58 + k * 126} y={166} s={12.5} b={400} f>
+            {b}
           </Tx>
           {k < 2 && (
-            <Tx x={128 + k * 122} y={80} s={18} f>
+            <Tx x={121 + k * 126} y={84} s={20} f>
               +
             </Tx>
           )}
         </g>
       ))}
-      <Tx x={386} y={80} s={18} f>
+      <Tx x={376} y={84} s={20} f>
         =
       </Tx>
-      <Hepta x={476} y={78} R={40} e={[2, 3, 6]} c={[5, 4, 1]} />
-      <circle cx={476} cy={38} r={9} fill={cor.marca} stroke={cor.tinta} strokeWidth={1.6} />
-      <Tx x={476} y={22} s={13} f>
-        nenhuma seta
+      <Et n={2}>
+        <Hepta x={470} y={88} R={43} e={[2, 3, 6]} c={[5, 4, 1]} />
+        <circle cx={470} cy={45} r={9.5} fill={cor.marca} stroke={cor.tinta} strokeWidth={1.8} />
+        <Tx x={470} y={26} s={13.5} f>
+          nenhuma seta
+        </Tx>
+        <Tx x={470} y={166} s={13.5} f>
+          os três juntos
+        </Tx>
+      </Et>
+    </Folha>
+  );
+}
+
+/** As cinco vogais e o resto por 5 de cada uma. */
+function Vogais() {
+  const u: [string, string][] = [
+    ["41", "resto 1"],
+    ["67", "resto 2"],
+    ["", ""],
+    ["59 e 69", "resto 4"],
+    ["35", "resto 0"],
+  ];
+  return (
+    <Folha h={164} t="O número de antes diz qual é a vogal" n={["1 é A, 2 é E, 3 é I. O número é a posição da vogal, em um ciclo de 5. O U é a última: resto @p{0}.", "Divido cada número do enunciado por 5, olho só o resto e procuro a caixa. O último traço vem **antes** do 70, então quem manda é o 69: resto 4, e não 0."]} r="Resto 1 é A, resto 2 é E, resto 3 é I, resto 4 é O, resto 0 é U. O 41 cai no A, o 67 no E, o 59 e o 69 no O e o 35 no U">
+      <Fila t={["A", "E", "I", "O", "U"]} pos={[1, 2, 3, 4, 0]} y={16} x={144} w={46} g={36} />
+      <Tx x={124} y={79} a="end" s={13} c={cor.azul} f>
+        resto por 5
       </Tx>
+      <Et n={2}>
+        {u.map(([a, b], i) =>
+          a ? (
+            <g key={a}>
+              <Seta x1={167 + i * 82} y1={118} x2={167 + i * 82} y2={92} c={cor.azul} />
+              <Tx x={167 + i * 82} y={136} s={15} f>
+                {a}
+              </Tx>
+              <Tx x={167 + i * 82} y={154} s={12} b={400} c={cor.azul} f>
+                {b}
+              </Tx>
+            </g>
+          ) : null,
+        )}
+        <Tx x={124} y={136} a="end" s={13} f>
+          do enunciado
+        </Tx>
+      </Et>
     </Folha>
   );
 }
@@ -654,7 +756,7 @@ export function P7() {
           alt={["273.", "257.", "249.", "281.", "265."]}
         >
           <Fig>
-            <DoisNiveis t={[2, 3, 5, 9, 17, 33, 65, 129, "?"]} s={["+1", "+2", "+4", "+8", "+16", "+32", "+64", "+128"]} s2={Array(7).fill("*2")} alvo={[8]} w={40} g={20} fs={15} r="2, 3, 5, 9, 17, 33, 65, 129 com diferenças 1, 2, 4, 8, 16, 32 e 64, que dobram" />
+            <DoisNiveis t={[2, 3, 5, 9, 17, 33, 65, 129, 257]} s={["+1", "+2", "+4", "+8", "+16", "+32", "+64", "+128"]} s2={Array(7).fill("*2")} alvo={[8]} w={42} g={21} fs={16} tit="As diferenças dobram até o último termo dado" n={["Escrevo as sete diferenças: 1, 2, 4, 8, 16, 32, 64. Confiro todas, e não só as três primeiras.", "Cada uma é o dobro da anterior. A PG está nos pulos.", "A próxima é 64 * 2 = @r{128}, e o termo é 129 + 128 = **257**."]} r="2, 3, 5, 9, 17, 33, 65, 129 com diferenças 1, 2, 4, 8, 16, 32 e 64, que dobram. A próxima é 128, e o termo é 257" />
           </Fig>
           <P>As diferenças são 1, 2, 4, 8, 16, 32, 64. Dobram: PG de razão 2. A próxima é 128.</P>
           <Conta l={["129 + 128 = 257"]} />
@@ -673,7 +775,7 @@ export function P7() {
         >
           <P>Os números andam de 1 em 1 por três casas e depois saltam: 1, 2, 3; 6, 7, 8; 21, 22, 23. Eu olho só quem abre cada bloco:</P>
           <Fig>
-            <DoisNiveis t={[1, 6, 21, 66, "?"]} s={["+5", "+15", "+45", "+135"]} s2={["*3", "*3", "*3"]} alvo={[4]} w={40} g={60} r="Os primeiros de cada bloco: 1, 6, 21, 66, com saltos 5, 15 e 45, que triplicam" />
+            <DoisNiveis t={[1, 6, 21, 66, 201]} s={["+5", "+15", "+45", "+135"]} s2={["*3", "*3", "*3"]} alvo={[4]} w={46} g={58} tit="Olho só quem abre cada bloco" n={["Dentro do bloco os números andam de 1 em 1. O que importa é o salto de um bloco para o outro: 5, 15, 45.", "Os saltos triplicam. É uma PG de razão @r{3}.", "O próximo salto é 45 * 3 = 135, e o 5º bloco abre em 66 + 135 = **201**. O número pedido ainda depende do lugar dele dentro do bloco."]} r="Os primeiros de cada bloco: 1, 6, 21, 66, com saltos 5, 15 e 45, que triplicam. O próximo salto é 135, e o 5º bloco abre em 201" />
           </Fig>
           <P>Os saltos 5, 15, 45 formam uma PG de razão 3. O próximo é 135, e o 5º bloco começa em #66 + 135 = 201#.</P>
           <P>Há outro jeito de achar quem abre cada bloco: ele é a soma dos três números de antes. #1 + 2 + 3 = 6#, #6 + 7 + 8 = 21#, #21 + 22 + 23 = 66#. O 5º abre em #66 + 67 + 68 = 201#, o mesmo número.</P>
@@ -698,8 +800,10 @@ export function P7() {
           <P>As diferenças são 2, 6, 4, 12, 6, 18, 8. Não ajudam de imediato. Separando as posições ímpares, aparece 1, 9, 25, 49, que são quadrados: #1*1#, #3*3#, #5*5#, #7*7#. E cada termo par sai do quadrado que está antes dele:</P>
           <Fig>
             <Pares
+              t="Cada par começa no quadrado de um ímpar"
+              n={["Nas posições ímpares: 1, 9, 25, 49. São 1 * 1, 3 * 3, 5 * 5, 7 * 7, só os lados **ímpares**.", "O par de baixo é o quadrado mais o lado mais 1: 49 + 8 = 57. No 31, entra 32: 961 + 32 = **993**.", "Depois do 31 o próximo lado é 33, e não 32: 33 * 33 = **1.089**."]}
               r="Quadrados dos ímpares e o termo seguinte: 1 e 3, 9 e 13, 25 e 31, 49 e 57, até 961 e 993 e depois 1089"
-              h={[["1 * 1", 1, "+2", 3], ["3 * 3", 9, "+4", 13], ["5 * 5", 25, "+6", 31], ["7 * 7", 49, "+8", 57], null, ["31 * 31", 961, "+32", 993, false, true], ["33 * 33", 1089, "+34", 1123, true]]}
+              h={[["1 * 1", 1, "+2", 3], ["3 * 3", 9, "+4", 13], ["5 * 5", 25, "+6", 31], ["7 * 7", 49, "+8", 57], null, ["31 * 31", 961, "+32", 993, false, true], ["33 * 33", "1.089", "+34", "1.123", true]]}
             />
           </Fig>
           <P>O número que entra é sempre o lado do quadrado mais 1: no 7, entra 8; no 31, entra 32.</P>
@@ -721,6 +825,8 @@ export function P7() {
           <P>O fim da sequência entrega a regra: 9, 4, 1, 0 são quadrados. No começo, 400 é #20*20#, 361 é #19*19# e 324 é #18*18#. Na outra fila, 420 é 400 + 20, 380 é 361 + 19 e, lá no fim, 12 é 9 + 3. É o quadrado mais o próprio número.</P>
           <Fig>
             <Pares
+              t="O quadrado em cima, o quadrado mais o lado embaixo"
+              n={["Em cima estão 20 * 20, 19 * 19, 18 * 18: o lado desce 1 por par. Embaixo, soma-se o próprio lado: 400 + 20 = 420.", "No 1º par o lado é 20, no 2º é 19. No 10º par o lado é 20 − 9 = 11. Não é 10: até lá são @p{9} pulos."]}
               r="Quadrados de 20, 19 e 18 com 420, 380 e 342; o quadrado de 11 é 121 e está no 10º lugar; 90 está no 12º lugar"
               h={[["20 * 20", 400, "+20", 420], ["19 * 19", 361, "+19", 380], ["18 * 18", 324, "+18", 342], null, ["11 * 11", 121, "+11", 132, true], ["10 * 10", 100, "+10", 110], ["9 * 9", 81, "+9", 90, false, true]]}
             />
@@ -832,12 +938,7 @@ export function P7() {
         >
           <P>Depois do 1 vem A, depois do 2 vem E, depois do 3 vem I. As vogais formam um ciclo de 5, e o número que vem **antes** da vogal diz a posição dela.</P>
           <Fig>
-            <Folha h={100} r="Resto 1 é A, resto 2 é E, resto 3 é I, resto 4 é O, resto 0 é U">
-              <Fila t={["A", "E", "I", "O", "U"]} pos={[1, 2, 3, 4, 0]} y={20} x={140} />
-              <Tx x={124} y={82} a="end" s={13} c={cor.azul} f>
-                resto por 5
-              </Tx>
-            </Folha>
+            <Vogais />
           </Fig>
           <Conta solta l={["35 -> resto 0 // U", "41 -> resto 1 // A", "59 -> resto 4 // O", "67 -> resto 2 // E"]} />
           <P>No último, o traço está **antes** do 70: “_70”. A vogal que vem antes do 70 é a que vem depois do 69. #69 ÷ 5# deixa resto 4: O. Se eu usasse o 70, daria U.</P>
