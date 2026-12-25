@@ -5,6 +5,7 @@ import { conferencias, variacoes } from "./conferencias";
 import { fecho } from "./fecho";
 import { numeroDa, type ChaveQ } from "./questoes";
 import { vez } from "./vez";
+import { Resolvida, SetaDoBotao } from "./respostas/Resolvida";
 import { FormaTexto, type NomeForma } from "./svg";
 
 /* ------------------------------------------------------------------ */
@@ -486,16 +487,25 @@ function Fecho({ id }: { id: string }) {
   );
 }
 
-/** Pergunta curta no fim da seção. Na tela a resposta abre; no papel ela vai para o fim da parte. */
+/**
+ * Pergunta curta no fim da seção.
+ * Na tela o botão abre a resposta comentada, com desenho e passos (respostas/). Ela só é montada na primeira vez que abre,
+ * para a página não carregar 66 desenhos de uma vez. No papel vai a resposta curta de vez.ts, no fim da parte.
+ */
 function Vez({ id }: { id: string }) {
   const [q, r] = vez[id];
+  const [montada, setMontada] = useState(false);
   return (
     <div className="vez">
       <span className="rot">Sua vez</span>
       <p>{rico(q)}</p>
-      <details>
-        <summary>Ver a resposta</summary>
-        <p>{rico(r)}</p>
+      <details onToggle={(e) => e.currentTarget.open && setMontada(true)}>
+        <summary>
+          <SetaDoBotao />
+          <span className="ver">Ver a resposta</span>
+          <span className="esconder">Esconder a resposta</span>
+        </summary>
+        {montada && <Resolvida id={id} curta={r} />}
       </details>
     </div>
   );

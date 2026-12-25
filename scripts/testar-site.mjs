@@ -136,6 +136,8 @@ const resto = await p.evaluate(async () => {
   const u = new Uint8Array(await r.arrayBuffer());
   const vez = [...document.querySelectorAll(".vez details, .caminhos details")];
   vez.forEach((d) => (d.open = true));
+  /* a resposta comentada só é montada quando o botão abre: espero o React escrever */
+  await new Promise((ok) => setTimeout(ok, 1200));
   return { pdf: String.fromCharCode(...u.slice(0, 5)), kb: Math.round(u.length / 1024), nome: a.download, vez: vez.length, vazias: vez.filter((d) => (d.querySelector("p")?.textContent ?? "").length < 8).length };
 });
 if (resto.pdf !== "%PDF-") falhas.push("o botão de baixar não entrega um PDF");

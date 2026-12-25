@@ -129,6 +129,7 @@ O PDF não tem fonte própria. Ele é impresso a partir da página, então toda 
 |---|---|
 | Texto das seções | \`src/doc/partes/P1.tsx\` a \`P8.tsx\` |
 | Quadro “Antes de seguir” e “Sua vez” | \`src/doc/fecho.ts\` e \`src/doc/vez.ts\` |
+| Resposta comentada do botão “Ver a resposta” | \`src/doc/respostas/\`, conferida por \`scripts/conferir-respostas.mjs\` |
 | Questões de prova | \`src/doc/partes/P7.tsx\` e \`src/doc/questoesNovas.tsx\`; a ordem e a numeração, em \`questoes.ts\` |
 | “Como eu confiro” e variações extras | \`src/doc/conferencias.ts\` |
 | Treino | \`src/doc/treino.tsx\`, \`misto.ts\` e \`escolher.ts\` |

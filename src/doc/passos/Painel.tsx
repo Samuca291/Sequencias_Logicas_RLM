@@ -10,12 +10,12 @@ import { Quadro, Texto } from "./visual";
  */
 
 const traco = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-const Icone = ({ children }: { children: ReactNode }) => (
+export const Icone = ({ children }: { children: ReactNode }) => (
   <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" className="pp-icone">
     {children}
   </svg>
 );
-const icone = {
+export const icone = {
   degraus: <path d="M2.5 16.5h4.5v-4.2h4.3V8.1h4.3V3.8H18" {...traco} />,
   lapis: <path d="M3.5 16.5l1-4L13.8 3.2l3 3L7.5 15.5zM12 5l3 3" {...traco} />,
   conta: <path d="M4 2.8h12v14.4H4zM6.8 6h6.4M7 10.2h.1M10 10.2h.1M13 10.2h.1M7 13.6h.1M10 13.6h.1M13 13.6h.1" {...traco} />,
@@ -26,7 +26,7 @@ const icone = {
   vai: <path d="M8.5 4.5L14 10l-5.5 5.5" {...traco} strokeWidth={2.2} />,
 };
 
-function Bloco({ tipo, rotulo, i, children }: { tipo: string; rotulo: string; i: ReactNode; children: ReactNode }) {
+export function Bloco({ tipo, rotulo, i, children }: { tipo: string; rotulo: string; i: ReactNode; children: ReactNode }) {
   return (
     <div className={`pp-bloco ${tipo}`}>
       <span className="pp-rot">
