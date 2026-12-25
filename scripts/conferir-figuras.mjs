@@ -18,6 +18,8 @@ const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 p.on("pageerror", (e) => falhas.push(`erro na página: ${e.message}`));
 await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
 await p.evaluate(() => document.fonts.ready);
+/* na tela as notas ficam guardadas até o botão; para medir o desenho inteiro, com notas e letras, uso a folha do papel */
+await p.emulateMedia({ media: "print" });
 await p.addStyleTag({ content: "article.questao *, details > * { display: revert }" });
 await p.evaluate(() => {
   document.querySelectorAll("details").forEach((d) => (d.open = true));
@@ -124,12 +126,13 @@ for (const f of figuras) {
   }
 }
 
-/* montagem: cada figura vai da primeira etapa à última e volta a mostrar tudo */
+/* montagem: cada figura vai da primeira etapa à última, abre todos os passos e fecha. Aqui volta a valer a tela. */
+await p.emulateMedia({ media: "screen" });
 const etapas = await p.evaluate(async () => {
   const espera = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
   const ruins = [];
   let n = 0;
-  const botao = (q, t) => [...q.querySelectorAll(".montar button")].find((x) => x.textContent === t);
+  const botao = (q, t) => [...q.querySelectorAll(".montar button, .pp-controles button")].find((x) => x.textContent.trim() === t);
   for (const q of document.querySelectorAll(".quadro")) {
     const ini = botao(q, "Montar passo a passo");
     if (!ini) continue;
@@ -139,13 +142,16 @@ const etapas = await p.evaluate(async () => {
     if (ocultos()) ruins.push(`“${nome}…” começa com parte escondida`);
     ini.click();
     await espera();
-    if (!ocultos()) ruins.push(`“${nome}…”: o passo 1 não esconde nada`);
+    if (q.querySelectorAll(".pp-passo").length !== 1) ruins.push(`“${nome}…”: o passo 1 não abriu um cartão só`);
     for (let k = 0; k < 9 && botao(q, "Avançar"); k++) {
       botao(q, "Avançar").click();
       await espera();
     }
     if (ocultos()) ruins.push(`“${nome}…”: sobrou parte escondida no último passo`);
     botao(q, "Ver tudo").click();
+    await espera();
+    if (ocultos()) ruins.push(`“${nome}…”: “Ver tudo” deixou parte escondida`);
+    botao(q, "Fechar").click();
     await espera();
     if (!botao(q, "Montar passo a passo")) ruins.push(`“${nome}…”: não voltou ao começo`);
   }

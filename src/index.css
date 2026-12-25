@@ -43,7 +43,7 @@ body {
   html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .folha .et, .notas li { transition: none; }
+  .folha .et, .notas li, .pp-bola, .pp-trilho li::before, .pp-ir, .pp-abrir { transition: none; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -232,6 +232,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .enunciado .rolagem { background: none; }
   .rolagem > .quadro { min-width: 31rem; }
   .rolagem > .quadro.estreita { min-width: 0; }
+  .rolagem > .quadro > .recorte { max-width: none !important; }
   .conta { margin-left: 0.4rem; grid-template-columns: max-content 1fr; }
   .conta .t { grid-column: 1 / -1; }
   .conta .n { grid-column: 1 / -1; padding-left: 0; margin-top: -0.2rem; }
@@ -286,13 +287,87 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .notas li::before { content: counter(nota, lower-alpha); position: absolute; left: 0.2rem; top: 0.38rem; width: 1.25rem; height: 1.25rem; border-radius: 0.3rem; background: var(--color-tinta); color: #fff; font-weight: 600; font-size: 0.82rem; line-height: 1.2rem; text-align: center; }
   .notas.uma li { padding-left: 0; }
   .notas.uma li::before { content: none; }
-  .notas .agora { background: #fff7c9; }
-  .notas .depois { opacity: 0; }
-  .montar { position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; width: 100%; max-width: calc(100vw - 2.5rem); font-size: 0.93rem; }
-  .montar button { min-height: 2.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .montar button:hover:not(:disabled) { color: var(--color-azul); }
-  .montar button:disabled { color: var(--color-cinza); text-decoration: none; cursor: default; opacity: 0.6; }
-  .montar span { min-width: 6.4rem; font-variant-numeric: tabular-nums; }
+  /* a figura montável guarda as notas: na tela o desenho é cortado logo abaixo da folha quadriculada */
+  .recorte.corta { overflow: hidden; }
+  .so-papel-svg { display: none; }
+
+  /* botão que abre o passo a passo */
+  .montar { position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; width: 100%; max-width: calc(100vw - 2.5rem); margin-top: 0.5rem; }
+  .pp-abrir { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1.1rem 0 0.9rem; background: var(--color-tinta); color: #fff; font: 700 0.98rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s; }
+  .pp-abrir:hover { background: var(--color-azul); }
+  .pp-quantos { font-size: 0.88rem; line-height: 1.3; color: var(--color-cinza); }
+  .pp-icone { flex: none; }
+
+  /* painel do passo a passo */
+  .pp:focus:not(:focus-visible) { outline: none; }
+  .pp { position: sticky; left: 0; width: 100%; max-width: calc(100vw - 2.5rem); margin: 0.55rem 0 0.5rem; border: 2px solid var(--color-tinta); background: #fff; }
+  .doc .pp p { margin: 0; }
+  .pp-topo { display: flex; align-items: flex-start; gap: 0.6rem 1.1rem; padding: 0.8rem 1rem 0.7rem; background: var(--color-claro); border-bottom: 1px solid var(--color-grade); }
+  .pp-marca { display: inline-flex; flex: none; align-items: center; gap: 0.4rem; min-height: 2rem; font: 700 0.9rem/1.2 var(--font-titulo); }
+
+  /* trilho: uma bola para cada passo, ligadas por uma linha que escurece conforme eu avanço */
+  .pp-trilho { display: flex; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .pp-trilho li { position: relative; flex: 1 1 0; min-width: 0; }
+  .pp-trilho li + li::before { content: ""; position: absolute; top: 1rem; right: 50%; width: 100%; height: 3px; margin-top: -1.5px; background: #c4d2e6; transition: background-color 0.2s; }
+  .pp-trilho li.feito::before, .pp-trilho li.agora::before { background: var(--color-tinta); }
+  .pp-trilho button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.38rem; width: 100%; padding: 0 0.3rem; cursor: pointer; }
+  .pp-bola { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border: 2px solid #c4d2e6; border-radius: 50%; background: #fff; color: var(--color-cinza); font: 700 0.95rem/1 var(--font-titulo); font-style: normal; font-variant-numeric: tabular-nums; transition: background-color 0.2s, border-color 0.2s; }
+  .pp-trilho .feito .pp-bola { border-color: var(--color-tinta); background: var(--color-tinta); color: #fff; }
+  .pp-trilho .agora .pp-bola { border-color: var(--color-tinta); background: var(--color-marca); color: var(--color-tinta); box-shadow: 0 0 0 3px var(--color-claro), 0 0 0 5px var(--color-tinta); }
+  .pp-nome { font: 500 0.8rem/1.2 var(--font-titulo); color: var(--color-cinza); text-align: center; text-wrap: balance; }
+  .pp-trilho .agora .pp-nome { color: var(--color-tinta); font-weight: 700; }
+  .pp-trilho button:hover .pp-nome { color: var(--color-azul); }
+
+  /* cartão do passo */
+  .pp-passo { padding: 0.95rem 1rem 0.35rem; }
+  .pp-passo + .pp-passo { border-top: 2px solid var(--color-tinta); }
+  .pp-cab { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .pp-cab .pp-bola { width: 2.5rem; height: 2.5rem; border-color: var(--color-tinta); background: var(--color-marca); color: var(--color-tinta); font-size: 1.2rem; }
+  .pp-cab small { display: block; font: 500 0.8rem/1.25 var(--font-titulo); color: var(--color-cinza); }
+  .pp-cab h5 { margin: 0; font: 700 1.2rem/1.2 var(--font-titulo); text-wrap: balance; }
+  .pp-bloco { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 0.25rem 0.9rem; padding: 0.65rem 0 0.7rem; border-top: 1px solid var(--color-grade); }
+  .pp-rot { display: flex; align-items: flex-start; gap: 0.35rem; padding-top: 0.14rem; font: 700 0.82rem/1.25 var(--font-titulo); }
+  .pp-rot .pp-icone { margin-top: -0.05rem; }
+  .pp-cont { min-width: 0; line-height: 1.5; }
+  .pp-bloco.faz .pp-cont { font-size: 1.03rem; }
+  .pp-bloco.pq .pp-rot { color: var(--color-azul); }
+  .pp-bloco.ok, .pp-bloco.cuidado { margin-bottom: 0.55rem; padding: 0.6rem 0.75rem 0.65rem; border-top: 0; }
+  .pp-bloco.ok { background: #e2f4e8; }
+  .pp-bloco.ok .pp-rot { color: #17703f; }
+  .pp-bloco.cuidado { background: #fdeae8; }
+  .pp-bloco.cuidado .pp-rot { color: #a81f1f; }
+  .pp-bloco.ok + .pp-bloco.cuidado { margin-top: -0.25rem; }
+
+  /* quadros com a conta */
+  .pp-quadro + .pp-quadro { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed #c4d2e6; }
+  .pp-leg { margin-bottom: 0.3rem; font-size: 0.88rem; line-height: 1.35; color: var(--color-cinza); }
+  .pp-svg { display: block; max-width: 100%; height: auto; font-family: var(--font-texto); }
+  .pp-duelo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem 1.2rem; }
+  .pp-lado { padding-top: 0.45rem; border-top: 3px solid var(--color-verm); font-size: 0.92rem; line-height: 1.42; }
+  .pp-lado.certo { border-top-color: #17703f; }
+  .pp-lado-t { display: flex; align-items: center; gap: 0.4rem; font: 700 0.84rem/1.25 var(--font-titulo); }
+  .pp-lado-c { display: block; margin: 0.25rem 0 0.2rem; font-size: 1.12rem; line-height: 1.4; font-weight: 600; }
+  .pp-lado.torto .pp-lado-c { color: var(--color-verm); }
+  /* uma grade só para todas as linhas: a coluna dos comentários começa no mesmo ponto em todas */
+  .pp-linhas { display: grid; grid-template-columns: fit-content(62%) minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+  .pp-linhas li { display: contents; }
+  .pp-linhas li > b, .pp-linhas li > span { padding: 0.32rem 0 0.34rem; border-bottom: 1px solid var(--color-grade); }
+  .pp-linhas li:last-child > b, .pp-linhas li:last-child > span { border-bottom: 0; }
+  .pp-linhas li > b { min-width: 0; padding-right: 1.2rem; font-size: 1.08rem; font-weight: 600; font-variant-numeric: lining-nums; }
+  .pp-linhas li > span { padding-top: 0.5rem; font-size: 0.88rem; line-height: 1.4; color: var(--color-cinza); }
+
+  /* controles */
+  .pp-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.55rem; padding: 0.7rem 1rem 0.75rem; border-top: 2px solid var(--color-tinta); background: var(--color-claro); }
+  .pp-ir { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--color-tinta); background: #fff; font: 700 0.95rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s, color 0.12s; }
+  .pp-ir:hover:not(:disabled) { background: var(--color-marca); }
+  .pp-ir.forte { background: var(--color-tinta); color: #fff; }
+  .pp-ir.forte:hover:not(:disabled) { border-color: var(--color-azul); background: var(--color-azul); }
+  .pp-ir:disabled { opacity: 0.38; cursor: default; }
+  .pp-onde { margin-left: 0.35rem; font: 500 0.88rem/1.2 var(--font-titulo); color: var(--color-cinza); font-variant-numeric: tabular-nums; }
+  .pp-resto { display: flex; gap: 0 1.1rem; margin-left: auto; }
+  .pp-leve { min-height: 2.75rem; font-size: 0.93rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .pp-leve:hover { color: var(--color-azul); }
+  .pp-dica { flex-basis: 100%; font-size: 0.86rem; line-height: 1.35; color: var(--color-cinza); }
 
   /* desenhos que a pessoa mexe */
   .mexa { position: relative; margin: 1.2rem 0 1.3rem; border: 2px solid var(--color-tinta); }
@@ -310,6 +385,26 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .mexa-leitura { padding: 0.35rem 1.1rem 0.85rem; min-height: 6.4rem; }
   .doc .mexa-leitura p { margin: 0 0 0.3rem; }
   .doc .mexa-leitura .grande { font-size: 1.2rem; font-weight: 600; }
+}
+/* o painel do passo a passo no celular: tudo em uma coluna, e no trilho só o passo da vez mostra o nome */
+@media screen and (max-width: 40rem) {
+  .pp-topo { flex-direction: column; gap: 0.5rem; padding-inline: 0.75rem; }
+  .pp-trilho { width: 100%; }
+  .pp-trilho li:not(.agora) .pp-nome { display: none; }
+  .pp-trilho li.agora { flex: 2.4 1 0; }
+  .pp-passo { padding-inline: 0.75rem; }
+  .pp-bloco { grid-template-columns: minmax(0, 1fr); }
+  .pp-bloco.ok, .pp-bloco.cuidado { padding-inline: 0.6rem; }
+  .pp-duelo { grid-template-columns: minmax(0, 1fr); }
+  .pp-linhas { grid-template-columns: minmax(0, 1fr); }
+  .pp-linhas li > b { padding: 0.32rem 0 0; border-bottom: 0; overflow-wrap: anywhere; }
+  .pp-linhas li > span { padding-top: 0.05rem; }
+  .pp-controles { padding-inline: 0.75rem; }
+  .pp-resto { margin-left: 0; flex-basis: 100%; }
+  .pp-quantos { flex-basis: 100%; }
+  /* quadro largo corre para o lado, como as figuras: encolher demais deixaria a conta ilegível */
+  .pp-quadro { overflow-x: auto; }
+  .pp-svg { max-width: max(100%, 27rem); }
 }
 @media screen and (min-width: 75rem) {
   .mexa .rot { top: 0.75rem; left: calc(-1 * var(--margem) - 2px); padding: 0; background: none; }
@@ -348,6 +443,9 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   body { line-height: 1.5; }
   .so-tela { display: none !important; }
   .so-papel { display: block; }
+  .so-papel-svg { display: inline; }
+  .so-tela-svg { display: none; }
+  .recorte.corta { aspect-ratio: auto !important; overflow: visible; }
   .doc { max-width: none; }
   .moldura { display: block; max-width: none; padding: 0; margin: 0; }
   .doc a { text-decoration: none; font-weight: 600; }

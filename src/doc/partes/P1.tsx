@@ -227,7 +227,12 @@ export function P1() {
         <Fig>
           <Legenda />
         </Fig>
-        <P>{`As letras pretas embaixo de cada figura, a, b, c, seguem a ordem em que eu faria no papel. Na tela, o botão “Montar passo a passo” mostra uma etapa por vez: antes de avançar, tente dizer o que vem. No PDF, cubra as notas com a mão e faça o mesmo.`}</P>
+        <div className="so-tela">
+          <P>{`Embaixo de cada figura que se resolve em mais de um passo há o botão “Montar passo a passo”. Ele abre os passos numerados, um por vez, na ordem em que eu faria no papel. Cada passo traz o que eu faço, a conta desmontada peça por peça, o motivo e, quando cabe, como conferir e onde costuma dar errado. O desenho acompanha: só aparece nele o que já foi feito até ali. Antes de avançar, tente dizer o que vem.`}</P>
+        </div>
+        <div className="so-papel">
+          <P>{`As letras pretas embaixo de cada figura, a, b, c, seguem a ordem em que eu faria no papel. Na tela, o botão “Montar passo a passo” mostra uma etapa por vez: antes de avançar, tente dizer o que vem. No PDF, cubra as notas com a mão e faça o mesmo.`}</P>
+        </div>
         <P>{`Vermelho é o que acontece de um termo para o outro: somar 4, dobrar, tirar 3. Azul é lugar: posição, ou quantidade de pulos dentro de uma conta. Se você misturar os dois na hora de montar, a cor avisa.`}</P>
         <h4>Por onde passar</h4>
         <Tab

@@ -222,7 +222,7 @@ Etapa feita depois da revisão acima, a partir do commit \`e364624\`. Os 55 arqu
 
 - Título que diz o que olhar, e não só o nome do assunto.
 - Notas a, b, c dentro do próprio desenho, na ordem em que a conta é feita no papel: o que marcar, por que aquele número, onde parar e qual resposta aparece quando se erra o passo.
-- Montagem em etapas na tela (“Montar passo a passo”). O valor pedido fica com “?” até a etapa dele. No PDF a figura sai completa.
+- Montagem em etapas na tela (“Montar passo a passo”). As notas ficam guardadas até o botão ser apertado e abrem em um painel de passos numerados: o que eu faço, a conta desmontada em SVG, o motivo, a conferência e o erro comum (roteiros em src/doc/passos, conferidos por scripts/conferir-passos.mjs). O valor pedido fica com “?” até a etapa dele. No PDF a figura sai completa, com as notas e as letras embaixo.
 - Cores com um papel só: vermelho é pulo, azul é posição, amarelo é o que a pergunta quer, verde é o que serve.
 - No celular as notas viram texto comum embaixo do desenho.
 
