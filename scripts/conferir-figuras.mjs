@@ -16,7 +16,7 @@ const falhas = [];
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 p.on("pageerror", (e) => falhas.push(`erro na página: ${e.message}`));
-await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+await p.goto(`${pathToFileURL(path.resolve("dist/index.html")).href}?tudo`);
 await p.evaluate(() => document.fonts.ready);
 /* na tela as notas ficam guardadas até o botão; para medir o desenho inteiro, com notas e letras, uso a folha do papel */
 await p.emulateMedia({ media: "print" });
@@ -48,7 +48,7 @@ const figuras = await p.evaluate(() =>
 );
 
 /* conta escrita dentro do desenho */
-const limpar = (s) => s.replace(/\u00a0/g, " ").replace(/R\$ ?/g, "").replace(/(\d+)% de (?=\d)/g, "($1/100)*");
+const limpar = (s) => s.replace(/\u00a0/g, " ").replace(/R\$ ?/g, "").replace(/(\d+)% de (?=\d)/g, "($1/100)*").replace(/(\d+) [a-zà-ú]+ de (?=\d+ =)/gi, "$1*").replace(/÷ (\d+\/\d+)/g, "÷ ($1)"); // “10 pulos de 3 = 30” e “9 ÷ 2/3”
 const calc = (s) => {
   const e = s
     .replace(/(\d)[. ](?=\d{3}(?!\d))/g, "$1")

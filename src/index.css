@@ -9,7 +9,8 @@
 @font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0-2211, U+2213-FFFF; }
 @font-face { font-family: "Gabarito"; src: url("./assets/fontes/gabarito-800.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0-2211, U+2213-FFFF; }
 
-@theme {
+@theme static {
+  --color-papel: #ffffff;
   --color-tinta: #1b1e2b;
   --color-azul: #1f47c9;
   --color-verm: #c42b2b;
@@ -17,31 +18,34 @@
   --color-grade: #d3e1f1;
   --color-cinza: #565c6c;
   --color-claro: #eef3fa;
+  --color-borda: #c4d2e6;
+  --color-verde: #17703f;
+  --color-verde-f: #e2f4e8;
+  --color-verm-f: #fdeae8;
+  --color-verm-e: #a81f1f;
   --font-titulo: "Gabarito", "Atkinson Next", "Trebuchet MS", sans-serif;
   --font-texto: "Atkinson Next", "Gabarito", Verdana, sans-serif;
 }
 
 :root {
   --margem: 0rem;
+  --sombra-rolagem: rgb(27 30 43 / 0.22);
 }
 
 html {
-  font-size: 106.25%;
+  font-size: calc(106.25% * var(--escala, 1));
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--color-papel);
   color: var(--color-tinta);
   font-family: var(--font-texto);
   line-height: 1.55;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
 @media (prefers-reduced-motion: reduce) {
   .folha .et, .notas li, .pp-bola, .pp-trilho li::before, .pp-ir, .pp-abrir, .vez summary, .vez summary .pp-icone, .rv-n rect, .rv-n text { transition: none; }
 }
@@ -105,7 +109,7 @@ body {
 .regra { margin: 0.3rem 0 1rem; padding: 0.72rem 1.1rem 0.8rem; background: var(--color-marca); }
 .regra .formula { display: block; font-size: 1.55rem; line-height: 1.35; font-weight: 600; }
 .regra .leitura { display: block; margin-top: 0.25rem; line-height: 1.42; }
-.regra .cr { color: #a81f1f; }
+.regra .cr { color: var(--color-verm-e); }
 
 figure { margin: 0.5rem 0 1.05rem; }
 figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: var(--color-cinza); text-wrap: pretty; }
@@ -219,14 +223,14 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .ficha .mat { white-space: normal; }
 }
 @media screen and (max-width: 40rem) {
-  html { font-size: 100%; }
+  html { font-size: calc(100% * var(--escala, 1)); }
   .mat-media { white-space: normal; }
   .rolagem {
     background:
-      linear-gradient(to right, #fff 35%, transparent) 0 0 / 2.4rem 100% local,
-      linear-gradient(to left, #fff 35%, transparent) 100% 0 / 2.4rem 100% local,
-      linear-gradient(to right, rgb(27 30 43 / 0.22), transparent) 0 0 / 0.8rem 100% scroll,
-      linear-gradient(to left, rgb(27 30 43 / 0.22), transparent) 100% 0 / 0.8rem 100% scroll;
+      linear-gradient(to right, var(--color-papel) 35%, transparent) 0 0 / 2.4rem 100% local,
+      linear-gradient(to left, var(--color-papel) 35%, transparent) 100% 0 / 2.4rem 100% local,
+      linear-gradient(to right, var(--sombra-rolagem), transparent) 0 0 / 0.8rem 100% scroll,
+      linear-gradient(to left, var(--sombra-rolagem), transparent) 100% 0 / 0.8rem 100% scroll;
     background-repeat: no-repeat;
   }
   .enunciado .rolagem { background: none; }
@@ -260,31 +264,37 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 /* Tela                                                                */
 /* ------------------------------------------------------------------ */
 
-.hero svg { display: block; width: 100%; height: 100%; font-family: var(--font-texto); }
+.hero svg[role="img"] { display: block; width: 100%; height: 100%; font-family: var(--font-texto); }
 @media screen and (min-width: 48rem) {
   .hero { min-height: clamp(36rem, 44vw, 47rem); }
 }
 @media screen {
   .alts:has(.alt) { gap: 0.4rem 0.6rem; margin-top: 0.6rem; }
   .alts.coluna:has(.alt) { align-items: stretch; }
-  .alt { display: flex; align-items: center; gap: 0.35rem; width: 100%; min-height: 2.75rem; padding: 0.35rem 0.85rem; background: #fff; border: 1.5px solid var(--color-tinta); cursor: pointer; transition: background-color 0.12s; }
+  .alt { display: flex; align-items: center; gap: 0.35rem; width: 100%; min-height: 2.75rem; padding: 0.35rem 0.85rem; background: var(--color-papel); border: 1.5px solid var(--color-tinta); cursor: pointer; transition: background-color 0.12s; }
   .alt:hover { background: var(--color-marca); }
-  .alt.certa { background: var(--color-tinta); color: #fff; }
-  .alt.errada { background: #fff; border-color: var(--color-verm); color: var(--color-verm); text-decoration: line-through; }
+  .alt.certa { background: var(--color-tinta); color: var(--color-papel); }
+  .alt.errada { background: var(--color-papel); border-color: var(--color-verm); color: var(--color-verm); text-decoration: line-through; }
   .so-enunciado .alts { margin-bottom: 0.2rem; }
   .retorno { margin: 0 0 0.6rem; }
   .doc .veredito { margin: 0; font-weight: 600; }
   .doc .veredito:not(:empty) { margin: 0.5rem 0 0.2rem; }
+  .alt.marcada { background: var(--color-tinta); color: var(--color-papel); }
+  .aberto:focus { outline: none; }
+  .acoes .guardada { color: var(--color-azul); }
   .acoes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .acoes button { min-height: 2.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .acoes button:hover { color: var(--color-azul); }
   .doc .conta-curta { padding: 0.7rem 0 0.75rem; border-top: 1px solid var(--color-tinta); border-bottom: 1px solid var(--color-grade); }
 
+  /* o painel mede pela coluna do texto: pela janela, a barra de rolagem cortava a borda dele */
+  .doc { container-type: inline-size; }
+
   /* figura que se monta em etapas */
   .et { transition: opacity 0.25s; }
-  .doc .notas { position: sticky; left: 0; width: calc(100vw - 2.5rem); margin: 0.6rem 0 0.2rem; padding: 0; list-style: none; counter-reset: nota; font-size: 0.95rem; line-height: 1.45; }
+  .doc .notas { position: sticky; left: 0; width: 100cqw; margin: 0.6rem 0 0.2rem; padding: 0; list-style: none; counter-reset: nota; font-size: 0.95rem; line-height: 1.45; }
   .notas li { position: relative; padding: 0.24rem 0.4rem 0.24rem 1.9rem; counter-increment: nota; transition: opacity 0.25s; }
-  .notas li::before { content: counter(nota, lower-alpha); position: absolute; left: 0.2rem; top: 0.38rem; width: 1.25rem; height: 1.25rem; border-radius: 0.3rem; background: var(--color-tinta); color: #fff; font-weight: 600; font-size: 0.82rem; line-height: 1.2rem; text-align: center; }
+  .notas li::before { content: counter(nota, lower-alpha); position: absolute; left: 0.2rem; top: 0.38rem; width: 1.25rem; height: 1.25rem; border-radius: 0.3rem; background: var(--color-tinta); color: var(--color-papel); font-weight: 600; font-size: 0.82rem; line-height: 1.2rem; text-align: center; }
   .notas.uma li { padding-left: 0; }
   .notas.uma li::before { content: none; }
   /* a figura montável guarda as notas: na tela o desenho é cortado logo abaixo da folha quadriculada */
@@ -292,15 +302,15 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .so-papel-svg { display: none; }
 
   /* botão que abre o passo a passo */
-  .montar { position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; width: 100%; max-width: calc(100vw - 2.5rem); margin-top: 0.5rem; }
-  .pp-abrir { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1.1rem 0 0.9rem; background: var(--color-tinta); color: #fff; font: 700 0.98rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s; }
+  .montar { position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; width: 100%; max-width: 100cqw; margin-top: 0.5rem; }
+  .pp-abrir { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1.1rem 0 0.9rem; background: var(--color-tinta); color: var(--color-papel); font: 700 0.98rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s; }
   .pp-abrir:hover { background: var(--color-azul); }
   .pp-quantos { font-size: 0.88rem; line-height: 1.3; color: var(--color-cinza); }
   .pp-icone { flex: none; }
 
   /* painel do passo a passo */
   .pp:focus:not(:focus-visible) { outline: none; }
-  .pp { position: sticky; left: 0; width: 100%; max-width: calc(100vw - 2.5rem); margin: 0.55rem 0 0.5rem; border: 2px solid var(--color-tinta); background: #fff; }
+  .pp { position: sticky; left: 0; width: 100%; max-width: 100cqw; margin: 0.55rem 0 0.5rem; border: 2px solid var(--color-tinta); background: var(--color-papel); }
   .doc .pp p { margin: 0; }
   .pp-topo { display: flex; align-items: flex-start; gap: 0.6rem 1.1rem; padding: 0.8rem 1rem 0.7rem; background: var(--color-claro); border-bottom: 1px solid var(--color-grade); }
   .pp-marca { display: inline-flex; flex: none; align-items: center; gap: 0.4rem; min-height: 2rem; font: 700 0.9rem/1.2 var(--font-titulo); }
@@ -308,11 +318,11 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   /* trilho: uma bola para cada passo, ligadas por uma linha que escurece conforme eu avanço */
   .pp-trilho { display: flex; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
   .pp-trilho li { position: relative; flex: 1 1 0; min-width: 0; }
-  .pp-trilho li + li::before { content: ""; position: absolute; top: 1rem; right: 50%; width: 100%; height: 3px; margin-top: -1.5px; background: #c4d2e6; transition: background-color 0.2s; }
+  .pp-trilho li + li::before { content: ""; position: absolute; top: 1rem; right: 50%; width: 100%; height: 3px; margin-top: -1.5px; background: var(--color-borda); transition: background-color 0.2s; }
   .pp-trilho li.feito::before, .pp-trilho li.agora::before { background: var(--color-tinta); }
-  .pp-trilho button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.38rem; width: 100%; padding: 0 0.3rem; cursor: pointer; }
-  .pp-bola { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border: 2px solid #c4d2e6; border-radius: 50%; background: #fff; color: var(--color-cinza); font: 700 0.95rem/1 var(--font-titulo); font-style: normal; font-variant-numeric: tabular-nums; transition: background-color 0.2s, border-color 0.2s; }
-  .pp-trilho .feito .pp-bola { border-color: var(--color-tinta); background: var(--color-tinta); color: #fff; }
+  .pp-trilho button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.38rem; width: 100%; padding: 0 0.3rem; cursor: pointer; }
+  .pp-bola { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border: 2px solid var(--color-borda); border-radius: 50%; background: var(--color-papel); color: var(--color-cinza); font: 700 0.95rem/1 var(--font-titulo); font-style: normal; font-variant-numeric: tabular-nums; transition: background-color 0.2s, border-color 0.2s; }
+  .pp-trilho .feito .pp-bola { border-color: var(--color-tinta); background: var(--color-tinta); color: var(--color-papel); }
   .pp-trilho .agora .pp-bola { border-color: var(--color-tinta); background: var(--color-marca); color: var(--color-tinta); box-shadow: 0 0 0 3px var(--color-claro), 0 0 0 5px var(--color-tinta); }
   .pp-nome { font: 500 0.8rem/1.2 var(--font-titulo); color: var(--color-cinza); text-align: center; text-wrap: balance; }
   .pp-trilho .agora .pp-nome { color: var(--color-tinta); font-weight: 700; }
@@ -332,19 +342,19 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .pp-bloco.faz .pp-cont { font-size: 1.03rem; }
   .pp-bloco.pq .pp-rot { color: var(--color-azul); }
   .pp-bloco.ok, .pp-bloco.cuidado { margin-bottom: 0.55rem; padding: 0.6rem 0.75rem 0.65rem; border-top: 0; }
-  .pp-bloco.ok { background: #e2f4e8; }
-  .pp-bloco.ok .pp-rot { color: #17703f; }
-  .pp-bloco.cuidado { background: #fdeae8; }
-  .pp-bloco.cuidado .pp-rot { color: #a81f1f; }
+  .pp-bloco.ok { background: var(--color-verde-f); }
+  .pp-bloco.ok .pp-rot { color: var(--color-verde); }
+  .pp-bloco.cuidado { background: var(--color-verm-f); }
+  .pp-bloco.cuidado .pp-rot { color: var(--color-verm-e); }
   .pp-bloco.ok + .pp-bloco.cuidado { margin-top: -0.25rem; }
 
   /* quadros com a conta */
-  .pp-quadro + .pp-quadro { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed #c4d2e6; }
+  .pp-quadro + .pp-quadro { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed var(--color-borda); }
   .pp-leg { margin-bottom: 0.3rem; font-size: 0.88rem; line-height: 1.35; color: var(--color-cinza); }
   .pp-svg { display: block; max-width: 100%; height: auto; font-family: var(--font-texto); }
   .pp-duelo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem 1.2rem; }
   .pp-lado { padding-top: 0.45rem; border-top: 3px solid var(--color-verm); font-size: 0.92rem; line-height: 1.42; }
-  .pp-lado.certo { border-top-color: #17703f; }
+  .pp-lado.certo { border-top-color: var(--color-verde); }
   .pp-lado-t { display: flex; align-items: center; gap: 0.4rem; font: 700 0.84rem/1.25 var(--font-titulo); }
   .pp-lado-c { display: block; margin: 0.25rem 0 0.2rem; font-size: 1.12rem; line-height: 1.4; font-weight: 600; }
   .pp-lado.torto .pp-lado-c { color: var(--color-verm); }
@@ -358,9 +368,9 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 
   /* controles */
   .pp-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.55rem; padding: 0.7rem 1rem 0.75rem; border-top: 2px solid var(--color-tinta); background: var(--color-claro); }
-  .pp-ir { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--color-tinta); background: #fff; font: 700 0.95rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s, color 0.12s; }
+  .pp-ir { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--color-tinta); background: var(--color-papel); font: 700 0.95rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s, color 0.12s; }
   .pp-ir:hover:not(:disabled) { background: var(--color-marca); }
-  .pp-ir.forte { background: var(--color-tinta); color: #fff; }
+  .pp-ir.forte { background: var(--color-tinta); color: var(--color-papel); }
   .pp-ir.forte:hover:not(:disabled) { border-color: var(--color-azul); background: var(--color-azul); }
   .pp-ir:disabled { opacity: 0.38; cursor: default; }
   .pp-onde { margin-left: 0.35rem; font: 500 0.88rem/1.2 var(--font-titulo); color: var(--color-cinza); font-variant-numeric: tabular-nums; }
@@ -370,7 +380,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .pp-dica { flex-basis: 100%; font-size: 0.86rem; line-height: 1.35; color: var(--color-cinza); }
 
   /* resposta do “Sua vez”: o botão e o que abre dentro dele */
-  .vez summary { gap: 0.45rem; margin-top: 0.6rem; padding: 0 1.05rem 0 0.75rem; border: 2px solid var(--color-tinta); background: #fff; font: 700 0.98rem/1 var(--font-titulo); text-decoration: none; list-style: none; transition: background-color 0.12s; }
+  .vez summary { gap: 0.45rem; margin-top: 0.6rem; padding: 0 1.05rem 0 0.75rem; border: 2px solid var(--color-tinta); background: var(--color-papel); font: 700 0.98rem/1 var(--font-titulo); text-decoration: none; list-style: none; transition: background-color 0.12s; }
   .vez summary::-webkit-details-marker { display: none; }
   .vez > details { margin-bottom: 0.1rem; }
   .vez summary:hover { background: var(--color-marca); color: var(--color-tinta); }
@@ -387,9 +397,9 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   /* o caminho: um passo embaixo do outro, com o mesmo selo do desenho */
   .rv-passos { margin: 0; padding: 0; list-style: none; counter-reset: rv; }
   .rv-passos > li { position: relative; padding: 0 0 1.15rem 2.55rem; counter-increment: rv; }
-  .rv-passos > li::before { content: counter(rv); position: absolute; z-index: 1; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 0.42rem; background: var(--color-tinta); color: #fff; font: 700 1.02rem/1.75rem var(--font-titulo); text-align: center; }
+  .rv-passos > li::before { content: counter(rv); position: absolute; z-index: 1; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 0.42rem; background: var(--color-tinta); color: var(--color-papel); font: 700 1.02rem/1.75rem var(--font-titulo); text-align: center; }
   .rv-passos > li:last-child { padding-bottom: 0.7rem; }
-  .rv-passos > li:not(:last-child)::after { content: ""; position: absolute; left: 0.8rem; top: 1.75rem; bottom: 0; width: 2px; background: #c4d2e6; }
+  .rv-passos > li:not(:last-child)::after { content: ""; position: absolute; left: 0.8rem; top: 1.75rem; bottom: 0; width: 2px; background: var(--color-borda); }
   .rv-passos h4 { margin: 0; padding: 0.16rem 0 0.25rem; font: 700 1.12rem/1.28 var(--font-titulo); text-wrap: balance; }
   .rv-passos .conta { margin: 0.5rem 0 0; padding: 0.5rem 0.9rem 0.55rem; background: var(--color-claro); }
   .rv-passos .trechos { margin: 0.35rem 0 0; }
@@ -403,7 +413,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .rv-arraste { display: none; }
   .vez .rv-tente { font-size: 0.86rem; line-height: 1.4; color: var(--color-cinza); }
   .vez .rv-troca { margin: 0; }
-  .rv-troca + .rv-troca { border-top: 1px solid #c4d2e6; }
+  .rv-troca + .rv-troca { border-top: 1px solid var(--color-borda); }
   .vez .rv-troca summary { display: flex; gap: 0.4rem; margin: 0; padding: 0.35rem 0; border: 0; background: none; font: 600 0.98rem/1.4 var(--font-texto); }
   .vez .rv-troca summary:hover { background: none; color: var(--color-azul); }
   .vez .rv-troca > summary .pp-icone { transform: rotate(-90deg); color: var(--color-azul); }
@@ -425,8 +435,8 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
   .mexa fieldset { margin: 0; padding: 0; border: 0; }
   .mexa legend { padding: 0; font-size: 0.93rem; line-height: 1.35; }
   .mexa .opcoes { display: flex; gap: 0.3rem; }
-  .mexa .opcoes button { flex: 1; min-height: 2.75rem; padding: 0 0.3rem; background: #fff; border: 1.5px solid var(--color-tinta); font-weight: 600; cursor: pointer; }
-  .mexa .opcoes button[aria-pressed="true"] { background: var(--color-tinta); color: #fff; }
+  .mexa .opcoes button { flex: 1; min-height: 2.75rem; padding: 0 0.3rem; background: var(--color-papel); border: 1.5px solid var(--color-tinta); font-weight: 600; cursor: pointer; }
+  .mexa .opcoes button[aria-pressed="true"] { background: var(--color-tinta); color: var(--color-papel); }
   .mexa-leitura { padding: 0.35rem 1.1rem 0.85rem; min-height: 6.4rem; }
   .doc .mexa-leitura p { margin: 0 0 0.3rem; }
   .doc .mexa-leitura .grande { font-size: 1.2rem; font-weight: 600; }
@@ -493,7 +503,7 @@ figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.42; color: va
 
 @media print {
   :root { --margem: 32mm; }
-  html { font-size: 10.5pt; scroll-behavior: auto; }
+  html { font-size: 10.5pt; }
   body { line-height: 1.5; }
   .so-tela { display: none !important; }
   .so-papel { display: block; }

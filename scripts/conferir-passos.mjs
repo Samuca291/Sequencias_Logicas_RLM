@@ -285,7 +285,7 @@ if (chromium && fs.existsSync("dist/index.html")) {
   for (const largura of [1280, 390]) {
     const p = await b.newPage({ viewport: { width: largura, height: 900 } });
     p.on("pageerror", (e) => falhas.push(`erro na página (${largura}px): ${e.message}`));
-    await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+    await p.goto(`${pathToFileURL(path.resolve("dist/index.html")).href}?tudo`);
     await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate(async () => {
       const espera = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok)));

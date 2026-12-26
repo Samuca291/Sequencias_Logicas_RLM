@@ -21,7 +21,7 @@ const pares: [string, string][] = [
   ["Cinco figuras se repetem. ==Que figura== é a 40ª? // **A 5ª, a última.** Divido a posição: resto 0", "Uma peça sai da casa 1 e anda por 5 casas, 1 por figura. ==Onde está== na 41ª? // **Na casa 1.** Divido os 40 pulos: resto 0"],
 ];
 
-const Celula = ({ t }: { t: string }) => {
+export const Celula = ({ t }: { t: string }) => {
   const [a, b] = t.split(" // ");
   return (
     <div>
@@ -67,7 +67,7 @@ const fCiclo: Item[] = [
   ["Diferenças em PA ou PG", "a_n = a_1 + soma das n - 1 diferenças"],
 ];
 
-function Bloco({ t, l }: { t: string; l: Item[] }) {
+export function Bloco({ t, l }: { t: string; l: Item[] }) {
   return (
     <div className="ficha">
       <h4>{t}</h4>

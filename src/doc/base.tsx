@@ -21,6 +21,10 @@ export const cor = {
   borda: "#c4d2e6",
 };
 
+/** Dentro do SVG a cor é fixa, pois a folha é sempre branca. No texto da página ela acompanha o tema. */
+const NO_TEXTO: Record<string, string> = { [cor.verm]: "var(--color-verm)", [cor.azul]: "var(--color-azul)", [cor.verde]: "var(--color-verde)" };
+export const corNoTexto = (c?: string) => (c ? { color: NO_TEXTO[c] ?? c } : undefined);
+
 /** O fundo que combina com a cor do traço. */
 export const fundoDe = (c: string) => (c === cor.verm ? cor.vermF : c === cor.azul ? cor.azulF : c === cor.verde ? cor.verdeF : cor.claro);
 

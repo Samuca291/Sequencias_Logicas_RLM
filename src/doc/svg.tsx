@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Arco, Caixa, Grade, LinhaRica, Pos, Q, Tx, cor, pedacos, quebrar, trechos, troca, type Estilo } from "./base";
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { Arco, Caixa, Grade, LinhaRica, Pos, Q, Tx, cor, pedacos, corNoTexto, quebrar, trechos, troca, type Estilo } from "./base";
+import { useCelular, useModo } from "./modo";
 import { PassoAPasso } from "./passos/Painel";
 
 /* As peças de desenho moram em ./base. Quem importava daqui continua importando daqui. */
@@ -34,14 +35,18 @@ export function Ate({ n, children }: { n: number; children: ReactNode }) {
  */
 export function Selo({ x, y, n, sempre }: { x: number; y: number; n: number; sempre?: boolean }) {
   const agora = useContext(Etapa);
+  const naTela = useModo() === "tela";
+  if (naTela && !sempre && !agora) return null;
   return (
     <g>
-      <g className="so-papel-svg">
-        <rect x={x - 8.5} y={y - 8.5} width={17} height={17} rx={4.5} fill={cor.tinta} stroke={cor.papel} strokeWidth={1.4} />
-        <text x={x} y={y + 4} fontSize={12} fontWeight={600} textAnchor="middle" fill={cor.papel}>
-          {"abcdefgh"[n - 1]}
-        </text>
-      </g>
+      {!naTela && (
+        <g className="so-papel-svg">
+          <rect x={x - 8.5} y={y - 8.5} width={17} height={17} rx={4.5} fill={cor.tinta} stroke={cor.papel} strokeWidth={1.4} />
+          <text x={x} y={y + 4} fontSize={12} fontWeight={600} textAnchor="middle" fill={cor.papel}>
+            {"abcdefgh"[n - 1]}
+          </text>
+        </g>
+      )}
       {(sempre || agora > 0) && (
         <g className="so-tela-svg">
           {agora === n && <circle cx={x} cy={y} r={13.5} fill={cor.marca} stroke={cor.tinta} strokeWidth={1.2} />}
@@ -56,19 +61,13 @@ export function Selo({ x, y, n, sempre }: { x: number; y: number; n: number; sem
 }
 
 /* No celular a nota sai de dentro do desenho e vira texto comum embaixo dele: ler não pode exigir arrastar para o lado. */
-const tela = typeof window === "undefined" || !window.matchMedia ? null : window.matchMedia("screen and (max-width: 40rem)");
-const ouvir = (avisa: () => void) => {
-  tela?.addEventListener("change", avisa);
-  return () => tela?.removeEventListener("change", avisa);
-};
-const useCelular = () => useSyncExternalStore(ouvir, () => tela?.matches ?? false, () => false);
 
 /** A mesma nota do desenho, escrita como texto da página. */
 function NotaTexto({ s }: { s: string }) {
   return trechos(s).map((p, i) => {
     const dentro = pedacos(p.t).map((q, j) => (q.k === -1 ? <sub key={j}>{q.t}</sub> : q.k === 1 ? <sup key={j}>{q.t}</sup> : q.t));
     return p.b ? (
-      <b key={i} style={p.c ? { color: p.c } : undefined}>
+      <b key={i} style={corNoTexto(p.c)}>
         {dentro}
       </b>
     ) : (
@@ -111,16 +110,23 @@ export function Folha({
    * Com duas notas ou mais a figura é montável: na tela as notas ficam guardadas até o botão ser apertado
    * e aparecem no painel de passo a passo. No papel elas continuam embaixo do desenho, com as letras.
    */
-  const montavel = varias && !cheia;
+  const podeMontar = varias && !cheia;
+  const modo = useModo();
+  /* só a montável com papel junto precisa das duas molduras e do corte; na tela o desenho já nasce no tamanho certo */
+  const montavel = podeMontar && modo !== "tela";
   const recuo = varias ? 26 : 2;
-  let y = topo + h + 21;
-  const notas = (celular && !montavel ? [] : (n ?? [])).map((s) => {
-    const l = quebrar(s, S, w - recuo - 6);
-    const ini = y;
-    y += l.length * 17 + 7;
-    return { l, y: ini };
-  });
-  const total = notas.length ? y - 6 : topo + h;
+  const semNotas = podeMontar ? modo === "tela" : celular;
+  /* medir e quebrar as notas é a parte cara da figura: só quando elas mudam, e não a cada passo */
+  const { notas, total } = useMemo(() => {
+    let y = topo + h + 21;
+    const notas = (semNotas ? [] : (n ?? [])).map((s) => {
+      const l = quebrar(s, S, w - recuo - 6);
+      const ini = y;
+      y += l.length * 17 + 7;
+      return { l, y: ini };
+    });
+    return { notas, total: notas.length ? y - 6 : topo + h };
+  }, [semNotas, n, topo, h, w, recuo]);
   const naTela = montavel ? topo + h : total;
   const papel = montavel ? "so-papel-svg" : undefined;
   return (
@@ -143,7 +149,7 @@ export function Folha({
               </text>
             </>
           )}
-          <Etapa.Provider value={etapa}>
+          <Etapa.Provider value={modo === "papel" ? 0 : etapa}>
             <g transform={topo ? `translate(0 ${topo})` : undefined}>{children}</g>
           </Etapa.Provider>
           {notas.length > 0 && (
@@ -151,7 +157,7 @@ export function Folha({
               <path d={`M${-B} ${topo + h}H${w + B}`} stroke={cor.borda} strokeWidth={1} />
               {notas.map((k, i) => (
                 <g key={i}>
-                  {varias && <Selo x={10} y={k.y - 4.5} n={i + 1} sempre={!montavel} />}
+                  {varias && <Selo x={10} y={k.y - 4.5} n={i + 1} sempre={!podeMontar} />}
                   {k.l.map((l, j) => (
                     <LinhaRica key={j} l={l} x={recuo} y={k.y + j * 17} s={S} />
                   ))}
@@ -163,7 +169,7 @@ export function Folha({
           {montavel && <rect x={-B} y={0} width={w + 2 * B} height={naTela} rx={9} fill="none" stroke={cor.borda} strokeWidth={1.3} className="so-tela-svg" />}
         </svg>
       </div>
-      {celular && n && !montavel && (
+      {celular && n && !podeMontar && (
         <ol className="notas uma so-tela">
           {n.map((s, i) => (
             <li key={i}>
@@ -172,7 +178,7 @@ export function Folha({
           ))}
         </ol>
       )}
-      {montavel && n && <PassoAPasso titulo={t ?? r} notas={n} etapa={etapa} ir={setEtapa} />}
+      {podeMontar && n && <PassoAPasso titulo={t ?? r} notas={n} etapa={etapa} ir={setEtapa} />}
     </div>
   );
 }

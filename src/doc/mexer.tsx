@@ -1,5 +1,6 @@
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { Tabuleiro } from "./figurasFigurais";
+import { useCelular } from "./modo";
 import { Caixa, Chave, Fila, Folha, Tx, cor } from "./svg";
 import { mat, rico } from "./texto";
 
@@ -8,17 +9,8 @@ import { mat, rico } from "./texto";
 const br = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 4 }).replace("-", "−");
 
 /** No celular o desenho encolhe para 340 unidades, para caber sem arrastar. */
-function useLargura() {
-  const [estreita, setEstreita] = useState(false);
-  useEffect(() => {
-    const m = window.matchMedia("(max-width: 40rem)");
-    const ler = () => setEstreita(m.matches);
-    ler();
-    m.addEventListener("change", ler);
-    return () => m.removeEventListener("change", ler);
-  }, []);
-  return estreita ? 340 : 560;
-}
+const useLargura = () => (useCelular() ? 340 : 560);
+
 /** Com razão 1/2 o termo vira fração. Vai o valor exato, e não uma casa decimal arredondada depois do igual. */
 function fracao(a: number, pulos: number) {
   let cima = a;

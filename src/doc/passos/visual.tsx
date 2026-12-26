@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Arco, Caixa, Chave, Rico, Seta, Tx, Visto, cor, medir, pedacos, trechos, troca } from "../base";
+import { Arco, Caixa, Chave, Rico, Seta, Tx, Visto, cor, corNoTexto, medir, pedacos, trechos, troca } from "../base";
 import { analisar, fmt, folhas, igual, lerNumero, opera, rac, resolver, type Folha, type No, type Op, type Rac } from "./conta";
 import type { Parte, Visual } from "./tipos";
 
@@ -14,7 +14,7 @@ export function Texto({ s }: { s: string }) {
   return trechos(s).map((p, i) => {
     const dentro = pedacos(p.t).map((q, j) => (q.k === -1 ? <sub key={j}>{q.t}</sub> : q.k === 1 ? <sup key={j}>{q.t}</sup> : q.t));
     return p.b ? (
-      <b key={i} style={p.c ? { color: p.c } : undefined}>
+      <b key={i} style={corNoTexto(p.c)}>
         {dentro}
       </b>
     ) : (

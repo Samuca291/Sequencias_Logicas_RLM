@@ -1,5 +1,5 @@
 /*
- * Abre a página pronta no navegador e usa como o estudante usaria.
+ * Abre o caderno inteiro em uma página (?tudo) e usa cada questão e cada desenho. A navegação é com testar-leitor.mjs.
  * Uso: npm run build && npm i --no-save playwright && npx playwright install chromium
  *      node scripts/testar-site.mjs            (FERRAMENTAS=/pasta usa um Playwright instalado fora do projeto)
  *
@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 
 const req = createRequire(process.env.FERRAMENTAS ? path.join(process.env.FERRAMENTAS, "x.js") : import.meta.url);
 const { chromium } = req("playwright");
-const url = pathToFileURL(path.resolve(process.argv[2] ?? "dist/index.html")).href;
+const url = `${pathToFileURL(path.resolve(process.argv[2] ?? "dist/index.html")).href}?tudo`;
 const falhas = [];
 const b = await chromium.launch();
 
@@ -129,23 +129,19 @@ const mexidos = await p.evaluate(async () => {
 });
 falhas.push(...new Set(mexidos.ruins));
 
-/* PDF embutido e “Sua vez” */
+/* “Sua vez” e caminhos */
 const resto = await p.evaluate(async () => {
-  const a = document.querySelector("a[download]");
-  const r = await fetch(a.href);
-  const u = new Uint8Array(await r.arrayBuffer());
   const vez = [...document.querySelectorAll(".vez details, .caminhos details")];
   vez.forEach((d) => (d.open = true));
   /* a resposta comentada só é montada quando o botão abre: espero o React escrever */
   await new Promise((ok) => setTimeout(ok, 1200));
-  return { pdf: String.fromCharCode(...u.slice(0, 5)), kb: Math.round(u.length / 1024), nome: a.download, vez: vez.length, vazias: vez.filter((d) => (d.querySelector("p")?.textContent ?? "").length < 8).length };
+  return { vez: vez.length, vazias: vez.filter((d) => (d.querySelector("p")?.textContent ?? "").length < 8).length };
 });
-if (resto.pdf !== "%PDF-") falhas.push("o botão de baixar não entrega um PDF");
 if (resto.vazias) falhas.push(`${resto.vazias} resposta(s) vazia(s) em “Sua vez”`);
 
 await b.close();
 console.log(`${questoes.total} questões respondidas, ${questoes.comPista} com pista; ${resto.vez} respostas de “Sua vez” e de caminhos abertas`);
-console.log(`${mexidos.n} estados dos interativos; PDF ${resto.nome} com ${resto.kb} KB`);
+console.log(`${mexidos.n} estados dos interativos`);
 if (falhas.length) {
   console.log(`\n${falhas.length} falha(s):\n- ${falhas.slice(0, 40).join("\n- ")}`);
   process.exit(1);

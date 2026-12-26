@@ -21,7 +21,7 @@ const b = await chromium.launch();
 async function imprimir(paginas) {
   const p = await b.newPage();
   await p.addInitScript((x) => (window.__paginas = x), paginas);
-  await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+  await p.goto(`${pathToFileURL(path.resolve("dist/index.html")).href}?tudo`);
   await p.evaluate(() => document.fonts.ready);
   const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
   await p.close();
@@ -32,7 +32,7 @@ async function imprimir(paginas) {
 async function conferirLargura() {
   const util = Math.floor(((210 - 18 - 20) / 25.4) * 96); // A4 menos as margens do @page
   const p = await b.newPage({ viewport: { width: util, height: 900 } });
-  await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+  await p.goto(`${pathToFileURL(path.resolve("dist/index.html")).href}?tudo`);
   await p.emulateMedia({ media: "print" });
   await p.evaluate(() => document.fonts.ready);
   const sobra = (await p.evaluate(() => document.documentElement.scrollWidth)) - util;
@@ -55,7 +55,7 @@ async function localizar(pdf) {
  */
 async function arrumarMarcadores(pdf) {
   const p = await b.newPage();
-  await p.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+  await p.goto(`${pathToFileURL(path.resolve("dist/index.html")).href}?tudo`);
   await p.emulateMedia({ media: "print" });
   const nomes = await p.evaluate(() =>
     [...document.querySelectorAll("h1, h2, h3, h4")]

@@ -1,8 +1,10 @@
-import { Children, Fragment, isValidElement, useState, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { abrirPista, abrirResolucao, guardar, marcar as marcarNaMemoria, refazer, useGuarda } from "../app/guarda";
 import { partes, secao } from "./indice";
 import { caiu } from "./caiu";
 import { conferencias, variacoes } from "./conferencias";
 import { fecho } from "./fecho";
+import { Prova, useModo } from "./modo";
 import { numeroDa, type ChaveQ } from "./questoes";
 import { vez } from "./vez";
 import { Resolvida, SetaDoBotao } from "./respostas/Resolvida";
@@ -28,7 +30,24 @@ const DUPLAS: Record<string, string> = { ">=": "≥", "<=": "≤", "!=": "≠", 
 const LETRAS = /^[A-Za-zÀ-ÖØ-öø-ÿ]+/;
 const RESTO = /^[^A-Za-zÀ-ÖØ-öø-ÿ@_^*\-<>!]+/;
 
-export function mat(s: string): ReactNode[] {
+/*
+ * O mesmo texto vira sempre os mesmos elementos. Guardar o resultado evita reler as marcas a cada clique,
+ * e o React pula o que recebe idêntico. O limite existe por causa dos desenhos que se mexem, que criam frases novas sem parar.
+ */
+function lembrar(f: (s: string) => ReactNode[]) {
+  const feitos = new Map<string, ReactNode[]>();
+  return (s: string) => {
+    let r = feitos.get(s);
+    if (!r) {
+      if (feitos.size > 6000) feitos.clear();
+      feitos.set(s, (r = f(s)));
+    }
+    return r;
+  };
+}
+
+export const mat = lembrar(montarMat);
+function montarMat(s: string): ReactNode[] {
   const out: ReactNode[] = [];
   let i = 0;
   const add = (n: ReactNode) => out.push(<Fragment key={out.length}>{n}</Fragment>);
@@ -109,7 +128,8 @@ const PEDACOS = /(\*\*[\s\S]+?\*\*|#[^#]+#|==[\s\S]+?==|\[\[[^\]]+\]\]|:[a-z]+:)
 /* “2 048” e “R$ 30” não quebram de linha no meio. */
 const junta = (s: string) => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/R\$ /g, "R$\u00a0");
 
-export function rico(s: string): ReactNode[] {
+export const rico = lembrar(montarRico);
+function montarRico(s: string): ReactNode[] {
   return junta(s).split(PEDACOS).map((p, i) => {
     if (!p) return null;
     if (p.startsWith("**")) return <strong key={i}>{rico(p.slice(2, -2))}</strong>;
@@ -261,11 +281,13 @@ export function Tab({ cab, lin, cls }: { cab: string[]; lin: string[][]; cls?: s
 }
 
 const LETRA = "ABCDE";
+/** Questão em que a própria figura traz as alternativas: na tela ficam só os botões com as letras. */
+const SEM_TEXTO = ["", "", "", "", ""];
 
-type Escolha = { marcou: number | null; certa?: number; aoMarcar?: (i: number) => void };
+type Escolha = { marcou: number | null; certa?: number; /** Erradas de antes: continuam riscadas, para a pessoa não repetir. */ tentadas?: number[]; aoMarcar?: (i: number) => void; /** No simulado a marcação não diz se está certa. */ neutra?: boolean };
 
 /** Na tela cada alternativa é um botão. No papel ela volta a ser texto. */
-export function Alternativas({ l, coluna, marcou = null, certa, aoMarcar }: { l: string[]; coluna?: boolean } & Partial<Escolha>) {
+export function Alternativas({ l, coluna, marcou = null, certa, tentadas = [], aoMarcar, neutra }: { l: string[]; coluna?: boolean } & Partial<Escolha>) {
   return (
     <ol className={coluna ? "alts coluna" : "alts"}>
       {l.map((t, i) => {
@@ -274,7 +296,7 @@ export function Alternativas({ l, coluna, marcou = null, certa, aoMarcar }: { l:
             <b>({LETRA[i]})</b> {rico(t)}
           </>
         );
-        const estado = marcou === i ? (i === certa ? " certa" : " errada") : "";
+        const estado = neutra ? (marcou === i ? " marcada" : "") : marcou === i ? (i === certa ? " certa" : " errada") : tentadas.includes(i) ? " errada" : "";
         return (
           <li key={i}>
             {aoMarcar ? (
@@ -332,40 +354,67 @@ export function Questao({
   /** Resolução curta, só na tela. No papel ela está no gabarito. */
   conta?: string;
 }) {
-  const [marcou, setMarcou] = useState<number | null>(null);
-  const [comPista, setComPista] = useState(false);
-  const [aberta, setAberta] = useState(false);
+  const chave = q ?? `t${n}`;
+  const memoria = useGuarda((e) => e.q[chave]);
+  const guardada = useGuarda((e) => chave in e.guardadas);
+  const prova = useContext(Prova);
+  const modo = useModo();
+  const naTela = modo === "tela";
   const responde = g != null;
+  const marcou = memoria?.m ?? null;
+  const comPista = !!memoria?.p;
+  const aberta = !!memoria?.a || modo === "papel";
   const acertou = marcou === g;
   const visivel = comPista || aberta;
+  /* o botão que abre a resolução some depois do clique: o foco segue para o que ele abriu, e não volta ao topo da página */
+  const aberto = useRef<HTMLDivElement>(null);
+  const levarFoco = useRef(false);
+  useEffect(() => {
+    if (!levarFoco.current) return;
+    levarFoco.current = false;
+    aberto.current?.focus({ preventScroll: true });
+  }, [aberta, comPista]);
+  const rot = (
+    <span className="rot">
+      {rotulo} {n}
+      {fonte && <small>{fonte}</small>}
+    </span>
+  );
+  if (prova)
+    return (
+      <article className="questao so-enunciado">
+        {rot}
+        <div className="enunciado">
+          {enun.map((t, i) => (
+            <p key={i}>{rico(t)}</p>
+          ))}
+          {fig && <div className="rolagem">{fig}</div>}
+          <Alternativas l={alt.length ? alt : SEM_TEXTO} coluna={coluna} marcou={prova.marcou} aoMarcar={prova.marcar} neutra />
+        </div>
+      </article>
+    );
   /* a conferência entra antes do “Se a banca mudar”, que é sempre o último bloco da resolução */
   const blocos = Children.toArray(children);
   const corte = blocos.findIndex((c) => isValidElement(c) && c.type === Mudou);
   const antes = corte < 0 ? blocos : blocos.slice(0, corte);
   const depois = corte < 0 ? [] : blocos.slice(corte);
   const extra = q && variacoes[q];
-  const marcar = (i: number) => {
-    setMarcou(i);
-    if (i === g) setAberta(true);
-    else if (pista) setComPista(true);
-  };
+  const marcar = (i: number) => g != null && marcarNaMemoria(chave, i, g, !!pista);
+  const escolha = { marcou, certa: g, tentadas: memoria?.e, aoMarcar: marcar };
   return (
-    <article className={children ? "questao" : "questao so-enunciado"} id={id ?? (rotulo === "Questão" ? `q${n}` : undefined)}>
-      <span className="rot">
-        {rotulo} {n}
-        {fonte && <small>{fonte}</small>}
-      </span>
+    <article className={children ? "questao" : "questao so-enunciado"} id={id ?? (rotulo === "Questão" ? `q${n}` : `t${n}`)}>
+      {rot}
       <div className="enunciado">
         {enun.map((t, i) => (
           <p key={i}>{rico(t)}</p>
         ))}
         {fig && <div className="rolagem">{fig}</div>}
         {alt.length > 0 ? (
-          <Alternativas l={alt} coluna={coluna} {...(responde ? { marcou, certa: g, aoMarcar: marcar } : {})} />
+          <Alternativas l={alt} coluna={coluna} {...(responde ? escolha : {})} />
         ) : (
           responde && (
             <div className="so-tela">
-              <Alternativas l={["", "", "", "", ""]} marcou={marcou} certa={g} aoMarcar={marcar} />
+              <Alternativas l={SEM_TEXTO} {...escolha} />
             </div>
           )
         )}
@@ -375,38 +424,59 @@ export function Questao({
           <p role="status" className="veredito">
             {marcou == null ? "" : acertou ? `(${LETRA[marcou]}) está certa. Confira se o seu caminho foi o mesmo.` : `Não é a (${LETRA[marcou]}). ${aberta ? "Compare com a resolução logo abaixo." : "Dá para tentar outra antes de ver a conta."}`}
           </p>
-          {!aberta && (
-            <div className="acoes">
-              {pista && !comPista && (
-                <button type="button" onClick={() => setComPista(true)}>
-                  Ver uma pista
-                </button>
-              )}
-              <button type="button" onClick={() => setAberta(true)}>
-                Ver a resolução
+          <div className="acoes">
+            {pista && !visivel && (
+              <button
+                type="button"
+                onClick={() => {
+                  levarFoco.current = true;
+                  abrirPista(chave);
+                }}
+              >
+                Ver uma pista
               </button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              aria-expanded={aberta}
+              onClick={() => {
+                levarFoco.current = !aberta;
+                abrirResolucao(chave, !aberta);
+              }}
+            >
+              {aberta ? "Esconder a resolução" : "Ver a resolução"}
+            </button>
+            {(marcou != null || aberta) && (
+              <button type="button" onClick={() => refazer(chave)}>
+                Refazer
+              </button>
+            )}
+            <button type="button" className={guardada ? "guardada" : undefined} aria-pressed={guardada} onClick={() => guardar(chave)}>
+              {guardada ? "Guardada" : "Guardar"}
+            </button>
+          </div>
         </div>
       )}
-      {pista && (!pistaSoTela || visivel) && (
-        <p className={`pista${pistaSoTela ? " so-tela" : visivel ? "" : " so-papel"}`}>
-          <strong>Por onde eu entro.</strong> {rico(pista)}
-        </p>
-      )}
-      {conta && aberta && (
-        <p className="so-tela conta-curta">
-          <strong>({LETRA[g ?? 0]})</strong> {rico(conta)}
-        </p>
-      )}
-      {children && (
-        <div className={responde && !aberta ? "resolucao so-papel" : "resolucao"}>
-          {antes}
-          {q && <Confere t={conferencias[q]} />}
-          {depois}
-          {extra && <Mudou l={extra} />}
-        </div>
-      )}
+      <div ref={aberto} tabIndex={-1} className="aberto">
+        {pista && (visivel || (!pistaSoTela && !naTela)) && (
+          <p className={`pista${pistaSoTela ? " so-tela" : visivel ? "" : " so-papel"}`}>
+            <strong>Por onde eu entro.</strong> {rico(pista)}
+          </p>
+        )}
+        {conta && aberta && (
+          <p className="so-tela conta-curta">
+            <strong>({LETRA[g ?? 0]})</strong> {rico(conta)}
+          </p>
+        )}
+        {children && (aberta || !responde || !naTela) && (
+          <div className={responde && !aberta ? "resolucao so-papel" : "resolucao"}>
+            {antes}
+            {q && <Confere t={conferencias[q]} />}
+            {depois}
+            {extra && <Mudou l={extra} />}
+          </div>
+        )}
+      </div>
     </article>
   );
 }
@@ -511,9 +581,9 @@ function Vez({ id }: { id: string }) {
   );
 }
 
-export function RespostasDaParte({ n, children }: { n: number; /** Respostas de outros exercícios da mesma parte. */ children?: ReactNode }) {
-  const l = partes[n - 1].s.filter((s) => vez[s.id]);
-  if (!l.length) return null;
+export function RespostasDaParte({ n, so, children }: { n: number; /** Só a resposta desta seção, quando ela é impressa sozinha. */ so?: string; /** Respostas de outros exercícios da mesma parte. */ children?: ReactNode }) {
+  const l = partes[n - 1].s.filter((s) => vez[s.id] && (!so || s.id === so));
+  if (useModo() === "tela" || !l.length) return null;
   return (
     <section className="respostas so-papel">
       <h4>Respostas do “Sua vez”</h4>

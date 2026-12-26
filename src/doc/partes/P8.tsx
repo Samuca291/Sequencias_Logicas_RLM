@@ -6,7 +6,7 @@ import { outras, pa, pg, type Item } from "../treino";
 type Qualquer = Item | ItemMisto;
 const ehMisto = (q: Qualquer): q is ItemMisto => "rever" in q;
 
-const Lista = ({ l, ini }: { l: Qualquer[]; ini: number }) => (
+export const Lista = ({ l, ini }: { l: Qualquer[]; ini: number }) => (
   <>
     {l.map((q, i) => (
       <Questao
@@ -26,7 +26,7 @@ const Lista = ({ l, ini }: { l: Qualquer[]; ini: number }) => (
 );
 
 /** Primeiro o que decide o caminho, depois a conta. Nas misturadas vêm também a conferência e a seção para rever. */
-const Gabarito = ({ l, ini }: { l: Qualquer[]; ini: number }) => (
+export const Gabarito = ({ l, ini }: { l: Qualquer[]; ini: number }) => (
   <>
     {l.map((q, i) => (
       <li key={i}>

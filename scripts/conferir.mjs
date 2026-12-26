@@ -34,6 +34,7 @@ await build({
       export { misto } from "./src/doc/misto";
       export { pa, pg, outras } from "./src/doc/treino";
       export { Documento } from "./src/doc/Documento";
+      export { ModoDoCaderno } from "./src/doc/modo";
       export { createElement } from "react";
       export { renderToStaticMarkup } from "react-dom/server";`,
     resolveDir: process.cwd(),
@@ -47,7 +48,7 @@ await build({
   logLevel: "error",
 });
 const c = createRequire(import.meta.url)(alvo);
-const html = c.renderToStaticMarkup(c.createElement(c.Documento));
+const html = c.renderToStaticMarkup(c.createElement(c.ModoDoCaderno.Provider, { value: "tudo" }, c.createElement(c.Documento)));
 
 /* ------------------------------------------------------------------ */
 /* 1. Contas escritas no texto                                         */

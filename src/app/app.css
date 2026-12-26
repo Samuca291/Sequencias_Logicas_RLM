@@ -1,0 +1,136 @@
+/* Moldura do caderno: tema, janelas, barra do celular e telas de estudo. O texto e as figuras ficam em ../index.css. */
+
+@media screen {
+  /* ---------------------------------------------------------------- */
+  /* Fundo escuro                                                      */
+  /* ---------------------------------------------------------------- */
+
+  /* a tinta e o papel trocam de lugar; as cores que falam (azul, vermelho, amarelo) continuam as mesmas, só que legíveis no escuro */
+  :root[data-tema="escuro"] {
+    color-scheme: dark;
+    --color-papel: #161924;
+    --color-tinta: #e6e9f2;
+    --color-azul: #9db7ff;
+    --color-verm: #ff9c93;
+    --color-verm-e: #ff9c93;
+    --color-verm-f: #3b1f22;
+    --color-verde: #86d9a8;
+    --color-verde-f: #17342a;
+    --color-marca: #5a4c0c;
+    --color-grade: #2d3347;
+    --color-cinza: #aab1c4;
+    --color-claro: #1f2433;
+    --color-borda: #414a63;
+    --sombra-rolagem: rgb(0 0 0 / 0.6);
+  }
+  body { background: var(--color-papel); }
+
+  /* capa e aberturas são amarelas nos dois temas: ali dentro valem as cores do claro */
+  .claro-fixo, .abertura {
+    color-scheme: light;
+    --color-papel: #ffffff;
+    --color-tinta: #1b1e2b;
+    --color-azul: #1f47c9;
+    --color-verm: #c42b2b;
+    --color-marca: #ffe34d;
+    --color-cinza: #565c6c;
+    color: var(--color-tinta);
+  }
+
+  /* desenho é folha branca sempre: “os escuros”, “os pintados” e o código de cores fazem parte do enunciado */
+  :root[data-tema="escuro"] :is(.folha, .pp-svg) { background: #fff; border-radius: 0.5rem; }
+  :root[data-tema="escuro"] .pp-svg { padding: 0.35rem; box-sizing: border-box; }
+  :root[data-tema="escuro"] .doc .forma { background: #fff; border-radius: 0.15rem; }
+  /* figura de enunciado que não vem em folha própria */
+  :root[data-tema="escuro"] .doc :is(.enunciado, .rolagem) svg:not(.forma, .pp-icone) { background: #fff; border-radius: 0.5rem; }
+
+  /* ---------------------------------------------------------------- */
+  /* Página                                                            */
+  /* ---------------------------------------------------------------- */
+
+  html:has(dialog[open]) { overflow: hidden; }
+  html { scrollbar-gutter: stable; }
+  body { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); }
+  /* mesma largura do texto, para o que acompanha a seção alinhar com ela */
+  .coluna { max-width: calc(var(--margem) + 41rem); padding-left: var(--margem); }
+  .coluna.larga { max-width: 49rem; padding-left: 0; }
+  .moldura .doc .sec { padding-top: 1rem; }
+  /* rolar até uma questão deixa um respiro abaixo do cabeçalho */
+  .questao { scroll-margin-top: 0.6rem; }
+  /* o título recebe o foco para o leitor de tela continuar dali, mas não é um botão: não precisa de contorno */
+  :is(h1, h2, h3, article)[tabindex="-1"]:focus, #conteudo:focus { outline: none; }
+  ::highlight(busca) { background-color: #ffe34d; color: #1b1e2b; }
+
+  .pular { position: fixed; z-index: 40; top: 0.5rem; left: 0.5rem; padding: 0.7rem 1.1rem; background: var(--color-tinta); color: var(--color-papel); font: 700 1rem/1.2 var(--font-titulo); transform: translateY(-200%); }
+  .pular:focus { transform: none; }
+
+  /* quanto da página já passou, sem uma linha de JavaScript; onde não há suporte, não aparece */
+  .lido { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .lido { position: absolute; display: block; inset: auto 0 0; height: 3px; background: var(--color-azul); transform-origin: 0 50%; transform: scaleX(0); animation: lido linear both; animation-timeline: scroll(root); }
+  }
+  @keyframes lido { to { transform: scaleX(1); } }
+
+  /* ---------------------------------------------------------------- */
+  /* Celular: a barra fica onde o polegar alcança                      */
+  /* ---------------------------------------------------------------- */
+
+  .barra { position: fixed; z-index: 20; inset: auto 0 0; padding-bottom: env(safe-area-inset-bottom); background: var(--color-papel); border-top: 2px solid var(--color-tinta); }
+  .voltar { position: fixed; z-index: 19; left: 50%; bottom: calc(4.4rem + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 1.1rem 0 0.8rem; background: var(--color-tinta); color: var(--color-papel); font: 700 0.95rem/1 var(--font-titulo); white-space: nowrap; cursor: pointer; transform: translateX(-50%); }
+  .voltar:hover { background: var(--color-azul); }
+
+  @media (min-width: 64rem) {
+    body { padding-bottom: 0; }
+    .voltar { bottom: 1.4rem; }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Janelas                                                           */
+  /* ---------------------------------------------------------------- */
+
+  .janela { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--color-tinta); overflow: hidden; }
+  .janela::backdrop { background: rgb(12 14 22 / 0.5); }
+  .janela-dentro { position: absolute; display: flex; flex-direction: column; background: var(--color-papel); }
+  .janela-corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .janela.direita .janela-dentro { inset: 0 0 0 auto; width: min(29rem, 100%); }
+  .janela.esquerda .janela-dentro { inset: 0 auto 0 0; width: min(24rem, 100%); }
+  .janela.alto .janela-dentro { inset: 0; }
+  @media (min-width: 40rem) {
+    .janela.direita .janela-dentro { border-left: 2px solid var(--color-tinta); }
+    .janela.esquerda .janela-dentro { border-right: 2px solid var(--color-tinta); }
+    .janela.alto .janela-dentro { inset: 9vh auto auto 50%; width: min(42rem, calc(100% - 3rem)); max-height: 78vh; border: 2px solid var(--color-tinta); transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .janela[open] .janela-dentro { animation: chega 0.16s ease-out; }
+    .janela[open]::backdrop { animation: escurece 0.16s ease-out; }
+    @keyframes chega { from { opacity: 0; } }
+    @keyframes escurece { from { opacity: 0; } }
+  }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  /* o campo ocupa a linha inteira da janela: quem mostra o foco é a linha embaixo dele */
+  .janela input[type="search"]:focus-visible { outline: none; }
+  .janela mark { padding: 0; background: var(--color-marca); color: inherit; }
+
+  /* duas colunas só quando cabem: com a letra grande elas empurravam a página para o lado */
+  .sec .fichas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); }
+
+  /* folha de fórmulas por cima da página: uma coluna só */
+  .consulta .fichas { grid-template-columns: minmax(0, 1fr); margin-top: 0.4rem; }
+  .consulta .ficha .mat { white-space: normal; }
+
+  /* ---------------------------------------------------------------- */
+  /* Escolhas e simulado                                               */
+  /* ---------------------------------------------------------------- */
+
+  .opcao { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--color-tinta); background: var(--color-papel); font: 700 0.97rem/1 var(--font-titulo); cursor: pointer; transition: background-color 0.12s; }
+  .opcao:hover { background: var(--color-marca); }
+  .opcao:has(:checked) { background: var(--color-tinta); color: var(--color-papel); }
+  .opcao:has(:focus-visible) { outline: 3px solid var(--color-azul); outline-offset: 2px; }
+
+  /* fora do caderno não há margem para o rótulo: ele fica em cima da questão */
+  .em-prova .questao .rot { position: static; width: auto; margin-bottom: 0.4rem; }
+  .em-prova .questao .rot small { display: inline; margin-left: 0.5rem; }
+  .em-prova .mudou .rot { position: static; width: auto; margin-bottom: 0.3rem; }
+  .em-prova.doc { max-width: none; }
+  .em-prova .questao { margin-top: 1.2rem; }
+}
